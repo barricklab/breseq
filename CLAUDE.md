@@ -518,6 +518,20 @@ spurious competing candidate had been making one side of a good junction look re
 `tests/long_ltee_ara_m1_40k_pe36`, and without it `DEL 547700 8224` is predicted. In the read
 alignment view of a junction, flagged reads have a magenta name (`.LQ`).
 
+**FUTURE WORK: bias-correct what a junction is expected to have.** The `COVERAGE_EVENNESS_SKEW`
+p-value (`PosHashProbabilityTable`, `resolve_alignments.cpp`) and a JC's `frequency` both compare
+the junction's reads against genome-wide expectations: the per-position read-start chance and the
+coverage distribution of the whole sequence, and its two sides' read counts. Neither is corrected
+for the sequence-dependent coverage biases CNery already models -- GC content and the origin-to-
+terminus (ori-ter) gradient -- so a junction in a low-coverage context is judged against too high
+an expectation. Seen on Tolypothrix PCC 7712 CP063785 (MiSeq 2x300): a real tandem-duplication
+junction 5199474/5213701 had 33 reads at 31 distinct registers (no skew at all) and failed the
+consensus-mode test, while the same 30-mer count gave 83 and 123 reads at its two edges -- a 1.5x
+swing between two sequences that should be equally covered -- in a G-rich junction context
+(`...CTCTGGGGA|TTCACTTT...`). Correcting both the null and the frequency for local GC/ori-ter bias,
+from CNery's fitted curves, is the likely fix, but it reaches every junction call and every JC
+golden, so it needs its own measured pass across the suites and real datasets.
+
 Validation/annotation types: `CURA`, `FPOS`, `PHYL`, `TSEQ`, `PFLP`, `RFLP`, `PFGE`, `NOTE`, `MASK`
 
 ### Key modules
