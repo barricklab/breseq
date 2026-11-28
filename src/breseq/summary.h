@@ -447,6 +447,12 @@ namespace breseq{
     double   background_mean;
     double   background_size;                   // negative binomial size; 0 => Poisson
 
+    // Insert-tail null: pairs in the library's own orientation that are merely longer than the
+    // cutoff, and the chance clusters of them expected under uniform placement (dp_insert_tail_null).
+    uint64_t insert_tail_pairs = 0;
+    double   insert_tail_expected_3 = 0.0;      // expected chance clusters of >= 3 such pairs, run-wide
+    double   insert_tail_expected_4 = 0.0;
+
     // Outcome.
     uint64_t items_tested;                      // DP items emitted (weight >= minimum_pairs_used)
     uint64_t items_dropped_unsupported;         // cleared the floor, but no pair bridged the placed sides
@@ -455,6 +461,7 @@ namespace breseq{
     uint64_t items_rejected_frequency;
     uint64_t items_rejected_skew;
     uint64_t items_rejected_support = 0;        // fewer pairs bridge the placed breakpoint than the background floor
+    uint64_t items_rejected_insert_tail = 0;    // of those, rejected by the insert-tail null alone (cleared the floor)
     // Items whose CONCORDANT_PAIR_SKEW rejection was lifted by pooling with the other breakpoint of
     // the same insertion (see --discordant-pair-sibling-window). Counted separately so the effect of
     // that pooling is visible rather than folded silently into items_accepted.

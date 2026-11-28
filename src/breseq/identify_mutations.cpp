@@ -3100,8 +3100,8 @@ void identify_mutations_pileup::check_deletion_completion(uint32_t seq_id, uint3
 void identify_mutations_pileup::check_discordant_completion(uint32_t seq_id, uint32_t position)
 {
   // The fourth name is the cross-sequence slot, which is not an orientation at all (see
-  // kDPnOrientations). It only reaches the CSV's `orientation` column, which is diagnostic: the reader
-  // in dp_evidence.cpp takes columns 0-3, 7 and 8 and never looks at column 4.
+  // kDPnOrientations). It only reaches the CSV's `orientation` column, which dp_evidence.cpp reads to
+  // decide whether an edge is one the library's insert-size tail could produce (dp_insert_tail_null).
   static const char* kOrientName[kDPnOrientations] = { "FR", "RF", "FF", "XS", "EV" };
 
   // Run an independent detector for each (focal strand x orientation) bin, so a breakpoint's

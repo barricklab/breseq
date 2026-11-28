@@ -76,6 +76,10 @@ namespace breseq {
   // pair number -> that pair's discordant alignments (more than two when a mate maps redundantly).
   typedef map<string, vector<dp_mate_rec> > dp_mate_index;
 
+  // A pair in the library's own orientation, on one sequence, that is discordant only because its
+  // fragment is longer than the cutoff: the insert-size tail (see dp_insert_tail_null).
+  struct dp_tail_pair { int32_t tid; int32_t tlen; };
+
   // Geometry of one junction side being scanned (plus the other side, for the supporting test).
   struct dp_side_ctx {
     int32_t p, s;                 // this side's position (1-based) and strand (+/-1)
@@ -226,7 +230,16 @@ namespace breseq {
   class dp_mate_indexer : public pileup_base {
   public:
     dp_mate_indexer(const string& bam, const string& fasta)
-      : pileup_base(bam, fasta), m_out(NULL) { set_print_progress(false); }
+      : pileup_base(bam, fasta), m_out(NULL), m_tail(NULL), m_redundancy(NULL) { set_print_progress(false); }
+
+    // Also collect the insert-tail pairs in the same pass: one entry per pair, recorded at its leftmost
+    // mate (TLEN > 0), with both mates on one sequence and pair orientation `orientation` (the
+    // library's majority). The same exclusions as the DP seeder (identify_mutations.cpp): primary,
+    // paired, not proper, mate mapped, and not explained by a concordant near-best placement (X4 = 2).
+    void set_tail_collector(vector<dp_tail_pair>* out, const string& orientation, map<string, int32_t>* redundancy) {
+      m_tail = out; m_tail_orientation = orientation; m_redundancy = redundancy;
+    }
+    int32_t sequence_length(int32_t tid) const { return static_cast<int32_t>(target_length(tid)); }
 
     void build(dp_mate_index& out) {
       m_out = &out;
@@ -245,11 +258,39 @@ namespace breseq {
       r.tid = static_cast<int32_t>(a.reference_target_id());
       r.pos = static_cast<int32_t>(a.reference_start_1());
       r.end = static_cast<int32_t>(a.reference_end_1());
-      (*m_out)[dp_read_num(a.read_name())].push_back(r);
+      string num = dp_read_num(a.read_name());
+      (*m_out)[num].push_back(r);
+
+      // A read that maps equally well to several copies of a repeat is written at EVERY copy (X1 > 1),
+      // so each copy carries all the copies' discordant pairs. Kept (sparsely: X1 > 1 only) per pair,
+      // as the larger of its mates' values, for the insert-tail null below.
+      if (m_redundancy && (a.redundancy() > 1)) {
+        int32_t& x = (*m_redundancy)[num];
+        if (static_cast<int32_t>(a.redundancy()) > x) x = static_cast<int32_t>(a.redundancy());
+      }
+
+      if (m_tail && (a.insert_size() > 0)
+          && (a.mate_reference_target_id() == a.reference_target_id())
+          && !concordant_alternative_placement(a)
+          && (m_tail_seen.find(num) == m_tail_seen.end())) {
+        string orientation;
+        if (a.aux_get_Z("XP", orientation) && (orientation == m_tail_orientation)) {
+          // A mate that maps redundantly has more than one record; the pair is counted once.
+          m_tail_seen.insert(num);
+          dp_tail_pair t;
+          t.tid = r.tid;
+          t.tlen = a.insert_size();
+          m_tail->push_back(t);
+        }
+      }
     }
 
   private:
     dp_mate_index* m_out;
+    vector<dp_tail_pair>* m_tail;
+    string m_tail_orientation;
+    map<string, int32_t>* m_redundancy;
+    set<string> m_tail_seen;
   };
 
   // Counts the three read categories at a junction side (used to fill the DP evidence fields), and
@@ -538,6 +579,7 @@ namespace breseq {
     uint32_t    end;     // higher coordinate
     char        strand;  // focal-read strand: 'F' or 'R'
     bool        redundant; // majority of this region's discordant reads mapped redundantly (multicopy side)
+    string      orientation; // the detector bin's pair orientation: FR, RF, FF, EV, or XS (cross-sequence)
     // Distinct <read1>__<read2>__<insert_size> pair keys in this region -> that read's aligned extent.
     map<string, dp_key_extent> keys;
   };
@@ -1147,6 +1189,121 @@ namespace breseq {
     m.mu = mu; m.size = size; m.ok = true;
   }
 
+  // P(X >= m) for X ~ Poisson(mu), summed UPWARD from m. Never 1 - P(X < m): mu is tiny for the null
+  // below, so that subtraction would be pure rounding noise, and it differs between glibc and Apple's
+  // libm. Terms past the mode only shrink, so the sum stops once one no longer changes it.
+  static double dp_poisson_upper_tail(int32_t m, double mu)
+  {
+    if (m <= 0) return 1.0;
+    if (!(mu > 0.0)) return 0.0;
+    double t = exp(-mu + static_cast<double>(m) * log(mu) - lgamma(static_cast<double>(m) + 1.0));
+    double sum = 0.0;
+    for (int32_t i = m; i < m + 10000000; i++) {
+      sum += t;
+      if (static_cast<double>(i) > mu && (t == 0.0 || t <= sum * 1e-17)) break;
+      t *= mu / static_cast<double>(i + 1);
+    }
+    return (sum < 1.0) ? sum : 1.0;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Null for DP items that the library's own insert-size tail can produce by chance.
+  //
+  // A pair in the library's orientation, on one sequence, whose fragment is merely longer than the
+  // cutoff is discordant, and its mate is always one insert length away -- never "anywhere in the
+  // genome", which is what the floor of dp_background_model assumes (two mates landing independently
+  // in two windows, (w/G)^2 per pair). Such pairs only ever fake one kind of DP: a deletion-type edge
+  // in the library orientation whose sides sit about (insert - typical insert) apart. A heavy-tailed
+  // library has thousands of them (SRR21198993, MiSeq 2x300: median insert 178, 3,533 pairs past the
+  // 926-bp cutoff in 10 Mb), and three or four of them coincide in two seeder windows often enough
+  // that the run had 13 accepted DPs, all 3-4 pairs, none with a coverage change or a split read,
+  // each scored background_e_value ~1e-11. The edge-weight fit cannot catch this: the candidate
+  // regions are already seeded with >= --discordant-pair-seed reads, so the spectrum it fits has no
+  // weight-1 or weight-2 bins and the fit falls to the floor.
+  //
+  // Closed form, counting each chance cluster once at its LEFTMOST pair. For tail pair i on a sequence
+  // of length L, another tail pair joins a cluster anchored at i when its start falls in [s_i, s_i+w)
+  // -- chance w/L under uniform placement -- and its mate end lies within w of i's, i.e. its insert is
+  // within +/-w of i's. The number that join is then ~Poisson(mu_i), mu_i = (w/L) * n_i with n_i the
+  // other tail pairs on that sequence with |tlen_j - tlen_i| <= w, and by linearity alone
+  //   E(k | D) = sum over i with |tlen_i - D| <= w of P(Poisson(mu_i) >= k - 1)
+  // is the expected number of chance clusters of >= k pairs at fragment size D. It is specific to D so
+  // that a real event whose implied insert lies where the tail has no pairs is not judged against the
+  // density near the cutoff; summed over every i it is the run-wide count reported in the summary.
+  // On SRR21198993 it gives 14.1 clusters of >= 3 and 0.46 of >= 4; placing the same 3,533 pairs at
+  // random positions 100 times (keeping their inserts) gave 12 and ~0.5, against 15 and 1 observed.
+  // The leftmost-anchor count is slightly high (a cluster of 4 is also counted at its second pair), so
+  // the approximation errs conservative. w is the seeder's own window, median + 2.42 * MAD.
+  // ---------------------------------------------------------------------------------------------
+  struct dp_insert_tail_null {
+    double w;
+    uint64_t n_pairs;
+    vector<pair<int32_t, double> > tlen_mu;   // (tlen, mu_i), sorted -- the order every sum runs in
+
+    dp_insert_tail_null() : w(0.0), n_pairs(0) {}
+    bool ok() const { return (w > 0.0) && !tlen_mu.empty(); }
+
+    void build(const vector<dp_tail_pair>& pairs, const map<int32_t, int32_t>& seq_length, double window)
+    {
+      w = window;
+      n_pairs = pairs.size();
+      tlen_mu.clear();
+      if (!(w > 0.0)) return;
+      map<int32_t, vector<int32_t> > by_tid;
+      for (size_t i = 0; i < pairs.size(); i++) by_tid[pairs[i].tid].push_back(pairs[i].tlen);
+      for (map<int32_t, vector<int32_t> >::iterator it = by_tid.begin(); it != by_tid.end(); it++) {
+        map<int32_t, int32_t>::const_iterator li = seq_length.find(it->first);
+        if (li == seq_length.end() || li->second <= 0) continue;
+        double L = static_cast<double>(li->second);
+        vector<int32_t>& t = it->second;
+        sort(t.begin(), t.end());
+        for (size_t i = 0; i < t.size(); i++) {
+          // Others within +/-w of this insert (inclusive), not counting this pair itself.
+          vector<int32_t>::const_iterator lo = lower_bound(t.begin(), t.end(), static_cast<int32_t>(ceil(t[i] - w)));
+          vector<int32_t>::const_iterator hi = upper_bound(t.begin(), t.end(), static_cast<int32_t>(floor(t[i] + w)));
+          double n_i = static_cast<double>((hi - lo) - 1);
+          tlen_mu.push_back(make_pair(t[i], n_i * w / L));
+        }
+      }
+      sort(tlen_mu.begin(), tlen_mu.end());
+    }
+
+    // Expected chance clusters of >= k tail pairs at fragment size D (all sizes when D < 0), at a site
+    // whose reads are written at `redundancy` copies of a repeat and so carry that many copies' worth
+    // of tail pairs (every mu_i scaled by it; 1 everywhere else).
+    double e_value(int32_t k, double D, double redundancy = 1.0) const
+    {
+      if (!ok()) return 0.0;
+      vector<pair<int32_t, double> >::const_iterator b = tlen_mu.begin(), e = tlen_mu.end();
+      if (D >= 0.0) {
+        b = lower_bound(tlen_mu.begin(), tlen_mu.end(), make_pair(static_cast<int32_t>(ceil(D - w)), -1.0));
+        e = upper_bound(tlen_mu.begin(), tlen_mu.end(),
+                        make_pair(static_cast<int32_t>(floor(D + w)), std::numeric_limits<double>::max()));
+      }
+      double sum = 0.0;
+      for (vector<pair<int32_t, double> >::const_iterator it = b; it != e; it++)
+        sum += dp_poisson_upper_tail(k - 1, redundancy * it->second);
+      return sum;
+    }
+  };
+
+  // The fragment size an edge's own seeding pairs imply: the median |insert| of its pair keys
+  // (<read1>__<read2>__<insert_size>). Negative if no key carries a usable insert.
+  static double dp_seed_median_insert(const vector<string>& keys)
+  {
+    vector<int32_t> v;
+    for (size_t i = 0; i < keys.size(); i++) {
+      size_t p = keys[i].rfind("__");
+      if (p == string::npos) continue;
+      int32_t d = abs(from_string<int32_t>(keys[i].substr(p + 2)));
+      if (d > 0) v.push_back(d);
+    }
+    if (v.empty()) return -1.0;
+    sort(v.begin(), v.end());
+    size_t n = v.size();
+    return (n % 2) ? static_cast<double>(v[n / 2]) : 0.5 * (static_cast<double>(v[n / 2 - 1]) + static_cast<double>(v[n / 2]));
+  }
+
   // Poisson pmf P(X=v; mu).
   static double dp_poisson_pmf(uint32_t v, double mu)
   {
@@ -1522,6 +1679,7 @@ namespace breseq {
         r.start  = from_string<uint32_t>(f[1]);
         r.end    = from_string<uint32_t>(f[2]);
         r.strand = f[3].empty() ? '>' : f[3][0];   // facing: '>' right, '<' left
+        r.orientation = f[4];
 
         // 'redundant' is column index 7 (1 = tie-broken multicopy side). Absent in older CSVs.
         r.redundant = (f.size() >= 8 && f[7] == "1");
@@ -1694,13 +1852,45 @@ namespace breseq {
     // exact rather than estimated from a read length (see dp_mate_reference_span). Must outlive the
     // scanner, which only borrows it.
     dp_mate_index mate_index;
+    // The library's insert-size tail, collected in the same pass (see dp_insert_tail_null).
+    const string tail_orientation = paired_library_orientation_name(summary);
+    dp_insert_tail_null tail_null;
+    map<string, int32_t> pair_redundancy;   // pair number -> largest X1 of its mates, when > 1
     if (scanner) {
       dp_mate_indexer indexer(settings.reference_bam_file_name, settings.reference_fasta_file_name);
+      vector<dp_tail_pair> tail_pairs;
+      indexer.set_tail_collector(&tail_pairs, tail_orientation, &pair_redundancy);
       indexer.build(mate_index);
       scanner->set_mate_index(&mate_index);
       cerr << "  Discordant pair (DP): indexed " << mate_index.size()
            << " read pairs with a discordant alignment (exact mate ends)." << endl;
+
+      // The seeder's window, from the same read file set dp_load_insert_model uses (the most pairs).
+      double tail_w = 0.0, best_mapped = -1.0;
+      const PairedMappingDistanceDistributionSummaries& pmdd = summary.preliminary_paired_mapping_distance_distribution;
+      for (PairedMappingDistanceDistributionSummaries::const_iterator it = pmdd.begin(); it != pmdd.end(); it++) {
+        if (it->second.mapped_pairs > best_mapped) {
+          best_mapped = it->second.mapped_pairs;
+          tail_w = it->second.median + 2.42 * it->second.mad;
+        }
+      }
+      map<int32_t, int32_t> seq_length;
+      for (size_t i = 0; i < tail_pairs.size(); i++)
+        if (seq_length.find(tail_pairs[i].tid) == seq_length.end())
+          seq_length[tail_pairs[i].tid] = indexer.sequence_length(tail_pairs[i].tid);
+      tail_null.build(tail_pairs, seq_length, tail_w);
+
+      DiscordantPairSummary& dps = summary.discordant_pair;
+      dps.insert_tail_pairs = tail_null.n_pairs;
+      dps.insert_tail_expected_3 = tail_null.e_value(3, -1.0);
+      dps.insert_tail_expected_4 = tail_null.e_value(4, -1.0);
+      cerr << "  Discordant pair (DP) insert tail: " << tail_null.n_pairs << " " << tail_orientation
+           << " pairs beyond the cutoff; chance clusters expected: >=3 "
+           << to_string(dps.insert_tail_expected_3, 3, true) << ", >=4 "
+           << to_string(dps.insert_tail_expected_4, 3, true) << "." << endl;
     }
+    // Expected chance clusters for each emitted item, by breakpoint, for the fold-in below.
+    map<string, double> tail_e_by_breakpoint;
 
     // Items already emitted, keyed by the six side fields they were placed at. A DP item is identified
     // in a .gd by exactly those fields, so a second item at the same breakpoint is not a near-duplicate
@@ -1740,6 +1930,38 @@ namespace breseq {
       } else {
         s1_seq_id = regions[b].seq_id; s1_pos = pos_b; s1_strand = strand_b;
         s2_seq_id = regions[a].seq_id; s2_pos = pos_a; s2_strand = strand_a;
+      }
+
+      // Is this an edge the insert-size tail can produce? Same sequence, both regions in the library's
+      // own orientation, the left one facing right and the right one facing left: a deletion-type
+      // junction. Every other kind (inversions, RF/FF/EV, cross-sequence) keeps the background above.
+      bool tail_class = false;
+      double tail_D = -1.0;
+      double tail_redundancy = 1.0;
+      if (tail_null.ok()) {
+        const dp_region_row& ra = regions[a];
+        const dp_region_row& rb = regions[b];
+        if ((ra.seq_id == rb.seq_id) && (ra.orientation == tail_orientation) && (rb.orientation == tail_orientation)) {
+          const dp_region_row& left  = (ra.start <= rb.start) ? ra : rb;
+          const dp_region_row& right = (ra.start <= rb.start) ? rb : ra;
+          if ((left.strand == '>') && (right.strand == '<')) {
+            const vector<string>& seed_keys = edge_keys[edges[e].second];
+            tail_D = dp_seed_median_insert(seed_keys);
+            tail_class = (tail_D > 0.0);
+            // The copies of a repeat its seed pairs were written at (the median over them, 1 if unique).
+            vector<int32_t> r;
+            for (size_t i = 0; i < seed_keys.size(); i++) {
+              map<string, int32_t>::const_iterator ri = pair_redundancy.find(dp_read_num(seed_keys[i].substr(0, seed_keys[i].find("__"))));
+              r.push_back((ri == pair_redundancy.end()) ? 1 : ri->second);
+            }
+            if (!r.empty()) {
+              sort(r.begin(), r.end());
+              size_t n = r.size();
+              tail_redundancy = (n % 2) ? static_cast<double>(r[n / 2])
+                                        : 0.5 * (static_cast<double>(r[n / 2 - 1]) + static_cast<double>(r[n / 2]));
+            }
+          }
+        }
       }
 
       // Initial (region-derived) breakpoint estimate. The overlapping-mate exclusion in every
@@ -2022,7 +2244,8 @@ namespace breseq {
           kept["candidate_discordant_count"] = to_string(merged_weight);
           // Keep the reported expectation describing the count now shown beside it.
           if (background.ok)
-            kept["background_e_value"] = to_string(background.e_value(merged_weight), 3, true);
+            kept["background_e_value"] = to_string(max(background.e_value(merged_weight),
+                                                       tail_e_by_breakpoint[breakpoint_key]), 3, true);
           // Redundancy is the only other thing that can differ: it comes from the regions, and this
           // edge's regions are not the kept item's. A side seen as redundant by either stays redundant.
           if (side1_repeat || side1_redundant_reads) {
@@ -2226,8 +2449,14 @@ namespace breseq {
 
       // How many pairs the spurious-pair background would be expected to place at this junction, across
       // every candidate junction tested. Reported for every item so the floor above can be audited.
-      if (background.ok)
-        dp["background_e_value"] = to_string(background.e_value(weight), 3, true);
+      //
+      // For an edge the insert-size tail can produce, the larger of that and the tail null's expected
+      // chance clusters as strong as this one at this fragment size. The tail null is ~0 in an ordinary
+      // library, so there the field (and the outcome) is exactly what it was.
+      const int32_t k_tail = (k_distinct < 0) ? 0 : k_distinct;
+      const double tail_e = tail_class ? tail_null.e_value(k_tail, tail_D, tail_redundancy) : 0.0;
+      if (background.ok || tail_class)
+        dp["background_e_value"] = to_string(max(background.ok ? background.e_value(weight) : 0.0, tail_e), 3, true);
 
       // Local frequency: discordant pairs vs concordant pairs spanning the SAME breakpoint, i.e. the
       // variant and reference observations of one sampling event. The usable sides on the lowest-
@@ -2313,8 +2542,18 @@ namespace breseq {
       // and 2 is what the floor ruled out. (In a library whose discordant pairs were mostly its own
       // long fragments, SRR21198993, 539 of 579 accepted items were below a floor of 8.) Rejected,
       // not dropped, so the item is still in marginal.html with its counts.
-      if ((k_distinct > 0) && (k_distinct < min_pairs)) {
+      bool below_floor = (k_distinct > 0) && (k_distinct < min_pairs);
+      if (below_floor) {
         dp.add_reject_reason("DISCORDANT_PAIR_SUPPORT");
+      }
+      // The same question for an edge the insert-size tail can produce, against the null that fits it:
+      // are this many pairs at this fragment size more than chance clusters of the tail would give?
+      if (tail_class && (k_tail > 0) && (settings.discordant_pair_background_e_value_cutoff > 0.0)
+          && (tail_e > settings.discordant_pair_background_e_value_cutoff)) {
+        if (!below_floor) {
+          dp.add_reject_reason("DISCORDANT_PAIR_SUPPORT");
+          summary.discordant_pair.items_rejected_insert_tail++;   // the floor alone would have kept it
+        }
       }
 
       // The original skew test, now only applied where it has power (see above).
@@ -2342,6 +2581,7 @@ namespace breseq {
       }
 
       emitted_by_breakpoint[breakpoint_key] = dp_gd.add(dp);
+      tail_e_by_breakpoint[breakpoint_key] = tail_e;
     }
 
     if (scanner) delete scanner;

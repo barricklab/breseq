@@ -406,6 +406,57 @@ ignored there because a sequence end is where their statistic stops being measur
 artifact, and a cross-sequence DP sits at two contig ends *by construction*. Adding DP to that rule
 would silently discard every translocation call.
 
+**DP's background has a second null for the library's own insert-size tail** (`dp_insert_tail_null`,
+`dp_evidence.cpp`). A pair in the library orientation, on one sequence, whose fragment is merely
+longer than the cutoff is discordant, and its mate is always one insert length away. Such pairs can
+fake only a deletion-type DP (left side facing right, right side facing left, both regions in the
+majority orientation), and a heavy-tailed library has thousands of them: SRR21198993 (Tolypothrix
+PCC 7712, MiSeq 2x300) had a median insert of 178, 3,533 pairs past the 926-bp cutoff in 10 Mb, and
+13 accepted DPs. All 13 were deletion-type, 75-360 bp, 3-4 pairs each, with no coverage change or split
+read, and each was scored `background_e_value` ~1e-11. The edge-weight background fit could not catch
+them. The candidate regions are already seeded with `--discordant-pair-seed` (3) reads, so the
+spectrum had no weight-1 or weight-2 edges, and the fit fell to its uniform-placement floor,
+N·(w/G)², which assumes a chance pair's mates land independently anywhere in the genome.
+
+The second null is a closed form that counts each chance cluster once, at its leftmost pair. For tail
+pair i, the others that could join it are the n_i tail pairs on that sequence whose insert is within
+w (the seeder window, median + 2.42·MAD) of its own. Each lands in i's window with chance w/L, so the
+number that join is Poisson with mean μ_i = n_i·w/L, and
+
+  E(k | D) = Σ over pairs i with |insert_i − D| ≤ w of P(Poisson(μ_i) ≥ k−1)
+
+is the expected number of chance clusters of k or more pairs at fragment size D, the item's seed
+median insert. On SRR21198993 this gave 14.1 clusters of ≥ 3 and 0.46 of ≥ 4, against 12 and ~0.5
+from 100 randomized placements and 15 and 1 observed.
+- **Repeats:** a read that maps equally well to several copies of a repeat is written at every copy
+  (X1 > 1), so each copy carries all the copies' tail pairs, while the null counts each pair once.
+  An item's μ_i are therefore multiplied by its redundancy r, the median over its seed pairs of the
+  larger mate X1. Without that, the one SRR21198993 DP left after the null was a 6-pair item in a
+  4-copy repeat on plasmid CP063787, at about 5× the plasmid's depth: E(6) was 2.7e-4 at r = 1 and is
+  0.20 at r = 4.
+- **Self-inclusion:** a real event's own discordant pairs are tail pairs too, so they sit in its own
+  null. This is conservative and matters only for a real event with very few pairs on a small
+  sequence. In the short suite it raised the reported e-value of 9 DP items without changing any outcome.
+- **How it is applied:** a deletion-type item whose E exceeds `--discordant-pair-background-e-value-cutoff` is
+  rejected `DISCORDANT_PAIR_SUPPORT`, and its `background_e_value` is the larger of the two nulls.
+- **What it leaves alone:** every other class keeps the fitted background.
+- **Why it is size-specific:** a real event whose implied insert lies beyond the tail is not judged
+  against the density near the cutoff.
+- **The cost:** a real deletion with only a few pairs, inside the dense part of the tail, is rejected.
+  In consensus mode such a deletion is still called from MC/JC.
+
+Two things limit where it matters:
+- **The tail beyond the cutoff is capped.** When the tail is evenly spread, the cutoff estimator
+  (`coverage_distribution.cpp`, HEAVY-TAILED LIBRARIES) moves the cutoff out until only 0.1% of pairs
+  lie beyond it, so chance clusters need very deep coverage to be common.
+- **The skew test usually rejects them first.** It does so wherever concordant pairs can span a
+  breakpoint, so chance clusters survive it only in a library whose mates overlap
+  (`expected_concordant_count` ≪ `--discordant-pair-minimum-crossing`), as in SRR21198993.
+
+`tests/dp_insert_tail_background` reproduces that regime on a 12-kb reference. It has fewer than 20
+pair-distance regions, so the cutoff stays put. A denser tail there gives the edge-weight fit its
+weight-1 and weight-2 edges, and the floor then rises past every chance cluster on its own.
+
 **Concordant rescue of pairs between near-identical copies** (`rescue_concordant_pair`,
 `resolve_alignments.cpp`; `--pair-rescue-max-log10-likelihood-loss`, default 3,
 `--pair-rescue-max-extra-edits`, default 3). `classify_pair` only sees each mate's BEST-score

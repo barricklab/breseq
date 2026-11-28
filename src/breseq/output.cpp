@@ -3013,6 +3013,17 @@ string html_discordant_pair_gates_string(const Settings& settings, Summary& summ
                 + " candidate junctions: " + bg
                 + "; E-value cutoff " + to_string(d.background_e_value_cutoff, 3, false))) << endl;
 
+  // Gate 1b: the insert-size tail, the null for deletion-type items in the library's orientation.
+  if (d.insert_tail_pairs > 0) {
+    ss << tr(td("insert-size tail")
+             + td(to_string(d.insert_tail_pairs) + " pairs")
+             + td("pairs in the library orientation that are discordant only because the fragment is longer than the"
+                  " cutoff; uniformly placed, they would form " + to_string(d.insert_tail_expected_3, 3, true)
+                  + " chance clusters of &ge; 3 pairs and " + to_string(d.insert_tail_expected_4, 3, true)
+                  + " of &ge; 4. A deletion-type item is tested against the clusters expected at its own fragment size"
+                  " with the E-value cutoff above")) << endl;
+  }
+
   // Gate 2: the local frequency test -- the operative accept/reject rule.
   ss << tr(td("local frequency")
            + td(d.frequency_cutoff > 0.0
@@ -3043,7 +3054,10 @@ string html_discordant_pair_gates_string(const Settings& settings, Summary& summ
   string tally = to_string(d.items_accepted) + " accepted";
   if (d.items_rejected_frequency) tally += ", " + to_string(d.items_rejected_frequency) + " rejected (frequency)";
   if (d.items_rejected_skew)      tally += ", " + to_string(d.items_rejected_skew) + " rejected (skew)";
-  if (d.items_rejected_support)   tally += ", " + to_string(d.items_rejected_support) + " rejected (too few bridging pairs)";
+  if (d.items_rejected_support)   tally += ", " + to_string(d.items_rejected_support) + " rejected (too few bridging pairs"
+                                         + (d.items_rejected_insert_tail
+                                            ? (", " + to_string(d.items_rejected_insert_tail) + " explained by the insert-size tail")
+                                            : string()) + ")";
   if (d.items_ignored_circular)   tally += ", " + to_string(d.items_ignored_circular) + " circular-origin artifact";
   if (d.items_dropped_unsupported)
     tally += ", " + to_string(d.items_dropped_unsupported)

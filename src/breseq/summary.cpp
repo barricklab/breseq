@@ -476,6 +476,9 @@ void to_json(json& j, const DiscordantPairSummary& s)
     {"candidate_junctions", s.candidate_junctions},
     {"background_mean", s.background_mean},
     {"background_size", s.background_size},
+    {"insert_tail_pairs", s.insert_tail_pairs},
+    {"insert_tail_expected_3", s.insert_tail_expected_3},
+    {"insert_tail_expected_4", s.insert_tail_expected_4},
     {"items_tested", s.items_tested},
     {"items_dropped_unsupported", s.items_dropped_unsupported},
     {"items_merged_duplicate", s.items_merged_duplicate},
@@ -483,6 +486,7 @@ void to_json(json& j, const DiscordantPairSummary& s)
     {"items_rejected_frequency", s.items_rejected_frequency},
     {"items_rejected_skew", s.items_rejected_skew},
     {"items_rejected_support", s.items_rejected_support},
+    {"items_rejected_insert_tail", s.items_rejected_insert_tail},
     {"items_sibling_pooled", s.items_sibling_pooled},
     {"items_ignored_circular", s.items_ignored_circular},
   };
@@ -511,6 +515,9 @@ void from_json(const json& j, DiscordantPairSummary& s)
   s.candidate_junctions = get_uint64_or_default(j, "candidate_junctions");
   s.background_mean = get_double_or_default(j, "background_mean");
   s.background_size = get_double_or_default(j, "background_size");
+  s.insert_tail_pairs = get_uint64_or_default(j, "insert_tail_pairs");
+  s.insert_tail_expected_3 = get_double_or_default(j, "insert_tail_expected_3");
+  s.insert_tail_expected_4 = get_double_or_default(j, "insert_tail_expected_4");
   s.items_tested = get_uint64_or_default(j, "items_tested");
   s.items_dropped_unsupported = get_uint64_or_default(j, "items_dropped_unsupported");
   s.items_merged_duplicate = get_uint64_or_default(j, "items_merged_duplicate");
@@ -518,6 +525,7 @@ void from_json(const json& j, DiscordantPairSummary& s)
   s.items_rejected_frequency = get_uint64_or_default(j, "items_rejected_frequency");
   s.items_rejected_skew = get_uint64_or_default(j, "items_rejected_skew");
   s.items_rejected_support = get_uint64_or_default(j, "items_rejected_support");
+  s.items_rejected_insert_tail = get_uint64_or_default(j, "items_rejected_insert_tail");
   s.items_sibling_pooled = get_uint64_or_default(j, "items_sibling_pooled");
   s.items_ignored_circular = get_uint64_or_default(j, "items_ignored_circular");
 }
