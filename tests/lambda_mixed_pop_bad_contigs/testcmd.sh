@@ -19,6 +19,7 @@ TESTCMD="\
         echo 'Unmapped read fastq file not created!'; \
         exit 1; \
     fi \
+    && bash ${SELF}/check.sh ${SELF}/data/annotated.gd \
     "
 
 do_test $1 ${SELF}

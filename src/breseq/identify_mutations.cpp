@@ -847,6 +847,10 @@ identify_mutations_pileup::identify_mutations_pileup(
 , _total_reference_length(summary.sequence_conversion.total_reference_sequence_length)
 , _this_deletion_reaches_seed_value(false)
 , _this_deletion_redundant_reached_zero(false)
+, _this_deletion_first_covered(UNDEFINED_UINT32)
+, _this_deletion_last_covered(UNDEFINED_UINT32)
+, _this_deletion_first_zero(UNDEFINED_UINT32)
+, _this_deletion_last_zero(UNDEFINED_UINT32)
 , _last_position_coverage_printed(0)
 , _print_per_position_file(print_per_position_file)
 , _dp_seed(settings.discordant_pair_seed)
@@ -2755,6 +2759,8 @@ void identify_mutations_pileup::at_target_start(const uint32_t tid)
 	_last_deletion_redundant_start_position = UNDEFINED_UINT32;
 	_last_deletion_redundant_end_position = UNDEFINED_UINT32;
 	_last_start_unknown_interval = UNDEFINED_UINT32;
+  _this_deletion_first_covered = _this_deletion_last_covered = UNDEFINED_UINT32;
+  _this_deletion_first_zero = _this_deletion_last_zero = UNDEFINED_UINT32;
 
   // Reset the Discordant Pair (DP) evidence variables (regions do not span reference boundaries)
   for (int bin = 0; bin < kDPnBins; bin++) {
@@ -3023,6 +3029,20 @@ void identify_mutations_pileup::check_deletion_completion(uint32_t seq_id, uint3
   if(!std::isnan(this_position_coverage.unique[1]) && (this_position_coverage.total <= _this_deletion_seed_cutoff)) {
     _this_deletion_reaches_seed_value = true;
   }
+
+  //## Where inside the open deletion TOTAL depth is zero, for the sequence-end taper test. Total counts
+  //## repeat reads (redundant/X1), so a base covered only by reads that cannot be placed uniquely is
+  //## covered here, though it is part of the MC.
+  if ((_last_deletion_start_position != UNDEFINED_UINT32) && !std::isnan(this_position_coverage.unique[1])
+      && (this_position_coverage.unique[1] <= _this_deletion_propagation_cutoff)) {
+    if (this_position_coverage.total > 0) {
+      if (_this_deletion_first_covered == UNDEFINED_UINT32) _this_deletion_first_covered = position;
+      _this_deletion_last_covered = position;
+    } else {
+      if (_this_deletion_first_zero == UNDEFINED_UINT32) _this_deletion_first_zero = position;
+      _this_deletion_last_zero = position;
+    }
+  }
 	
 	//## If we are in a deletion and rise back above the propagation cutoff OR we are at the end of this fragment (NAN),
   //## then record the current deletion.
@@ -3049,7 +3069,26 @@ void identify_mutations_pileup::check_deletion_completion(uint32_t seq_id, uint3
       del[LEFT_INSIDE_COV] = formatted_double(_left_inside_coverage_item.unique[1], 0).to_string();
       del[RIGHT_INSIDE_COV] = formatted_double(_last_position_coverage.unique[1], 0).to_string();
       del[RIGHT_OUTSIDE_COV] = formatted_double(this_position_coverage.unique[1], 0).to_string();
-      
+
+      // At a sequence end, how many of its bases have no reads at all, if they are one run against
+      // that end (a fragment-end taper reaches zero only in its last few bases); otherwise its length.
+      const uint32_t mc_length = _last_deletion_end_position - _last_deletion_start_position + 1;
+      const bool at_start = (_last_deletion_start_position == 1);
+      const bool at_end = (_last_deletion_end_position == target_length(seq_id));
+      if (at_start || at_end) {
+        uint32_t zero_length = mc_length;
+        if (_this_deletion_first_covered == UNDEFINED_UINT32) {
+          zero_length = mc_length;                          // no read anywhere in it
+        } else if (_this_deletion_first_zero == UNDEFINED_UINT32) {
+          zero_length = 0;
+        } else if (at_start && (_this_deletion_last_zero < _this_deletion_first_covered)) {
+          zero_length = _this_deletion_first_covered - _last_deletion_start_position;
+        } else if (!at_start && (_this_deletion_first_zero > _this_deletion_last_covered)) {
+          zero_length = _last_deletion_end_position - _this_deletion_last_covered;
+        }
+        del[SEQUENCE_END_ZERO_COVERAGE_LENGTH] = to_string<uint32_t>(zero_length);
+      }
+
 			_gd.add(del);
 		}
 		
@@ -3060,6 +3099,8 @@ void identify_mutations_pileup::check_deletion_completion(uint32_t seq_id, uint3
 		_last_deletion_end_position = UNDEFINED_UINT32;
 		_last_deletion_redundant_start_position = UNDEFINED_UINT32;
 		_last_deletion_redundant_end_position = UNDEFINED_UINT32;
+    _this_deletion_first_covered = _this_deletion_last_covered = UNDEFINED_UINT32;
+    _this_deletion_first_zero = _this_deletion_last_zero = UNDEFINED_UINT32;
 	}
   
   //## REDUNDANT COVERAGE

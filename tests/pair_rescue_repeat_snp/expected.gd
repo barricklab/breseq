@@ -11,7 +11,7 @@
 #=INPUT-READS	5392
 #=MAPPED-BASES	808800
 #=MAPPED-READS	5392
-MC	1	.	pair-rescue	19898	20000	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	left_inside_cov=18	left_outside_cov=19	locus_tag=–/–	right_inside_cov=0	right_outside_cov=NA
+MC	1	.	pair-rescue	19898	20000	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ignore=SEQUENCE_END	left_inside_cov=18	left_outside_cov=19	locus_tag=–/–	right_inside_cov=0	right_outside_cov=NA	sequence_end_zero_coverage_length=3
 UN	2	.	pair-rescue	1	18
 UN	3	.	pair-rescue	25	25
 UN	4	.	pair-rescue	5202	5304

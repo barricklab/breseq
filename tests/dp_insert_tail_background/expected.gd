@@ -11,8 +11,8 @@
 #=INPUT-READS	8066
 #=MAPPED-BASES	1209900
 #=MAPPED-READS	8066
-MC	1	.	dp-insert-tail	1	208	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	left_inside_cov=0	left_outside_cov=NA	locus_tag=–/–	right_inside_cov=71	right_outside_cov=72
-MC	2	.	dp-insert-tail	11861	12000	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	left_inside_cov=71	left_outside_cov=72	locus_tag=–/–	right_inside_cov=0	right_outside_cov=NA
+MC	1	.	dp-insert-tail	1	208	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ignore=SEQUENCE_END	left_inside_cov=0	left_outside_cov=NA	locus_tag=–/–	right_inside_cov=71	right_outside_cov=72	sequence_end_zero_coverage_length=2
+MC	2	.	dp-insert-tail	11861	12000	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ignore=SEQUENCE_END	left_inside_cov=71	left_outside_cov=72	locus_tag=–/–	right_inside_cov=0	right_outside_cov=NA	sequence_end_zero_coverage_length=5
 CN	3	.	dp-insert-tail	1	100	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0.112	tile_size=100
 CN	4	.	dp-insert-tail	11901	12000	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0.181	tile_size=100
 UN	5	.	dp-insert-tail	1	11

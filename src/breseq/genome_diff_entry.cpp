@@ -111,6 +111,9 @@ namespace breseq {
   const char* START_RANGE="start_range";
   const char* END_RANGE="end_range";
   const char* LEFT_OUTSIDE_COV = "left_outside_cov";
+  // MC touching a sequence end: bases with zero total depth, when they are one run against that end
+  // (else the MC's length). See MutationPredictor::ignore_missing_coverage_taper_at_linear_end.
+  const char* SEQUENCE_END_ZERO_COVERAGE_LENGTH = "sequence_end_zero_coverage_length";
   const char* LEFT_INSIDE_COV = "left_inside_cov";
   const char* RIGHT_INSIDE_COV = "right_inside_cov";
   const char* RIGHT_OUTSIDE_COV = "right_outside_cov";

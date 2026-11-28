@@ -668,6 +668,12 @@ namespace breseq {
 		uint32_t _last_deletion_redundant_end_position;
 		bool _this_deletion_reaches_seed_value;
 		bool _this_deletion_redundant_reached_zero;
+		// Within the open deletion: first/last base with TOTAL depth (unique + redundant/X1) above zero,
+		// and first/last with none. Used only for an MC touching a sequence end (its taper test).
+		uint32_t _this_deletion_first_covered;
+		uint32_t _this_deletion_last_covered;
+		uint32_t _this_deletion_first_zero;
+		uint32_t _this_deletion_last_zero;
 		uint32_t _last_position_coverage_printed;
 		position_coverage _left_outside_coverage_item;
 		position_coverage _left_inside_coverage_item;

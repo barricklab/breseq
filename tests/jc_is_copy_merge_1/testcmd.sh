@@ -28,6 +28,7 @@ TESTCMD="\
     -r ${DATADIR}/annamia_is630/AP025630_is630_windows.gbk.gz \
     ${DATADIR}/annamia_is630/DRR285493_subset_1.fastq.gz \
     ${DATADIR}/annamia_is630/DRR285493_subset_2.fastq.gz \
+    && bash ${SELF}/check.sh ${SELF}/data/annotated.gd \
     "
 
 do_test $1 ${SELF}

@@ -2842,6 +2842,61 @@ namespace breseq {
     }
   }
 
+  // The other linear-end case: missing coverage that is only the coverage taper at the physical end
+  // of a linear molecule, with no repeat to explain it.
+  //
+  // No read runs past the end of a linear molecule, so depth falls off over about one fragment length
+  // of it, and the last few bases may have no reads at all. Those seed an MC, which then propagates
+  // inward through the taper until unique depth passes the propagation cutoff (half the average). At
+  // the ends of Vibrio phage vB_VcorM_GR28A (MT366762, 117x, cutoff 60) depth ran 0 x20, 1, 1, 3, 7,
+  // 14, 22 ... 56 at base 181, and gave MC 1-186 and MC 153878-154046. The only uncovered bases were its
+  // 20-bp terminal repeat, which the molecule probably lacks. At the right end of Vibrio phage B1_1
+  // (HG992588) a 247-bp direct terminal repeat runs to the last base: reads that fit both copies are
+  // written at both, so unique depth there was 5-11, but total depth was 13-30 and reached zero only
+  // in the last 4 bases. MC 76688-77004 had no redundant range, because unique depth was not zero, so
+  // ignore_missing_coverage_at_linear_end_repeat did not apply.
+  //
+  // A real loss at an end has no reads over nearly its whole length, so the test is how many of an
+  // end MC's bases have no reads at all, counting repeat reads as reads. identify_mutations writes that
+  // as sequence_end_zero_coverage_length when those bases are one run against the end, and the MC's
+  // length otherwise. An MC is tagged SEQUENCE_END when:
+  //   - its sequence is not circular, and it touches exactly one end;
+  //   - at most kMaxZero of its bases are uncovered, all against that end. A loss that short cannot
+  //     be told from end processing anyway;
+  //   - it is no longer than one fragment: the largest paired distance cutoff, or the longest read
+  //     without pairs. The taper cannot reach further, and the cap keeps a partly lost end -- low but
+  //     non-zero depth over kilobases, such as a polymorphic terminal deletion -- from being hidden.
+  // A contig with no reads at all (lambda_mixed_pop_bad_contigs) is all zero and is still called.
+  void MutationPredictor::ignore_missing_coverage_taper_at_linear_end(Settings& settings, Summary& summary, cGenomeDiff& gd)
+  {
+    (void) settings;
+    const int32_t kMaxZero = 25;
+
+    double max_fragment = 0.0;
+    for (PairedMappingDistanceDistributionSummaries::const_iterator it = summary.preliminary_paired_mapping_distance_distribution.begin();
+         it != summary.preliminary_paired_mapping_distance_distribution.end(); it++)
+      max_fragment = max(max_fragment, it->second.distance_cutoff);
+    if (!(max_fragment > 0.0) && (summary.sequence_conversion.read_length_max != UNDEFINED_UINT32))
+      max_fragment = static_cast<double>(summary.sequence_conversion.read_length_max);
+    if (!(max_fragment > 0.0)) return;
+
+    diff_entry_list_t mc = gd.get_list(make_vector<gd_entry_type>(MC));
+    for (diff_entry_list_t::iterator it = mc.begin(); it != mc.end(); it++) {
+      cDiffEntry& m = **it;
+      if (m.entry_exists(IGNORE) || m.entry_exists(REJECT)) continue;
+      if (!m.entry_exists(SEQUENCE_END_ZERO_COVERAGE_LENGTH)) continue;
+      if (!ref_seq_info.seq_id_exists(m[SEQ_ID])) continue;
+      cAnnotatedSequence& seq = ref_seq_info[m[SEQ_ID]];
+      if (seq.is_circular()) continue;
+      const int32_t seq_length = static_cast<int32_t>(seq.get_sequence_length());
+      const int32_t start = n(m[START]), end = n(m[END]);
+      if ((start == 1) == (end == seq_length)) continue;      // touches neither end, or both
+      if (static_cast<double>(end - start + 1) > max_fragment) continue;
+      if (n(m[SEQUENCE_END_ZERO_COVERAGE_LENGTH]) > kMaxZero) continue;
+      m[IGNORE] = "SEQUENCE_END";
+    }
+  }
+
   // A discordant pair (DP) item that is only the origin of a circular sequence lying inside a
   // repeat -- the DP counterpart of the junction re-placement in prepare_junctions().
   //
@@ -5052,6 +5107,7 @@ namespace breseq {
     prepare_junctions(settings, summary, gd);
     ignore_missing_coverage_at_repeat_origin(gd);
     ignore_missing_coverage_at_linear_end_repeat(gd);
+    ignore_missing_coverage_taper_at_linear_end(settings, summary, gd);
     ignore_discordant_pairs_at_repeat_origin(gd);
 
     ///

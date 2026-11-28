@@ -131,6 +131,7 @@ namespace breseq {
   extern const char* START_RANGE;
   extern const char* END_RANGE;
   extern const char* LEFT_OUTSIDE_COV;
+  extern const char* SEQUENCE_END_ZERO_COVERAGE_LENGTH;
   extern const char* LEFT_INSIDE_COV;
   extern const char* RIGHT_INSIDE_COV;
   extern const char* RIGHT_OUTSIDE_COV;

@@ -11,7 +11,7 @@
 #=INPUT-READS	5852
 #=MAPPED-BASES	792300
 #=MAPPED-READS	5282
-MC	1	.	mp-artifact	1	150	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	left_inside_cov=0	left_outside_cov=NA	locus_tag=–/–	right_inside_cov=19	right_outside_cov=20
+MC	1	.	mp-artifact	1	150	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ignore=SEQUENCE_END	left_inside_cov=0	left_outside_cov=NA	locus_tag=–/–	right_inside_cov=19	right_outside_cov=20	sequence_end_zero_coverage_length=1
 CN	2	.	mp-artifact	1	100	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0.118	tile_size=100
 CN	3	.	mp-artifact	5801	6000	2	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=2.13	tile_size=100
 CN	4	.	mp-artifact	19901	20000	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0.179	tile_size=100

@@ -583,6 +583,35 @@ swing between two sequences that should be equally covered -- in a G-rich juncti
 from CNery's fitted curves, is the likely fix, but it reaches every junction call and every JC
 golden, so it needs its own measured pass across the suites and real datasets.
 
+**MC at the end of a linear sequence is usually the coverage taper, and is ignored as
+`SEQUENCE_END`.** No read runs past the end of a linear molecule, so depth falls off over about one
+fragment length of it, and the last few bases may have no reads at all. Those seed an MC (seed cutoff
+0), and it then propagates inward through the whole taper until unique depth passes the propagation
+cutoff (half the average). Two rules in `mutation_predictor.cpp` tag such an MC
+`ignore=SEQUENCE_END`, which keeps it out of the MC→DEL predictors:
+- **`ignore_missing_coverage_at_linear_end_repeat`:** the end is one copy of a repeat, and the MC
+  is nearly all redundant range.
+- **`ignore_missing_coverage_taper_at_linear_end`:** the general case. `identify_mutations` writes
+  `sequence_end_zero_coverage_length` on every MC that touches a sequence end: the number of its
+  bases with zero TOTAL depth (unique + redundant/X1, so repeat-only coverage counts), when they are
+  one run against that end, and the MC's length otherwise. The MC is ignored when its sequence is
+  linear, it touches one end only, that count is at most 25, and it is no longer than one fragment
+  (the largest paired distance cutoff, or the longest read without pairs).
+
+The motivating cases (dcasm report 8):
+- **Vibrio phage GR28A, MT366762:** MC 1-186 and 153878-154046, at 117× with a cutoff of 60. The
+  only zero-depth bases were the 20-bp terminal repeat.
+- **Vibrio phage B1_1, HG992588:** MC 76688-77004, where a 247-bp direct terminal repeat runs to the
+  end. Unique depth there was 5-11, but total depth was 13-30 and was zero only in the last 4 bases.
+  The repeat MC had no redundant range, because unique depth was not zero, so the repeat rule did not
+  apply. The redundant range was deliberately left as it is: widening it to "unique below the cutoff
+  but redundant reads present" would change MC ranges at every repeat in every golden.
+
+A real loss at an end has no reads over nearly its whole length and stays called:
+`jc_is_copy_merge_1` (AP025630 1-1384 and 80011-81244, more than 1,000 zero-depth bases each) and
+`lambda_mixed_pop_bad_contigs` (contigs no read maps to) check it. With pre-aligned SAM input there is
+no read-length summary, so there is no fragment cap and the rule does nothing.
+
 Validation/annotation types: `CURA`, `FPOS`, `PHYL`, `TSEQ`, `PFLP`, `RFLP`, `PFGE`, `NOTE`, `MASK`
 
 ### Key modules
