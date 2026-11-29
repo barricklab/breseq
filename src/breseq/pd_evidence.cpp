@@ -115,13 +115,60 @@ namespace breseq {
     int32_t        shift_lo;
     int32_t        shift_hi;
 
-    pd_null() : floor(0.0), trunc(0), median(0), shift_lo(0), shift_hi(0) {}
+    //! Optional per-candidate censoring factor c(d), indexed by OBSERVED distance: the fraction of the
+    //  pairs of distance d covering the candidate that could have been placed uniquely (pd_censoring).
+    //  Empty for every ordinary candidate, which then reads exactly the genome-wide null; a candidate
+    //  next to a repeat gets a copy of the null with it set (see censored()).
+    vector<double> censor;
+    double         censor_norm;   // sum over d of g[d] * c(d): the censored null's normalizer
+
+    pd_null() : floor(0.0), trunc(0), median(0), shift_lo(0), shift_hi(0), censor_norm(1.0) {}
     bool ok() const { return !g.empty() && (trunc > 0) && (median > 0); }
     int32_t max_distance() const { return static_cast<int32_t>(g.size()) - 1; }
 
+    double c_at(int32_t d) const {
+      if (censor.empty() || (d < 0) || (d >= static_cast<int32_t>(censor.size()))) return 1.0;
+      return censor[d];
+    }
+
     double at(int32_t d) const {
       if ((d < 0) || (d >= static_cast<int32_t>(g.size()))) return floor;
-      return g[d] > floor ? g[d] : floor;
+      double v = censor.empty() ? g[d] : g[d] * c_at(d) / censor_norm;
+      return v > floor ? v : floor;
+    }
+
+    //! A copy of this null conditioned on the censoring factor `c` (indexed by observed distance, and
+    //  long enough to cover max_distance() + shift_hi), or false if nothing would be left. Both
+    //  components are renormalized: the null by censor_norm, and the event's density -- supporting(),
+    //  which now carries c -- by recomputing H(delta) = total_supporting(delta) for every size shift
+    //  searched. That is one pass over the distances per shift, which is why it is only done for a
+    //  candidate that is actually censored.
+    bool censored(const vector<double>& c, pd_null& out) const
+    {
+      out = *this;
+      out.censor = c;
+      out.censor_norm = 0.0;
+      for (int32_t d = 0; d <= max_distance(); d++) out.censor_norm += g[d] * out.c_at(d);
+      if (!(out.censor_norm > 0.0)) return false;
+      for (int32_t delta = out.shift_lo; (delta <= out.shift_hi) && !out.h_total.empty(); delta++)
+        out.h_total[static_cast<size_t>(delta - out.shift_lo)] = out.total_supporting(delta);
+      return true;
+    }
+
+    //! Mid-rank quantile of distance d under this null, optionally censored by `c` (empty = none):
+    //  the per-pair statistic the seed's rank-sum z is built from (identify_mutations.cpp).
+    static void quantiles(const vector<double>& g, const vector<double>& c, vector<double>& q)
+    {
+      q.assign(g.size(), 0.0);
+      double total = 0.0;
+      for (size_t d = 0; d < g.size(); d++) total += g[d] * ((d < c.size()) ? c[d] : 1.0);
+      if (!(total > 0.0)) return;
+      double below = 0.0;
+      for (size_t d = 0; d < g.size(); d++) {
+        double w = g[d] * ((d < c.size()) ? c[d] : 1.0);
+        q[d] = (below + 0.5 * w) / total;
+        below += w;
+      }
     }
 
     //! Build from the shared weighted histogram. `smooth` is the half-width of the moving average,
@@ -187,7 +234,9 @@ namespace breseq {
       if (gap <= 0.0) return 0.0;
       double usable = gap - static_cast<double>(delta < 0 ? -delta : 0);
       if (usable <= 0.0) return 0.0;
-      return g[L] * (usable / gap);
+      // Censoring acts on what is OBSERVED -- where the mates of a pair of reference distance d land --
+      // so it multiplies by c at d, whatever the fragment's true length was.
+      return g[L] * (usable / gap) * c_at(d);
     }
 
     double total_supporting(int32_t delta) const
@@ -335,8 +384,18 @@ namespace breseq {
   class pd_pair_scanner : public pileup_base {
   public:
     pd_pair_scanner(const string& bam, const string& fasta, int32_t max_span, const string& orientation, bool by_molecule)
-      : pileup_base(bam, fasta), m_max_span(max_span), m_orientation(orientation), m_by_molecule(by_molecule), m_out(NULL)
+      : pileup_base(bam, fasta), m_max_span(max_span), m_orientation(orientation), m_by_molecule(by_molecule), m_out(NULL),
+        m_tally(false), m_tally_lo(0)
       { set_print_progress(false); }
+
+    //! Also tally, over each collected window, how many reads START at each reference position in
+    //  each mate role and how many of them could be placed uniquely -- the input to pd_censoring. The
+    //  role is which way the read faces (pair_geometry): a right-facing read is the leftmost mate of a
+    //  pair in the library orientation, a left-facing one its partner.
+    void enable_placement_tally(const pair_geometry& geometry) { m_tally = true; m_geometry = geometry; }
+    int32_t tally_lo() const { return m_tally_lo; }
+    const vector<int32_t>& tally_all(int role) const { return m_all[role]; }
+    const vector<int32_t>& tally_observable(int role) const { return m_obs[role]; }
 
     int32_t tid_for_seq_id(const string& seq_id) const {
       for (uint32_t t = 0; t < num_targets(); t++)
@@ -353,6 +412,13 @@ namespace breseq {
       lo = max(1, lo);
       hi = min(seq_length(tid), hi);
       if (lo > hi) return;
+      if (m_tally) {
+        m_tally_lo = lo;
+        for (int role = 0; role < 2; role++) {
+          m_all[role].assign(static_cast<size_t>(hi - lo + 1), 0);
+          m_obs[role].assign(static_cast<size_t>(hi - lo + 1), 0);
+        }
+      }
       m_out = &out;
       do_fetch(seq_id + ":" + to_string(lo) + "-" + to_string(hi));
       m_out = NULL;
@@ -361,6 +427,24 @@ namespace breseq {
     void fetch_callback(const alignment_wrapper& a)
     {
       if (m_out == NULL) return;
+
+      // Before any of PD's own filters: every primary mapped read counts. A read in a repeat is
+      // written at every copy it matches equally well, most often UNPAIRED (no pair could be
+      // classified), so the tally must not require is_paired(). It is observable when it was placed
+      // once: X1 = 1, and -- for a read whose pair was classified -- its own placement count (X3) not
+      // above one. X4 cannot stand in for X3: it marks both mates when either was multi-placed.
+      if (m_tally && !a.unmapped() && !(a.flag() & (BAM_FSECONDARY | BAM_FSUPPLEMENTARY))) {
+        int32_t i = static_cast<int32_t>(a.reference_start_1()) - m_tally_lo;
+        if ((i >= 0) && (i < static_cast<int32_t>(m_all[0].size()))) {
+          int role = m_geometry.faces_right(a.reversed(), (a.flag() & BAM_FREAD2) != 0) ? 0 : 1;
+          uint32_t placements = 0;
+          bool observable = (a.redundancy() <= 1)
+                         && !(a.aux_get_i(kBreseqReadPlacementCountBAMTag, placements) && (placements > 1));
+          m_all[role][i]++;
+          if (observable) m_obs[role][i]++;
+        }
+      }
+
       if (!a.is_paired() || a.unmapped()) return;
       if (a.flag() & (BAM_FSECONDARY | BAM_FSUPPLEMENTARY | BAM_FMUNMAP)) return;
       if (a.mate_reference_target_id() != a.reference_target_id()) return;
@@ -394,7 +478,113 @@ namespace breseq {
     string m_orientation;
     bool m_by_molecule;
     vector<pd_pair>* m_out;
+    bool m_tally;
+    pair_geometry m_geometry;
+    int32_t m_tally_lo;
+    vector<int32_t> m_all[2], m_obs[2];
   };
+
+  // ---------------------------------------------------------------------------------------------
+  // Repeat censoring
+  // ---------------------------------------------------------------------------------------------
+
+  //! A candidate is corrected when a mate position its covering pairs can have shows fewer than this
+  //  fraction of reads placed uniquely. Below it the deficit is a repeat, not a stray redundant read.
+  static const double kPDCensoringTrigger = 0.8;
+  //! ...and when at least this share of the null's covering-pair mass is censored, sum of g(d)(1 - c(d)).
+  //  A repeat within reach only of fragments far longer than the library's leaves the null all but
+  //  unchanged, and such a candidate keeps the exact uncensored path.
+  static const double kPDCensoringMinMass = 0.01;
+  //! Half-width of the window the per-position observable fraction is smoothed over, in bases.
+  static const int32_t kPDCensoringSmooth = 10;
+  //! Upper bound on (size shifts searched) x (distances) for recomputing the censored likelihood's
+  //  normalizers. Beyond it -- a long-insert library -- only the score is corrected.
+  static const double kPDCensoringMaxLikelihoodWork = 2e8;
+
+  /*! The censoring factor c(d) at column b: of the pairs of reference distance d whose gap covers b,
+   the fraction that could have been placed uniquely, judged from where their mates land.
+
+   PD reads only pairs whose mates were each placed once (pd_pair_scanner: X1 = 1 and no X4). Next to a
+   repeat, a pair whose mate falls inside it is not among them -- and for a pair covering b those are
+   the LONG fragments, the ones whose mate reaches past the repeat's edge. What is left looks short,
+   and against the genome-wide null g that reads as an insertion: Paraburkholderia IMGN_8 CP150901
+   4027094, 227 bp past the end of a 774-bp IS481 segment shared with 3 other copies, had 41 such
+   pairs averaging 442 bp against 559 at an ordinary site, and was accepted as a -226 bp PD (score
+   3.4). The 14 covering pairs set aside averaged 624 bp.
+
+   A pair of distance d covers b for leftmost-mate starts s in [b + 1 + r - d, b + 1 - r] (gap(d) =
+   d - 2r + 1 of them: the weight g already carries), with its partner starting at s + d - r. With
+   w_L(x), w_R(x) the fraction of reads in each role starting near x that were placed once,
+       c(d) = mean over those s of  w_L(s) * w_R(s + d - r),
+   computed as gap - sum(a_L) - sum(a_R) + sum(a_L * a_R) with a = 1 - w, two prefix sums and a cross
+   term over the positions where a_L is non-zero (the repeat), so the cost is the repeat's length, not
+   the gap's, per distance. Positions with no reads count as fully observable.
+
+   Returns false, leaving `c` empty, when no relevant position falls below kPDCensoringTrigger.
+   */
+  static bool pd_censoring(const pd_pair_scanner& scanner, int32_t b, int32_t r, int32_t max_d, vector<double>& c)
+  {
+    c.clear();
+    const int32_t lo = scanner.tally_lo();
+    const int32_t n = static_cast<int32_t>(scanner.tally_all(0).size());
+    if ((n <= 0) || (r <= 0) || (max_d <= 2 * r)) return false;
+
+    // Smoothed observable fraction per role, and its deficit a = 1 - w, over the window.
+    vector<double> a[2];
+    for (int role = 0; role < 2; role++) {
+      const vector<int32_t>& all = scanner.tally_all(role);
+      const vector<int32_t>& obs = scanner.tally_observable(role);
+      vector<int64_t> p_all(n + 1, 0), p_obs(n + 1, 0);
+      for (int32_t i = 0; i < n; i++) { p_all[i + 1] = p_all[i] + all[i]; p_obs[i + 1] = p_obs[i] + obs[i]; }
+      a[role].assign(n, 0.0);
+      for (int32_t i = 0; i < n; i++) {
+        int32_t i0 = max(0, i - kPDCensoringSmooth), i1 = min(n - 1, i + kPDCensoringSmooth);
+        int64_t na = p_all[i1 + 1] - p_all[i0];
+        if (na > 0) a[role][i] = 1.0 - static_cast<double>(p_obs[i1 + 1] - p_obs[i0]) / static_cast<double>(na);
+      }
+    }
+
+    // Is there anything to correct? Left mates of covering pairs start in [b + 1 + r - max_d, b + 1 - r],
+    // their partners in [b + 1, b + 1 + max_d - 2r].
+    double worst = 0.0;
+    for (int32_t x = b + 1 + r - max_d; x <= b + 1 - r; x++)
+      if ((x - lo >= 0) && (x - lo < n)) worst = max(worst, a[0][x - lo]);
+    for (int32_t x = b + 1; x <= b + 1 + max_d - 2 * r; x++)
+      if ((x - lo >= 0) && (x - lo < n)) worst = max(worst, a[1][x - lo]);
+    if (1.0 - worst >= kPDCensoringTrigger) return false;
+
+    vector<double> pa_l(n + 1, 0.0), pa_r(n + 1, 0.0);
+    vector<int32_t> support_l;   // window indices where a_L > 0, ascending
+    for (int32_t i = 0; i < n; i++) {
+      pa_l[i + 1] = pa_l[i] + a[0][i];
+      pa_r[i + 1] = pa_r[i] + a[1][i];
+      if (a[0][i] > 0.0) support_l.push_back(i);
+    }
+    // Sum of a prefix array over reference positions [x0, x1], clipped to the window (outside: a = 0).
+    struct range_sum {
+      static double of(const vector<double>& p, int32_t lo, int32_t n, int32_t x0, int32_t x1) {
+        int32_t i0 = max(0, x0 - lo), i1 = min(n - 1, x1 - lo);
+        return (i0 > i1) ? 0.0 : p[i1 + 1] - p[i0];
+      }
+    };
+
+    c.assign(static_cast<size_t>(max_d) + 1, 1.0);
+    for (int32_t d = 2 * r; d <= max_d; d++) {
+      const int32_t count = d - 2 * r + 1;
+      const int32_t s_lo = b + 1 + r - d, s_hi = b + 1 - r;
+      double sum_l = range_sum::of(pa_l, lo, n, s_lo, s_hi);
+      double sum_r = range_sum::of(pa_r, lo, n, b + 1, b + 1 + d - 2 * r);
+      double cross = 0.0;
+      vector<int32_t>::const_iterator it = lower_bound(support_l.begin(), support_l.end(), s_lo - lo);
+      for (; (it != support_l.end()) && (*it + lo <= s_hi); it++) {
+        int32_t t = *it + d - r;               // partner's window index
+        if ((t >= 0) && (t < n)) cross += a[0][*it] * a[1][t];
+      }
+      double v = (static_cast<double>(count) - sum_l - sum_r + cross) / static_cast<double>(count);
+      c[d] = (v < 0.0) ? 0.0 : ((v > 1.0) ? 1.0 : v);
+    }
+    return true;
+  }
 
   // ---------------------------------------------------------------------------------------------
   // Estimating the size shift and the local frequency
@@ -700,6 +890,8 @@ namespace breseq {
     size_t   distinct;
     int32_t  candidate_covering;
     double   seed_z;
+    bool     censored;         // scored against the repeat-censored null (pd_censoring)
+    double   corrected_z;      // seed_z with the censoring's share removed; read only when censored
     double   score;            // -log10 of the genome-wide e-value, filled in after the null is fitted
     bool     snapped;
     bool     contig_end;
@@ -898,6 +1090,13 @@ namespace breseq {
     pd_pair_scanner* scanner =
       new pd_pair_scanner(settings.reference_bam_file_name, settings.reference_fasta_file_name,
                           max_span, required_orientation, settings.have_long_read_pairs());
+    // Repeat censoring (pd_censoring). Not for synthetic long-read pairs, whose seed statistic is a
+    // per-molecule one this correction does not reproduce.
+    const bool censoring_correction = settings.pair_distance_censoring_correction && !settings.have_long_read_pairs();
+    if (censoring_correction) scanner->enable_placement_tally(geometry);
+    // The longest observed distance a censored likelihood has to know c(d) at: a deletion's
+    // supporting pairs map up to its size beyond the library's longest fragment.
+    const int32_t censor_max_d = null.max_distance() + max(0, null.shift_hi);
 
     //
     // Step 2: rescan, estimate, localize.
@@ -932,16 +1131,57 @@ namespace breseq {
           covering[i].weight = 1.0 / static_cast<double>(pairs_per_molecule[covering[i].molecule]);
       }
 
+      // Next to a repeat, the covering pairs PD can read are censored: see pd_censoring. The seed's
+      // z was computed in the pileup against the genome-wide null; recompute it here at the same
+      // column, from the same pairs, against both nulls, and remove the difference. Taking the
+      // difference rather than the recomputed value keeps the correction independent of any small
+      // disagreement between this rescan and the pileup's ring. The size and frequency below use the
+      // censored null too, unless recomputing its normalizers would be too costly (long inserts).
+      bool censored = false, censored_likelihood = false;
+      double corrected_z = r.peak_z;
+      pd_null censored_null;
+      if (censoring_correction) {
+        vector<double> c_d;
+        double censored_mass = 0.0;
+        if (pd_censoring(*scanner, static_cast<int32_t>(r.peak_position), null.trunc / 2, censor_max_d, c_d))
+          for (int32_t d = 0; (d <= null.max_distance()) && (d < static_cast<int32_t>(c_d.size())); d++)
+            censored_mass += null.g[d] * (1.0 - c_d[d]);
+        if (censored_mass >= kPDCensoringMinMass) {
+          vector<double> q_g, q_c, none;
+          pd_null::quantiles(null.g, none, q_g);
+          pd_null::quantiles(null.g, c_d, q_c);
+          double u_g = 0.0, u_c = 0.0, n_u = 0.0;
+          for (size_t i = 0; i < covering.size(); i++) {
+            int32_t d = covering[i].d;
+            if (d < 0) continue;
+            bool in = (d < static_cast<int32_t>(q_g.size()));
+            u_g += in ? q_g[d] : 1.0;
+            u_c += in ? q_c[d] : 1.0;
+            n_u += 1.0;
+          }
+          if (n_u > 0.0) {
+            double z_g = (u_g - 0.5 * n_u) * sqrt(12.0 / n_u);
+            double z_c = (u_c - 0.5 * n_u) * sqrt(12.0 / n_u);
+            corrected_z = r.peak_z - (z_g - z_c);
+            censored = true;
+            double work = static_cast<double>(null.shift_hi - null.shift_lo + 1) * static_cast<double>(c_d.size());
+            if ((work <= kPDCensoringMaxLikelihoodWork) && null.censored(c_d, censored_null))
+              censored_likelihood = true;
+          }
+        }
+      }
+      const pd_null& lnull = censored_likelihood ? censored_null : null;
+
       int32_t delta = 0, delta_lower = 0, delta_upper = 0;
       double f_hat = 0.0, logL_hat = 0.0;
-      if (!pd_estimate_shift(covering, null, r.direction,
+      if (!pd_estimate_shift(covering, lnull, r.direction,
                              delta, f_hat, logL_hat, delta_lower, delta_upper)) continue;
 
       // Localize over the WHOLE window, not the covering subset: see pd_feasible_interval for why
       // restricting to pairs that cover a starting guess pins the answer to that guess.
       int32_t lo = 0, hi = 0;
       int overlap_depth = 0;
-      if (!pd_feasible_interval(pairs, null, delta, static_cast<int32_t>(r.peak_position),
+      if (!pd_feasible_interval(pairs, lnull, delta, static_cast<int32_t>(r.peak_position),
                                 max(1, static_cast<int32_t>(pair_median)), lo, hi, overlap_depth)) continue;
 
       int32_t b = (lo + hi) / 2;
@@ -952,7 +1192,7 @@ namespace breseq {
       int supporting = 0, against = 0, ambiguous = 0, supporting_pairs = 0;
       size_t distinct = 0;
       vector<int> category;
-      pd_classify_pairs(pairs, null, b, delta, supporting, against, ambiguous, distinct, category, supporting_pairs);
+      pd_classify_pairs(pairs, lnull, b, delta, supporting, against, ambiguous, distinct, category, supporting_pairs);
       if (supporting == 0) continue;
 
       // The estimated size and the pairs' geometry disagree when most of the pairs whose distance
@@ -999,7 +1239,7 @@ namespace breseq {
       // supporting / (supporting + against), every call comes out looking clonal. It also disagreed
       // with the evidence plot, which filters on b alone and therefore drew pairs the table did not
       // count.
-      pd_classify_pairs(pairs, null, b, delta, supporting, against, ambiguous, distinct, category, supporting_pairs);
+      pd_classify_pairs(pairs, lnull, b, delta, supporting, against, ambiguous, distinct, category, supporting_pairs);
 
       pd_call c;
       c.seq_id = r.seq_id;
@@ -1014,6 +1254,8 @@ namespace breseq {
       c.distinct = distinct;
       c.candidate_covering = r.peak_covering;
       c.seed_z = r.peak_z;
+      c.censored = censored;
+      c.corrected_z = corrected_z;
       c.score = 0.0;
       c.snapped = snapped;
       c.inconsistent = inconsistent;
@@ -1071,8 +1313,15 @@ namespace breseq {
 
       double n_tests = static_cast<double>(calls.size());
       if (n_tests < 1.0) n_tests = 1.0;
+      size_t n_censored = 0;
       for (size_t i = 0; i < calls.size(); i++) {
         double z = fabs(calls[i].seed_z);
+        // A censored candidate is scored on its corrected z, and only for a shift in the direction it
+        // was seeded in: a correction that overshoots past zero is no evidence for the opposite event.
+        if (calls[i].censored) {
+          n_censored++;
+          z = max(0.0, (calls[i].seed_z >= 0.0) ? calls[i].corrected_z : -calls[i].corrected_z);
+        }
         double e_value = have_fit
           ? cal.expected_regions(z)
           // No usable ladder fit (a reference too small to produce one). Fall back to the analytic
@@ -1091,6 +1340,8 @@ namespace breseq {
         cerr << " (sigma " << std::fixed << std::setprecision(2) << cal.region_tail_sigma << ")";
       cerr << "." << endl;
       cerr.unsetf(std::ios::fixed);
+      if (n_censored > 0)
+        cerr << "  PD corrected " << n_censored << " of them for read pairs a nearby repeat made impossible to place." << endl;
     }
 
     //
@@ -1162,6 +1413,7 @@ namespace breseq {
       if (!emit[i]) continue;
       const pd_call& c = calls[i];
       summary.pair_distance.items_tested++;
+      if (c.censored) summary.pair_distance.items_censoring_corrected++;
 
       // A negative score means this region is expected to arise by chance somewhere in this genome.
       // Keeping it would not be conservative, it would be noise: on the library that exposed this
@@ -1205,6 +1457,7 @@ namespace breseq {
       pd[PD_TOTAL_COUNT] = to_string(c.supporting + c.against + c.ambiguous);
       pd[PD_CANDIDATE_COUNT] = to_string(c.candidate_covering);
       pd[PD_SEED_Z] = to_string(formatted_double(c.seed_z, 2));
+      if (c.censored) pd["censoring_corrected_z_score"] = to_string(formatted_double(c.corrected_z, 2));
       pd[PD_SCORE] = to_string(formatted_double(c.score, 1));
       if (c.snapped) pd["snapped_to_junction"] = "1";
 

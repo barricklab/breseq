@@ -505,6 +505,27 @@ otherwise cover the whole interior), hold an origin-crossing pair until its junc
 near `-M` piece can carry the pair fields (`write_moved_alignment`; the mate is otherwise already
 written by then), and let PD represent a gap that wraps the origin.
 
+**PD next to a repeat is scored against a censored null** (`pd_censoring`, `pd_evidence.cpp`). PD reads
+only pairs whose mates were each placed once (no `X1 > 1`, no `X4`). Next to a repeat, a pair with a mate
+inside it is not among them, and for a point near the repeat those are the LONG fragments, the ones whose
+far mate reaches into the copy. The pairs left look short, and the genome-wide null g(d) reads that as an
+insertion.
+- **The case:** Paraburkholderia IMGN_8 (GCA_038050405.1) had an accepted PD CP150901 4027094 (−226 bp,
+  score 3.4), 227 bp past a 774-bp IS481 segment shared with 3 other copies. Its 41 uniquely placed
+  covering pairs averaged 442 bp, against 559 at an ordinary site; the 14 set aside (`X4:i:1`) averaged
+  624. HiFi reads showed no change.
+- **The correction:**
+  - **Observability:** PD tallies, per position in a candidate's window and per mate role (`pair_geometry::faces_right`), the reads starting there and how many were placed once. A read was placed once when `X1 = 1` and its own placement count `X3` is not above 1.
+  - **The factor:** c(d) is the fraction of distance-d pairs covering the column whose two mate positions are both observable.
+  - **What it changes:** a candidate where at least `kPDCensoringMinMass` (1%) of the null's covering mass is censored has its score taken from the seed z minus (z under g − z under g·c), recomputed from the same covering pairs. Its size, frequency and counts use the censored likelihood, which also renormalizes the event's density.
+  - **What it leaves alone:** every other candidate keeps the exact old path.
+- **Why `X3` exists:** `X3` is set by `mark_pair_info` only on the mate that itself had several placements. `X4` is pair-level, stamped on both mates, so near that IS 109 reads starting in unique sequence carried it because of their partner.
+- **Correction, not an ignore rule:** PD already ignores a sequence end and a circular origin outright, but ignoring near repeats would also hide real indels next to IS elements. In `tests/pd_repeat_censoring`, a 250-bp deletion 200 bp past a repeat copy is still accepted.
+- **What remains:**
+  - **The site is corrected, not neutralized.** The corrected z there was −5.8 against −7.4 uncorrected, enough to reject the PD (score 0.1) but not zero. Part of the remainder is a dip in read starts just past the IS end that no placement explains: those reads are absent, not unplaceable, and counting absence as censoring would also count a real deletion's zero-coverage span.
+  - **The seed still sees the biased z.** The pileup's seed (`identify_mutations.cpp`) is unchanged, so such sites still seed regions and are corrected only when scored.
+  - **Not for synthetic long-read pairs.** `--pair-distance-no-censoring-correction` (expert) turns the correction off for comparison.
+
 `MP` counts only reads whose mate produced **no alignment at all** — not merely reads flagged
 `BAM_FMUNMAP`, which also covers mates the aligner placed and breseq then rejected on
 `--require-match-fraction` (see `kBreseqMateNeverAlignedBAMTag`). `SC`, `MP` and `PD` are each

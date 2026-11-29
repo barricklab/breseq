@@ -535,6 +535,9 @@ namespace breseq{
 
     // Accept stage.
     double   score_cutoff;                      // --pair-distance-score-cutoff in force
+    // Candidates scored against a null corrected for pairs that a nearby repeat made impossible to
+    // place uniquely (pd_censoring, pd_evidence.cpp).
+    uint64_t items_censoring_corrected = 0;
 
     // Outcome.
     uint64_t items_tested;

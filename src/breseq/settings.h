@@ -39,6 +39,7 @@ namespace breseq
   extern const char* kBreseqOwnHypothesisLogLikelihoodBAMTag;
   extern const char* kBreseqMateNeverAlignedBAMTag;
   extern const char* kBreseqAmbiguousPairPlacementBAMTag;
+  extern const char* kBreseqReadPlacementCountBAMTag;
 
 	class ExecutionTime : public Storable {
   public:
@@ -561,6 +562,7 @@ namespace breseq
     double pair_distance_tail_quantile;                   // Default = 0.05;      COMMAND-LINE OPTION
     double pair_distance_seed_z;                          // Default = 0 (derive from reference length); COMMAND-LINE OPTION
     int32_t pair_distance_maximum_span;                   // Default = 0 (derive: 2 * distance_cutoff);  COMMAND-LINE OPTION
+    bool pair_distance_censoring_correction;              // Default = true; --pair-distance-no-censoring-correction (expert)
     int32_t pair_distance_minimum_pairs;                  // Default = 3;         COMMAND-LINE OPTION
     int32_t pair_distance_minimum_distinct;               // Default = 2;         COMMAND-LINE OPTION
     int32_t pair_distance_minimum_shift;                  // Default = 0 (no absolute floor, unless derived for long-read pairs); COMMAND-LINE OPTION

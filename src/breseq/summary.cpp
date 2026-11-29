@@ -549,6 +549,7 @@ void to_json(json& j, const PairDistanceSummary& s)
     {"pairs_considered", s.pairs_considered},
     {"pairs_ambiguous_placement", s.pairs_ambiguous_placement},
     {"score_cutoff", s.score_cutoff},
+    {"items_censoring_corrected", s.items_censoring_corrected},
     {"items_tested", s.items_tested},
     {"items_dropped_score", s.items_dropped_score},
     {"items_accepted", s.items_accepted},
@@ -576,6 +577,7 @@ void from_json(const json& j, PairDistanceSummary& s)
   s.pairs_considered = get_uint64_or_default(j, "pairs_considered");
   s.pairs_ambiguous_placement = get_uint64_or_default(j, "pairs_ambiguous_placement");
   s.score_cutoff = get_double_or_default(j, "score_cutoff");
+  s.items_censoring_corrected = get_uint64_or_default(j, "items_censoring_corrected");
   s.items_tested = get_uint64_or_default(j, "items_tested");
   s.items_dropped_score = get_uint64_or_default(j, "items_dropped_score");
   s.items_accepted = get_uint64_or_default(j, "items_accepted");

@@ -1549,6 +1549,13 @@ static void mark_pair_info(bam_alignment* a1, bam_alignment* a2, bool same_tid,
       uint32_t one = 1;
       self->aux_set(kBreseqAmbiguousPairPlacementBAMTag, 'I', sizeof(uint32_t), (uint8_t*)&one);
     }
+    // ...and which mate it was: this read's own placement count, when it had more than one. See
+    // kBreseqReadPlacementCountBAMTag.
+    const size_t self_placements = (i == 0) ? a1_placements : a2_placements;
+    if (self_placements > 1) {
+      uint32_t n = static_cast<uint32_t>(self_placements);
+      self->aux_set(kBreseqReadPlacementCountBAMTag, 'I', sizeof(uint32_t), (uint8_t*)&n);
+    }
   }
 }
 

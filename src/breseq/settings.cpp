@@ -114,6 +114,14 @@ namespace breseq
   // nor PD counts it (concordant_alternative_placement()). Never downgraded to 1.
   const char* kBreseqAmbiguousPairPlacementBAMTag = "X4";
 
+  // "This read ITSELF had this many reference alignments when its pair was classified" -- stamped by
+  // mark_pair_info only when more than one, so an unambiguous read carries nothing. X4 above is
+  // pair-level: it is set on BOTH mates when EITHER was multi-placed, so it cannot say which mate's
+  // position is the one that cannot be placed uniquely. Pair distance (PD) evidence needs exactly that
+  // to measure, per reference position, how many of the pairs with a mate there could have been
+  // observed at all (pd_censoring, pd_evidence.cpp). (X2 is not reused: it was a retired tag.)
+  const char* kBreseqReadPlacementCountBAMTag = "X3";
+
   string Settings::global_bin_path;
   string Settings::global_program_data_path;
 
@@ -511,6 +519,7 @@ namespace breseq
     ("no-pair-distance-prediction", "Do not predict pair distance (PD) evidence: places where the read pairs whose unsequenced middle gap spans one point are collectively shifted to longer (a deletion) or shorter (an insertion) mapping distances. DP only sees pairs that are outliers INDIVIDUALLY -- wrong orientation, or a distance above the discordant cutoff -- and has no lower cutoff at all, so events of a few hundred bases are invisible to it in both directions. PD tests the collective shift instead. PD requires paired-mapping (the default), and is silently skipped for a single-end run or under --no-paired-mapping. (DEFAULT=OFF, i.e. PD prediction is ON)", TAKES_NO_ARGUMENT, NORMAL_OPTION)
     ("pair-distance-seed", "Minimum number of read pairs in the matching distribution tail whose gap covers a position, required to seed a PD candidate region. (DEFAULT = 3)", 3, NORMAL_OPTION)
     ("pair-distance-seed-z", "Minimum |z| of the rank-sum statistic over all read pairs whose gap covers a position, required to seed a PD candidate region. This is the 'average quantile per pair' test: under the null each covering pair's distance quantile is uniform, so the mean quantile is a sensitive detector of a shift too small to make any single pair an outlier. 0 = derive from the reference length, so that the genome-wide false-seed rate stays near 1%. (DEFAULT = 0, derived)", 0.0, NORMAL_OPTION)
+    ("pair-distance-no-censoring-correction", "Score pair distance (PD) candidates against the genome-wide distance distribution even next to a repeat, where read pairs with a mate inside it cannot be placed uniquely. Those are the long fragments, so the remaining pairs look shorter and the uncorrected null reads them as an insertion. For comparison only.", TAKES_NO_ARGUMENT, EXPERT_OPTION)
     ("pair-distance-maximum-span", "Ignore read pairs mapping farther apart than this when seeding PD. Pairs this long are DP's business, and an unbounded distance would make the seeding window unbounded. 0 = derive (twice the paired-mapping distance cutoff, at most 100000). (DEFAULT = 0, derived)", 0, NORMAL_OPTION)
     ("pair-distance-minimum-pairs", "Only accept PD evidence supported by at least this many shifted read pairs. (DEFAULT = 3)", 3, NORMAL_OPTION)
     ("pair-distance-minimum-distinct", "Only accept PD evidence whose supporting pairs start at at least this many distinct positions, so that PCR duplicates of one molecule cannot carry a prediction. (DEFAULT = 2)", 2, NORMAL_OPTION)
@@ -1007,6 +1016,7 @@ namespace breseq
     this->pair_distance_seed_z = from_string<double>(options["pair-distance-seed-z"]);
     ASSERT(this->pair_distance_seed_z >= 0, "Argument --pair-distance-seed-z must be >= 0")
     this->pair_distance_maximum_span = from_string<int32_t>(options["pair-distance-maximum-span"]);
+    this->pair_distance_censoring_correction = !options.count("pair-distance-no-censoring-correction");
     ASSERT(this->pair_distance_maximum_span >= 0, "Argument --pair-distance-maximum-span must be >= 0")
     this->pair_distance_minimum_pairs = from_string<int32_t>(options["pair-distance-minimum-pairs"]);
     ASSERT(this->pair_distance_minimum_pairs >= 0, "Argument --pair-distance-minimum-pairs must be >= 0")
@@ -1784,6 +1794,7 @@ namespace breseq
     this->pair_distance_tail_quantile = 0.05;
     this->pair_distance_seed_z = 0.0;        // 0 = derive from the reference length
     this->pair_distance_maximum_span = 0;    // 0 = derive (2 * paired-mapping distance cutoff)
+    this->pair_distance_censoring_correction = true;
     this->pair_distance_minimum_pairs = 3;
     this->pair_distance_minimum_distinct = 2;
     this->pair_distance_minimum_shift = 0;   // 0 = no absolute floor, unless derived for long-read pairs

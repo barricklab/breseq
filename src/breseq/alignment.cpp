@@ -1186,6 +1186,11 @@ void bam_file::write_alignments(
     if (a.aux_get_i(kBreseqAmbiguousPairPlacementBAMTag, ambiguous_placement) && ambiguous_placement) {
       aux_tags_ss << "\t" << kBreseqAmbiguousPairPlacementBAMTag << ":i:" << ambiguous_placement;   // 1, or 2: see the tag
     }
+    // Which mate the placement choice was about: this read's own count, when it had several.
+    uint32_t read_placements;
+    if (a.aux_get_i(kBreseqReadPlacementCountBAMTag, read_placements) && (read_placements > 1)) {
+      aux_tags_ss << "\t" << kBreseqReadPlacementCountBAMTag << ":i:" << read_placements;
+    }
 
     string aux_tags = aux_tags_ss.str();
 

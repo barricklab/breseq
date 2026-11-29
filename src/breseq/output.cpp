@@ -3158,6 +3158,15 @@ string html_pair_distance_gates_string(const Settings& settings, Summary& summar
                 " such region is expected per genome. This is the test that decides a call &mdash; every"
                 " other gate is a local sanity check."))) << endl;
 
+  if (d.items_censoring_corrected > 0) {
+    ss << tr(td("repeat censoring")
+             + td(to_string(d.items_censoring_corrected) + " corrected")
+             + td(string("candidates next to a repeat, where pairs with a mate inside it cannot be placed uniquely."
+                  " Those are the long fragments, so the pairs that remain look shorter; these candidates were"
+                  " scored, sized and counted against the distance distribution of the pairs that could have been"
+                  " placed there (censoring_corrected_z_score)"))) << endl;
+  }
+
   string tally = to_string(d.items_accepted) + " accepted";
   if (d.items_rejected_score) tally += ", " + to_string(d.items_rejected_score) + " rejected (score)";
   if (d.items_rejected_other) tally += ", " + to_string(d.items_rejected_other) + " rejected (other gates)";
