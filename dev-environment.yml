@@ -52,14 +52,26 @@ dependencies:
 #     --version, which breseq's executable check calls to print the CNery version it found (an
 #     older build just reports "version unknown" there; nothing is gated on it).
 #
-#     The step from dev127 is that argparse flag and nothing else: the packaged source differs only
-#     in get_CNV.py's parser. Checked rather than taken on trust, as for the last two bumps: both
-#     builds were run exactly as breseq runs them (--group-table) on the coverage tables of
-#     tests/lambda_mixed_pop and, with --polymorphism-mode --copy-number-resolution 0.1,
-#     tests/lambda_polymorphism (which carry the CN tests), and CNV.csv, break_pts.csv, otr_results.json and
-#     gc_skew_results.json come back byte-identical in both. That byte-identity is the property to
-#     re-establish on the next bump, because every consensus expected.gd in the tree rests on it.
-  - cnery-prerelease==0.1.0.dev128+gecf0ee35
+#     dev130 is the first bump that MOVES results, and was taken deliberately rather than checked
+#     byte-identical. It carries two CNery commits:
+#       - d29717b "Anchor the OTR tent on the GC skew and temper correlated window evidence": CNery
+#         calls fewer short CN segments, and joins fragments across repeat windows.
+#       - efda950 "Make no copy-number call for a sequence with no window free of repeat coverage": a
+#         sequence whose every window is a repeat gets no call, where it used to get CN 0 beside its
+#         chromosome (Fructilactobacillus YLN 2507 JCAOJA010000003, at 7.2x).
+#     The packaged core.py and get_CNV.py were checked byte-identical to CNery efda950, which both
+#     suites were run against. Goldens moved in 8 tests:
+#       - long_ltee_ara_p1_50k_pe101 gains AMP REL606 2713428 60769 2, which is in REL11393's curated
+#         genome diff. Its four copy-number-2 segments are now one CN.
+#       - long_ltee_ara_m3_38k_se36, long_ltee_ara_p3_30k_pe150, long_ltee_clone, gene_conversion_2 and
+#         lambda_polymorphism_mapping_quality_mismatches lose short CN items, mostly over tRNA, rRNA
+#         or IS loci, or over a converted tract's repeat collapse, with no mutation changed.
+#       - lambda_polymorphism_del_amp's polymorphism-mode cn_frequency values move by about 0.01.
+#       - lambda_mixed_pop_bad_contigs's all-repeat junction record has no CN item.
+#     Earlier bumps (dev124, dev127, dev128) were byte-identical on tests/lambda_mixed_pop and
+#     tests/lambda_polymorphism, run as breseq runs CNery (--group-table, and with --polymorphism-mode
+#     --copy-number-resolution 0.1).
+  - cnery-prerelease==0.1.0.dev130+gefda9503
 # What CNery computes with.
 #  => Need to lock the versions for consistency, because pinning CNery's own build string is not
 #     enough. CNery fits the ori-ter and GC corrections with scipy.optimize.minimize, scipy.stats,

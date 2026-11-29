@@ -78,10 +78,9 @@ MC	62	.	AF322221	1	687	0	0	gene_name=GFP	gene_position=coding (1-687/687 nt)	gen
 MC	63	.	NC_001416	1	2	0	0	gene_name=–/nu1	gene_position=intergenic (–/-189)	gene_product=–/DNA packaging protein	gene_strand=–/>	ignore=SEQUENCE_END	left_inside_cov=0	left_outside_cov=NA	locus_tag=–/lambdap01	right_inside_cov=0	right_outside_cov=153	sequence_end_zero_coverage_length=2
 MC	64	.	NC_001416	21729	27748	8	24	gene_name=[orf-314]–ea59	gene_product=[orf-314],orf-194,ea47,ea31,ea59	left_inside_cov=24	left_outside_cov=28	locus_tag=[lambdap28]–[lambdap82]	right_inside_cov=24	right_outside_cov=28
 MC	65	.	REL606-5	1	46298	0	0	gene_name=rrfH–[yagX]	gene_product=rrfH,aspU,dkgB,yafC,yafD,yafE,mltD,gloB,yafS,rnhA,dnaQ,aspV,yafT,insA-2,insB-2,ECB_00212,yhhI,yafV,ykfE,fadE,lpcA,yafJ,yafK,yafQ,dinJ,yafL,yafM,fhiA,mbhA,dinB,yafN,yafO,yafP,ykfJ,prfH,pepD,gpt,yafA,crl,insA-3,insB-3,phoE,proB,proA,thrW,yagP,yagQ,yagR,yagS,yagT,yagU,ykgJ,yagV,yagW,[yagX]	left_inside_cov=0	left_outside_cov=NA	locus_tag=[ECB_r00003]–[ECB_00250]	right_inside_cov=0	right_outside_cov=NA
-CN	66	.	NC_001416	21801	27700	0	gene_name=[orf-314]–ea59	gene_product=[orf-314],orf-194,ea47,ea31,ea59	locus_tag=[lambdap28]–[lambdap82]	redundant_after=100	redundant_before=200	relative_coverage=0.000142	tile_size=100
+CN	66	.	NC_001416	21801	27700	0	gene_name=[orf-314]–ea59	gene_product=[orf-314],orf-194,ea47,ea31,ea59	locus_tag=[lambdap28]–[lambdap82]	redundant_after=100	redundant_before=200	relative_coverage=0.000141	tile_size=100
 CN	67	.	REL606-5	901	11200	0	gene_name=[dkgB]–ECB_00212	gene_product=[dkgB],yafC,yafD,yafE,mltD,gloB,yafS,rnhA,dnaQ,aspV,yafT,insA-2,insB-2,ECB_00212	locus_tag=[ECB_00200]–[ECB_00212]	relative_coverage=0.0371	tile_size=100
 CN	68	.	REL606-5	12401	46200	0	gene_name=[yhhI]–[yagX]	gene_product=[yhhI],yafV,ykfE,fadE,lpcA,yafJ,yafK,yafQ,dinJ,yafL,yafM,fhiA,mbhA,dinB,yafN,yafO,yafP,ykfJ,prfH,pepD,gpt,yafA,crl,insA-3,insB-3,phoE,proB,proA,thrW,yagP,yagQ,yagR,yagS,yagT,yagU,ykgJ,yagV,yagW,[yagX]	locus_tag=[ECB_00213]–[ECB_00250]	relative_coverage=0.066	tile_size=100
-CN	69	.	lambda-deletion-junction	1	80	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0.597	tile_size=80
-UN	70	.	NC_001416	1	8
-UN	71	.	NC_001416	21730	27741
-UN	72	.	NC_001416	48502	48502
+UN	69	.	NC_001416	1	8
+UN	70	.	NC_001416	21730	27741
+UN	71	.	NC_001416	48502	48502
