@@ -2694,7 +2694,7 @@ int breseq_default_action(int argc, char* argv[])
         
         if (no_coverage_seq_ids.size()) {
           
-          string warning_string = "Insufficient coverage to call mutations for some reference sequences. Set either the --targeted-sequencing or --contig-reference option if you want mutations called on these reference sequences.";
+          string warning_string = "Insufficient coverage to call mutations for some reference sequences. Set either the --targeted-sequencing or --contig-reference option if you want mutations called on these reference sequences. (Coverage here is uniquely placed reads, so a sequence whose reads nearly all also match another copy of it in the reference is listed too; it is not called missing if some of its reads place uniquely.)";
           warning_string += "\n\nInsufficient coverage seq ids: " + join(no_coverage_seq_ids, ", ");
           
           WARN(warning_string);

@@ -48,6 +48,120 @@ static const vector<string>& coverage_column_names()
 /*! Convenience wrapper around the identify_mutations_pileup class.
  */
   
+/*! Which reference sequences whose coverage fit failed are nonetheless shown present by their reads.
+
+ A sequence's coverage is fit from the preliminary unique-only histogram (error_count.cpp), which
+ counts a position only when NO read over it is redundant. When the fit has nothing to work with,
+ fit_coverage_distribution() concludes "the reference sequence itself is deleted" (propagation
+ cutoff -1), and add_missing_coverage_for_unfit_target() calls the whole sequence missing. That is
+ right for a sequence no read maps to, and wrong for one whose reads are nearly all shared with
+ another copy of it in the reference: Fructilactobacillus YLN 2507 JCAOJA010000003, a 38,445-bp
+ plasmid present both integrated into the chromosome and free at ~13 copies per chromosome, came out
+ as DEL 1-38445. 970 reads span its attP site uniquely -- the integrated copy is the plasmid opened
+ at that site, so only the free record has it contiguously -- at ~1,180x against 90x on the
+ chromosome, but 58 or more redundant reads overlap every position there, so not one position
+ entered the histogram.
+
+ A sequence is SUPPORTED when at some position the uniquely placed reads (X1 = 1) are more than half
+ of all the reads over it AND more than the deletion propagation cutoff of the longest sequence
+ whose fit succeeded -- the depth below which MC itself treats coverage as missing, so such a
+ position is one MC would not call missing. (kUnfitSupportMinimumUnique, the depth the fit's own
+ "deleted" test uses, is the floor when no sequence was fit.) A fixed small count is not enough:
+ in lambda_mixed_pop_bad_contigs, 5 stray lambda reads place uniquely on REL606-5, a contig the
+ sample does not contain, against a lambda cutoff of 26. A sequence no read maps to, or one covered
+ only by reads shared with other copies (a deleted plasmid whose IS element's reads land on it from
+ the chromosome's copy), is not supported and keeps its MC.
+
+ Run once, serially, before the pileup and only over these (rare) sequences, so the answer does not
+ depend on how the pileup is divided into chunks.
+ */
+namespace {
+  const int32_t kUnfitSupportMinimumUnique = 3;
+
+  class unfit_target_coverage_scanner : public pileup_base {
+  public:
+    unfit_target_coverage_scanner(const string& bam, const string& fasta)
+      : pileup_base(bam, fasta) { set_print_progress(false); }
+
+    //! True if `tid` is supported; `best_pos`, `best_unique`, `best_fraction` describe the qualifying
+    //! position with the most uniquely placed reads.
+    bool supported(uint32_t tid, double minimum_unique, uint32_t& best_pos, int32_t& best_unique, double& best_fraction)
+    {
+      const int32_t len = static_cast<int32_t>(target_length(tid));
+      m_unique.assign(static_cast<size_t>(len) + 2, 0);
+      m_redundant.assign(static_cast<size_t>(len) + 2, 0);
+      do_fetch(string(target_name(tid)) + ":1-" + to_string(len));
+      best_pos = 0; best_unique = 0; best_fraction = 0.0;
+      int32_t u = 0, r = 0;
+      for (int32_t i = 1; i <= len; i++) {
+        u += m_unique[i];
+        r += m_redundant[i];
+        if ((static_cast<double>(u) > minimum_unique) && (u > r) && (u > best_unique)) {
+          best_pos = static_cast<uint32_t>(i);
+          best_unique = u;
+          best_fraction = static_cast<double>(u) / static_cast<double>(u + r);
+        }
+      }
+      return best_unique > 0;
+    }
+
+    void fetch_callback(const alignment_wrapper& a)
+    {
+      if (a.unmapped() || (a.flag() & (BAM_FSECONDARY | BAM_FSUPPLEMENTARY))) return;
+      int32_t s = static_cast<int32_t>(a.reference_start_1());
+      int32_t e = static_cast<int32_t>(a.reference_end_1());
+      if ((s < 1) || (e < s) || (e + 1 >= static_cast<int32_t>(m_unique.size()))) return;
+      vector<int32_t>& v = (a.redundancy() <= 1) ? m_unique : m_redundant;
+      v[s] += 1;
+      v[e + 1] -= 1;
+    }
+
+  private:
+    vector<int32_t> m_unique, m_redundant;   // difference arrays, 1-based
+  };
+
+  vector<bool> unfit_target_support(const Settings& settings, const string& bam, const string& fasta,
+                                    const vector<double>& deletion_propagation_cutoffs)
+  {
+    vector<bool> supported;
+    if (!settings.predict_missing_coverage) return supported;
+    // Nothing to do unless some sequence's fit failed -- the usual case, which then costs nothing.
+    bool any_unfit = false;
+    for (size_t i = 0; i < deletion_propagation_cutoffs.size(); i++)
+      if (deletion_propagation_cutoffs[i] < 0.0) any_unfit = true;
+    if (!any_unfit) return supported;
+
+    set<string> seq_ids = settings.call_mutations_seq_id_set();
+    unfit_target_coverage_scanner scanner(bam, fasta);
+    supported.assign(scanner.num_targets(), false);
+
+    // The bar: the propagation cutoff of the longest sequence whose fit succeeded (cutoffs are in
+    // target order, as the FASTA is).
+    double minimum_unique = static_cast<double>(kUnfitSupportMinimumUnique);
+    uint32_t longest = 0;
+    for (uint32_t tid = 0; (tid < scanner.num_targets()) && (tid < deletion_propagation_cutoffs.size()); tid++) {
+      if ((deletion_propagation_cutoffs[tid] > 0.0) && (scanner.target_length(tid) > longest)) {
+        longest = scanner.target_length(tid);
+        minimum_unique = max(static_cast<double>(kUnfitSupportMinimumUnique), deletion_propagation_cutoffs[tid]);
+      }
+    }
+
+    for (uint32_t tid = 0; tid < scanner.num_targets(); tid++) {
+      if ((tid >= deletion_propagation_cutoffs.size()) || (deletion_propagation_cutoffs[tid] >= 0.0)) continue;
+      if (!seq_ids.count(scanner.target_name(tid))) continue;
+      uint32_t pos = 0; int32_t unique = 0; double fraction = 0.0;
+      if (scanner.supported(tid, minimum_unique, pos, unique, fraction)) {
+        supported[tid] = true;
+        cerr << "  " << scanner.target_name(tid) << ": coverage could not be fit from positions free of repeat reads, but "
+             << unique << " uniquely placed reads at position " << pos << " ("
+             << formatted_double(100.0 * fraction, 0).to_string()
+             << "% of the reads there) show it is present; not called missing." << endl;
+      }
+    }
+    return supported;
+  }
+}
+
 void identify_mutations(
                 const Settings& settings,
                 const Summary& summary,
@@ -78,6 +192,8 @@ void identify_mutations(
                 polymorphism_precision_places,
 								print_per_position_file
 							);
+  const vector<bool> unfit_supported = unfit_target_support(settings, bam, fasta, deletion_propagation_cutoff);
+  imp.set_unfit_target_support(unfit_supported);
 
   const size_t n_threads = static_cast<size_t>(max(1, Settings::pool.size()));
   if ((n_threads > 1) && imp.can_be_chunked()) {
@@ -125,6 +241,7 @@ void identify_mutations(
                                                      deletion_seed_cutoffs, mutation_cutoff, polymorphism_cutoff,
                                                      polymorphism_precision_decimal, polymorphism_precision_places,
                                                      false, true));
+        worker->set_unfit_target_support(unfit_supported);
         worker->pileup_chunk(chunks[c].tid, chunks[c].own_start, chunks[c].own_end, static_cast<uint32_t>(c), results[c]);
       }));
     }
@@ -2833,6 +2950,10 @@ void identify_mutations_pileup::at_target_start(const uint32_t tid)
 void identify_mutations_pileup::add_missing_coverage_for_unfit_target(const uint32_t tid)
 {
   double _this_deletion_propagation_cutoff = _deletion_propagation_cutoffs[tid];
+  // A sequence whose coverage could not be fit only because nearly every read on it also matches
+  // another copy, but which uniquely placed reads show is present, is not called missing. See
+  // unfit_target_support().
+  if ((tid < _unfit_target_supported.size()) && _unfit_target_supported[tid]) return;
   // if the propagation cutoff is -1 then the coverage distribution failed
   if (_settings.predict_missing_coverage && (_this_deletion_propagation_cutoff < 0.0))
   {

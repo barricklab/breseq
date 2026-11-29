@@ -991,6 +991,10 @@ namespace breseq {
       string coverage_file_name;
     };
     bool can_be_chunked() const { return !_print_per_position_file; }
+    //! Reference sequences whose coverage could not be fit but which uniquely placed reads show are
+    //! present (see unfit_target_support in identify_mutations.cpp): add_missing_coverage_for_unfit_target
+    //! does not call them missing. Indexed by target id; empty = none.
+    void set_unfit_target_support(const vector<bool>& supported) { _unfit_target_supported = supported; }
     uint32_t chunk_warm_up() const;
     //! Worker: pile up one chunk. own_end is target_length + 1 for the last chunk of a sequence,
     //! so that the flush past its end belongs to that chunk.
@@ -1005,6 +1009,7 @@ namespace breseq {
     bool chunk_is_idle(uint32_t position) const;
     void pileup_callback_body(const pileup& p);
     void add_missing_coverage_for_unfit_target(const uint32_t tid);
+    vector<bool> _unfit_target_supported;
     void write_coverage_header();
     double mp_S_k2_over_n() const;
 

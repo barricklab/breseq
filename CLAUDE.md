@@ -633,6 +633,33 @@ A real loss at an end has no reads over nearly its whole length and stays called
 `lambda_mixed_pop_bad_contigs` (contigs no read maps to) check it. With pre-aligned SAM input there is
 no read-length summary, so there is no fragment cap and the rule does nothing.
 
+**A sequence whose coverage fit failed is called missing as a whole, unless uniquely placed reads show
+it is present** (`unfit_target_support`, `identify_mutations.cpp`).
+- **The path:** a sequence's coverage is fit from the preliminary unique-only histogram
+  (`error_count.cpp`), which counts a position only when NO read over it is redundant. When that leaves
+  too little, `fit_coverage_distribution` sets the propagation cutoff to −1 ("the reference sequence
+  itself is deleted"), and `add_missing_coverage_for_unfit_target` emits MC 1..length, which becomes a
+  DEL.
+- **Where it went wrong:** that is right for a sequence no read maps to, and wrong for one whose reads
+  are nearly all shared with another copy of it in the reference. Fructilactobacillus YLN 2507
+  JCAOJA010000003 is a 38,445-bp plasmid present both integrated into the chromosome and free at about
+  13 copies per chromosome, and it came out as DEL 1-38445. The free record alone has attP contiguously
+  (the integrated copy is the plasmid opened there), and 970 reads span it uniquely at about 1,180×, but
+  58 or more redundant reads overlap every position, so not one position entered the histogram.
+- **The rule:** before the pileup, each unfit sequence is scanned once. It is *supported*, and not
+  called missing, when at some position the uniquely placed reads are more than half of all the reads
+  there AND more than the propagation cutoff of the longest sequence whose fit succeeded (the depth MC
+  itself treats as missing; 3 when nothing was fit).
+- **Why that bar and not a fixed small count:** in `lambda_mixed_pop_bad_contigs`, 5 stray reads place
+  uniquely on REL606-5, a contig the sample lacks, against lambda's cutoff of 26.
+- **What it does not change:** a contig no read maps to, or one covered only by reads shared with other
+  copies, keeps its MC and DEL. The CN for a supported sequence can still read `copy_number=0`, which is
+  CNery's own call and makes no DEL without an MC.
+- **The test:** `lambda_mixed_pop_bad_contigs` carries an 80-bp record across its sample's lambda deletion
+  junction (`lambda_deletion_junction.fna`): its fit fails, it must not be called missing, and REL606-5
+  must stay called. The cost, accepted: that run no longer calls the lambda DEL 21738 or its JC, since
+  the junction reads align to the record.
+
 Validation/annotation types: `CURA`, `FPOS`, `PHYL`, `TSEQ`, `PFLP`, `RFLP`, `PFGE`, `NOTE`, `MASK`
 
 ### Key modules
