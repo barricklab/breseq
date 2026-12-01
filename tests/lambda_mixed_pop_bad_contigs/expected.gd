@@ -1,6 +1,6 @@
 #=GENOME_DIFF	1.0
-#=CREATED	20:31:52 28 Nov 2026
-#=PROGRAM	breseq 0.50.0 revision 43c19b63ebc3
+#=CREATED	14:48:56 01 Dec 2026
+#=PROGRAM	breseq 0.50.0 revision e41be58d94b5
 #=COMMAND	./src/breseq/breseq -j 4 --output-unmapped-reads -o ./tests/lambda_mixed_pop_bad_contigs -r ./tests/lambda_mixed_pop_bad_contigs/../data/lambda/lambda.gbk -r ./tests/lambda_mixed_pop_bad_contigs/../data/lambda/other.gbk -r ./tests/lambda_mixed_pop_bad_contigs/../data/REL606/REL606.fragment.gbk -r ./tests/lambda_mixed_pop_bad_contigs/../data/lambda/lambda_deletion_junction.fna ./tests/lambda_mixed_pop_bad_contigs/../data/lambda/lambda_mixed_population.fastq.gz
 #=REFSEQ	./tests/lambda_mixed_pop_bad_contigs/../data/lambda/lambda.gbk
 #=REFSEQ	./tests/lambda_mixed_pop_bad_contigs/../data/lambda/other.gbk
@@ -80,7 +80,7 @@ MC	64	.	NC_001416	21729	27748	8	24	gene_name=[orf-314]–ea59	gene_product=[orf-
 MC	65	.	REL606-5	1	46298	0	0	gene_name=rrfH–[yagX]	gene_product=rrfH,aspU,dkgB,yafC,yafD,yafE,mltD,gloB,yafS,rnhA,dnaQ,aspV,yafT,insA-2,insB-2,ECB_00212,yhhI,yafV,ykfE,fadE,lpcA,yafJ,yafK,yafQ,dinJ,yafL,yafM,fhiA,mbhA,dinB,yafN,yafO,yafP,ykfJ,prfH,pepD,gpt,yafA,crl,insA-3,insB-3,phoE,proB,proA,thrW,yagP,yagQ,yagR,yagS,yagT,yagU,ykgJ,yagV,yagW,[yagX]	left_inside_cov=0	left_outside_cov=NA	locus_tag=[ECB_r00003]–[ECB_00250]	right_inside_cov=0	right_outside_cov=NA
 CN	66	.	NC_001416	21801	27700	0	gene_name=[orf-314]–ea59	gene_product=[orf-314],orf-194,ea47,ea31,ea59	locus_tag=[lambdap28]–[lambdap82]	redundant_after=100	redundant_before=200	relative_coverage=0.000141	tile_size=100
 CN	67	.	REL606-5	901	11200	0	gene_name=[dkgB]–ECB_00212	gene_product=[dkgB],yafC,yafD,yafE,mltD,gloB,yafS,rnhA,dnaQ,aspV,yafT,insA-2,insB-2,ECB_00212	locus_tag=[ECB_00200]–[ECB_00212]	relative_coverage=0.0371	tile_size=100
-CN	68	.	REL606-5	12401	46200	0	gene_name=[yhhI]–[yagX]	gene_product=[yhhI],yafV,ykfE,fadE,lpcA,yafJ,yafK,yafQ,dinJ,yafL,yafM,fhiA,mbhA,dinB,yafN,yafO,yafP,ykfJ,prfH,pepD,gpt,yafA,crl,insA-3,insB-3,phoE,proB,proA,thrW,yagP,yagQ,yagR,yagS,yagT,yagU,ykgJ,yagV,yagW,[yagX]	locus_tag=[ECB_00213]–[ECB_00250]	relative_coverage=0.066	tile_size=100
+CN	68	.	REL606-5	12401	46200	0	gene_name=[yhhI]–[yagX]	gene_product=[yhhI],yafV,ykfE,fadE,lpcA,yafJ,yafK,yafQ,dinJ,yafL,yafM,fhiA,mbhA,dinB,yafN,yafO,yafP,ykfJ,prfH,pepD,gpt,yafA,crl,insA-3,insB-3,phoE,proB,proA,thrW,yagP,yagQ,yagR,yagS,yagT,yagU,ykgJ,yagV,yagW,[yagX]	locus_tag=[ECB_00213]–[ECB_00250]	relative_coverage=0.066	sequence_end=end	tile_size=100
 UN	69	.	NC_001416	1	8
 UN	70	.	NC_001416	21730	27741
 UN	71	.	NC_001416	48502	48502

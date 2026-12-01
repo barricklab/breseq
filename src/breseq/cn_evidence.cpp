@@ -694,6 +694,23 @@ void CNEvidence::ingest_csv_for_seq_id(
     // measurements, and it would silently discard the small real events the mode exists to find.
     if (copy_number == 1.0) continue;
 
+    // Repeat windows at a sequence end belong to no CN item. CNery leaves repeat windows out of its
+    // decode, so its FIRST segment already starts at the first non-repeat window, but its LAST
+    // segment is stretched to the end of the last full window, over any trailing repeat windows.
+    // Trim it back to the last non-repeat window so both ends are treated alike; those windows then
+    // show up in redundant_after, computed below from the trimmed end. Repeat windows BETWEEN
+    // non-repeat windows stay inside the item. A segment made only of repeat windows is left as it is.
+    const bool first_segment = (seg_i == 0);
+    const bool last_segment = (seg_i + 1 == segments.size());
+    if (last_segment) {
+      for (size_t i = windows.size(); i-- > 0; ) {
+        if ((windows[i].start < start_pos) || (windows[i].start > end_pos)) continue;
+        if (windows[i].is_redundant) continue;
+        end_pos = min(end_pos, windows[i].start + windows[i].length - 1);
+        break;
+      }
+    }
+
     // Averaged over the segment's NON-redundant windows. A window overlapping repeat coverage
     // measures how many REFERENCE copies collapsed onto that locus, not how many this sample
     // carries there, which is why CNery censored those windows from every fit and from its HMM in
@@ -754,6 +771,14 @@ void CNEvidence::ingest_csv_for_seq_id(
     item["tile_size"] = to_string<uint32_t>(window_size);
     if (redundant_before > 0) item["redundant_before"] = to_string<int32_t>(redundant_before);
     if (redundant_after > 0) item["redundant_after"] = to_string<int32_t>(redundant_after);
+    // Which end of the sequence this item is the outermost call at -- every window between it and
+    // that end is a repeat window or the partial window CNery drops. Recorded here because only here
+    // are the CN 1 segments, which are never written, still known; the predictor uses it to find a
+    // CN call in the coverage taper at the end of a linear sequence
+    // (MutationPredictor::ignore_copy_number_taper_at_linear_end).
+    if (first_segment && last_segment) item["sequence_end"] = "both";
+    else if (first_segment) item["sequence_end"] = "start";
+    else if (last_segment) item["sequence_end"] = "end";
     item["copy_number"] = cn_copy_number_string(copy_number);
     // Three significant figures, deliberately. This number is CNery's, fitted with scipy and
     // statsmodels (and now divided by a median of its values), and its trailing digits move whenever

@@ -1,6 +1,6 @@
 #=GENOME_DIFF	1.0
-#=CREATED	19:32:11 28 Nov 2026
-#=PROGRAM	breseq 0.50.0 revision 43c19b63ebc3
+#=CREATED	14:50:07 01 Dec 2026
+#=PROGRAM	breseq 0.50.0 revision e41be58d94b5
 #=COMMAND	./src/breseq/breseq -j 2 -o ./tests/pd_repeat_censoring -r ./tests/pd_repeat_censoring/../data/pd_repeat_censoring/pd_repeat_censoring.fna ./tests/pd_repeat_censoring/../data/pd_repeat_censoring/pd_repeat_censoring_R1.fastq.gz ./tests/pd_repeat_censoring/../data/pd_repeat_censoring/pd_repeat_censoring_R2.fastq.gz
 #=REFSEQ	./tests/pd_repeat_censoring/../data/pd_repeat_censoring/pd_repeat_censoring.fna
 #=READSEQ	./tests/pd_repeat_censoring/../data/pd_repeat_censoring/pd_repeat_censoring_R1.fastq.gz
@@ -16,7 +16,7 @@ MC	2	.	pd-repeat-censoring	1	218	0	0	gene_name=–/–	gene_position=intergenic 
 MC	3	.	pd-repeat-censoring	14401	14650	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	left_inside_cov=0	left_outside_cov=60	locus_tag=–/–	right_inside_cov=0	right_outside_cov=60
 JC	4	.	pd-repeat-censoring	14400	-1	pd-repeat-censoring	14651	1	0	alignment_overlap=0	coverage_minus=24	coverage_plus=36	flanking_left=150	flanking_right=150	frequency=1.000e+00	frequency_lower=9.479e-01	frequency_upper=1.000e+00	junction_effective_depth=56.00	junction_mixture_iterations=1	junction_possible_overlap_registers=139	junction_possible_overlap_registers_before_trimming=149	key=pd-repeat-censoring__14400__-1__pd-repeat-censoring__14651__1__0____150__150__0__0	max_left=148	max_left_minus=148	max_left_plus=148	max_min_left=69	max_min_left_minus=69	max_min_left_plus=63	max_min_right=74	max_min_right_minus=70	max_min_right_plus=74	max_pos_hash_score=298	max_right=148	max_right_minus=137	max_right_plus=148	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=1.02	new_junction_read_count=56	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=56.00	pos_hash_score=51	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=–/–	side_1_gene_position=intergenic (–/–)	side_1_gene_product=–/–	side_1_gene_strand=–/–	side_1_locus_tag=–/–	side_1_overlap=0	side_1_possible_overlap_registers=143	side_1_possible_overlap_registers_before_trimming=149	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=–/–	side_2_gene_position=intergenic (–/–)	side_2_gene_product=–/–	side_2_gene_strand=–/–	side_2_locus_tag=–/–	side_2_overlap=0	side_2_possible_overlap_registers=144	side_2_possible_overlap_registers_before_trimming=149	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=60
 CN	5	.	pd-repeat-censoring	14401	14600	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0	tile_size=100
-CN	6	.	pd-repeat-censoring	19901	20000	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0	tile_size=100
+CN	6	.	pd-repeat-censoring	19901	20000	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ignore=SEQUENCE_END	locus_tag=–/–	relative_coverage=0	sequence_end=end	tile_size=100
 UN	7	.	pd-repeat-censoring	1	24
 UN	8	.	pd-repeat-censoring	5477	5729
 UN	9	.	pd-repeat-censoring	13470	13721

@@ -663,6 +663,33 @@ A real loss at an end has no reads over nearly its whole length and stays called
 `lambda_mixed_pop_bad_contigs` (contigs no read maps to) check it. With pre-aligned SAM input there is
 no read-length summary, so the rule does nothing.
 
+**CN below 1 in the same taper is ignored too** (`ignore_copy_number_taper_at_linear_end`).
+CNery gives the end tiles of a linear sequence CN 0 because depth there is low, though not zero. A
+CN item gets `ignore=SEQUENCE_END` when all of these hold:
+- its sequence is linear and its copy number is below 1;
+- it is the outermost CN item at exactly one end (`sequence_end=start` or `end`);
+- it is no longer than twice the largest per-file average ORIGINAL read length (before long reads
+  are split), rounded up to a whole tile;
+- no MC touching that end is still called.
+
+Ignored CN items are dropped from the list the AMP/DEL predictors use.
+
+What dcasm saw (follow-up 16):
+- Agrobacterium CP067033, 2x301: CN 1-400 and 2075001-2075400.
+- Rhodococcus AP028675: CN 1-600 and 256901-257300 with 2x301 reads, and CN 1-7800 and
+  248001-257300 with HiFi (mean read 9.5 kb).
+
+How the CN items meet a sequence end (`CNEvidence::ingest_csv_for_seq_id`):
+- **Repeat windows at an end belong to no item.** CNery leaves repeat windows (`is_redundant`) out
+  of its decode, so its first segment starts at the first non-repeat window. But it stretches the
+  last segment over any trailing repeat windows, to the end of the last full window. breseq trims
+  that back to the last non-repeat window, and the trimmed windows show in `redundant_after`. Repeat
+  windows BETWEEN non-repeat windows stay inside items.
+- **Nothing past the last complete window.** CNery drops the trailing partial window, so no item
+  covers the leftover bases at the end.
+- **`sequence_end=start|end|both`** marks the items made from the first and last segments. Only
+  there are the CN 1 segments, which are never written, still known.
+
 **A sequence whose coverage fit failed is called missing as a whole, unless uniquely placed reads show
 it is present** (`unfit_target_support`, `identify_mutations.cpp`).
 - **The path:** a sequence's coverage is fit from the preliminary unique-only histogram

@@ -2900,6 +2900,78 @@ namespace breseq {
     }
   }
 
+  // The copy number (CN) counterpart of ignore_missing_coverage_taper_at_linear_end: CNery calls the
+  // end tiles of a linear sequence CN 0, because no read runs past the molecule end and depth there
+  // is low, though not zero (relative coverage 0.07-0.19 in the cases below). A CN item is tagged
+  // SEQUENCE_END when:
+  //   - its sequence is linear. A circular sequence has no end to taper, so a CN below 1 at its ends
+  //     is a real loss across the origin, or a sequence mislabelled circular, and stays called;
+  //   - its copy number is below 1;
+  //   - it is the outermost call at exactly one end (sequence_end=start or end, written by
+  //     CNEvidence::ingest_csv_for_seq_id, where repeat windows at an end and CNery's dropped partial
+  //     window already belong to no item);
+  //   - it is no longer than twice the largest per-file average ORIGINAL read length (before long
+  //     reads are split), rounded up to a whole tile. Depth climbs back over about one read --
+  //     about a fragment for Illumina, whose tapers here ran 400-600 bp with 2x301 reads, and one
+  //     original read for long reads, whose HiFi tapers were 7.8 and 9.3 kb -- so twice that covers
+  //     the taper while a partly lost end longer than it stays called. CN items are whole tiles, so
+  //     an unrounded limit would effectively drop most of a tile;
+  //   - no MC touching that end is still called. A real loss of the end has no reads and keeps its
+  //     MC, and with it its CN.
+  // dcasm cases: Agrobacterium CP067033 CN 1-400 and 2075001-2075400 (2x297 -> limit 600);
+  // Rhodococcus AP028675 Illumina CN 1-600 and 256901-257300 (2x299 -> 600), HiFi CN 1-7800 and
+  // 248001-257300 (2x9525 -> 19100).
+  void MutationPredictor::ignore_copy_number_taper_at_linear_end(Settings& settings, Summary& summary, cGenomeDiff& gd)
+  {
+    (void) settings;
+
+    double max_read_length_avg = 0.0;
+    for (map<string, AnalyzeFastqSummary>::const_iterator it = summary.sequence_conversion.reads.begin();
+         it != summary.sequence_conversion.reads.end(); it++) {
+      const AnalyzeFastqSummary& s = it->second;
+      // Synthetic long-read mate files record no original reads; their source file carries them.
+      if (s.num_original_reads == 0) continue;
+      max_read_length_avg = max(max_read_length_avg, static_cast<double>(s.num_original_bases) / static_cast<double>(s.num_original_reads));
+    }
+    if (!(max_read_length_avg > 0.0)) return;   // no read summary (pre-aligned SAM input)
+
+    diff_entry_list_t mc = gd.get_list(make_vector<gd_entry_type>(MC));
+    diff_entry_list_t cn = gd.get_list(make_vector<gd_entry_type>(CN));
+    for (diff_entry_list_t::iterator it = cn.begin(); it != cn.end(); it++) {
+      cDiffEntry& c = **it;
+      if (c.entry_exists(IGNORE) || c.entry_exists(REJECT)) continue;
+      if (!c.entry_exists("sequence_end")) continue;
+      const string which_end = c["sequence_end"];
+      if ((which_end != "start") && (which_end != "end")) continue;
+      if (!ref_seq_info.seq_id_exists(c[SEQ_ID])) continue;
+      cAnnotatedSequence& seq = ref_seq_info[c[SEQ_ID]];
+      if (seq.is_circular()) continue;
+      if (!(from_string<double>(c[COPY_NUMBER]) < 1.0)) continue;
+
+      const int32_t tile_size = c.entry_exists("tile_size") ? n(c["tile_size"]) : 0;
+      double limit = 2.0 * max_read_length_avg;
+      if (tile_size > 0) limit = ceil(limit / tile_size) * tile_size;
+      const int32_t length = n(c[END]) - n(c[START]) + 1;
+      if (static_cast<double>(length) > limit) continue;
+
+      // Any MC at that end still called means the end may really be lost.
+      const int32_t seq_length = static_cast<int32_t>(seq.get_sequence_length());
+      bool called_mc_at_end = false;
+      for (diff_entry_list_t::iterator m_it = mc.begin(); m_it != mc.end(); m_it++) {
+        cDiffEntry& m = **m_it;
+        if (m[SEQ_ID] != c[SEQ_ID]) continue;
+        if (m.entry_exists(IGNORE) || m.entry_exists(REJECT)) continue;
+        if ((which_end == "start") ? (n(m[START]) == 1) : (n(m[END]) == seq_length)) {
+          called_mc_at_end = true;
+          break;
+        }
+      }
+      if (called_mc_at_end) continue;
+
+      c[IGNORE] = "SEQUENCE_END";
+    }
+  }
+
   // A discordant pair (DP) item that is only the origin of a circular sequence lying inside a
   // repeat -- the DP counterpart of the junction re-placement in prepare_junctions().
   //
@@ -5128,6 +5200,7 @@ namespace breseq {
     ignore_missing_coverage_at_repeat_origin(gd);
     ignore_missing_coverage_at_linear_end_repeat(gd);
     ignore_missing_coverage_taper_at_linear_end(settings, summary, gd);
+    ignore_copy_number_taper_at_linear_end(settings, summary, gd);
     ignore_discordant_pairs_at_repeat_origin(gd);
 
     ///
@@ -5147,6 +5220,9 @@ namespace breseq {
     // Copy number evidence, present only under --predict-copy-number. Everything that consumes it
     // below is skipped when this is empty, so a run without the option is completely unaffected.
     diff_entry_list_t cn = gd.get_list(make_vector<gd_entry_type>(CN));
+    // An ignored CN (the coverage taper at a linear end) supports no mutation. The CN predictors do
+    // not check IGNORE themselves.
+    cn.remove_if(cDiffEntry::field_exists(IGNORE));
 
     ///
     // evidence JC + JC = MOB mutation

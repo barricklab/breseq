@@ -1,6 +1,6 @@
 #=GENOME_DIFF	1.0
-#=CREATED	16:03:41 28 Nov 2026
-#=PROGRAM	breseq 0.50.0 revision 43c19b63ebc3
+#=CREATED	14:48:05 01 Dec 2026
+#=PROGRAM	breseq 0.50.0 revision e41be58d94b5
 #=COMMAND	./src/breseq/breseq -j 4 -o ./tests/gene_conversion_2 -r ./tests/gene_conversion_2/output.reference.fna ./tests/gene_conversion_2/output.simulated_1.fastq ./tests/gene_conversion_2/output.simulated_2.fastq
 #=REFSEQ	./tests/gene_conversion_2/output.reference.fna
 #=READSEQ	./tests/gene_conversion_2/output.simulated_1.fastq
@@ -21,7 +21,7 @@ MC	7	.	NC_001416	20661	20661	0	0	gene_name=–/–	gene_position=intergenic (–
 MC	8	.	NC_001416	47317	47317	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	left_inside_cov=0	left_outside_cov=36	locus_tag=–/–	right_inside_cov=0	right_outside_cov=36
 MC	9	.	NC_001416	48367	48502	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ignore=SEQUENCE_END	left_inside_cov=20	left_outside_cov=21	locus_tag=–/–	right_inside_cov=0	right_outside_cov=NA	sequence_end_zero_coverage_length=1
 CN	10	.	NC_001416	4401	4800	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0	tile_size=100
-CN	11	.	NC_001416	48401	48500	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	relative_coverage=0.148	tile_size=100
+CN	11	.	NC_001416	48401	48500	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ignore=SEQUENCE_END	locus_tag=–/–	relative_coverage=0.148	sequence_end=end	tile_size=100
 UN	12	.	NC_001416	1	37
 UN	13	.	NC_001416	4405	4775
 UN	14	.	NC_001416	20661	20661
