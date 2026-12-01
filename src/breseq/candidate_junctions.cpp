@@ -1596,7 +1596,90 @@ namespace breseq {
       JunctionCandidate new_jc(user_junction_info, junction_sequence);
       combined_candidate_junctions.push_back(new_jc);
     }
-    
+
+    ///
+    // The origin of every circular sequence is always a candidate
+    ///
+    // A read across the origin of a circular sequence aligns to the reference only in two pieces,
+    // so its junction is normally found like any other, from split alignments. But a read is used
+    // to seed a junction only when no alignment already covers nearly all of it, and the first,
+    // end-to-end bowtie2 stage makes no split alignments at all for a read it can place. When
+    // sequence elsewhere resembles the origin, the reads across it are placed there, with
+    // mismatches, and the origin junction is never proposed. Nothing then accounts for those
+    // reads at the origin: the ends get MCs, the reads' mates make DPs, and the few reads that
+    // were split (often ones with an error near the join) propose a wrong junction there instead.
+    // Seen on dcasm assemblies:
+    //   - Nostoc CP023283 (34,165-bp plasmid): reads across the join also fit CP023278 at
+    //     6190125 with 6-7 mismatches. Three split reads, each with an error next to the join,
+    //     proposed 5 / 34165 with unique sequence AGTA, which became a SUB.
+    //   - Undibacterium CM197959 (HiFi): 200-bp pieces across the join fit the region upstream of
+    //     other rRNA operons end to end with 5-7 mismatches. No candidate junction at all; MC 1-58
+    //     and MC 4220045-4220114.
+    //   - Lacticaseibacillus CP129890: one copy of a 98%-identical inverted repeat crosses the
+    //     origin, so reads across it aligned contiguously to the other, inverted copy, and their
+    //     mates made two DPs between the copies.
+    // As a candidate, the origin junction is offered to every read in the re-alignment stage, where
+    // a read that matches it better than its reference placement is assigned to it. It is a real
+    // junction of the molecule, so this proposes nothing that is not there; it is reported, like
+    // any origin junction, as CIRCULAR_CHROMOSOME.
+    {
+      set<string> existing_keys;
+      for (vector<JunctionCandidate>::iterator it = combined_candidate_junctions.begin(); it != combined_candidate_junctions.end(); it++)
+        existing_keys.insert(it->junction_key(false));
+
+      uint32_t num_origin_junctions_added = 0, num_origin_junctions_replaced = 0;
+      for (cReferenceSequences::const_iterator it = ref_seq_info.begin(); it != ref_seq_info.end(); it++) {
+        if (!it->is_circular()) continue;
+        const int32_t seq_length = static_cast<int32_t>(it->get_sequence_length());
+        // Too short to hold a read on each side of the join (and to be told from its own copy)
+        if (seq_length < 2 * read_length_max) continue;
+
+        cDiffEntry origin_jc(JC);
+        origin_jc[SIDE_1_SEQ_ID] = it->m_seq_id;
+        origin_jc[SIDE_1_POSITION] = "1";
+        origin_jc[SIDE_1_STRAND] = "1";
+        origin_jc[SIDE_2_SEQ_ID] = it->m_seq_id;
+        origin_jc[SIDE_2_POSITION] = to_string(seq_length);
+        origin_jc[SIDE_2_STRAND] = "-1";
+        origin_jc["overlap"] = "0";
+        origin_jc["unique_read_sequence"] = "";
+        origin_jc["flanking_left"] = to_string<int32_t>(read_length_max);
+        origin_jc["flanking_right"] = to_string<int32_t>(read_length_max);
+        normalize_junction_overlap(ref_seq_info, origin_jc);
+        string origin_sequence = construct_junction_sequence(ref_seq_info, origin_jc, read_length_max);
+
+        JunctionInfo origin_info(origin_jc);
+        if (existing_keys.count(origin_info.junction_key(false))) continue;
+        existing_keys.insert(origin_info.junction_key(false));
+
+        // A candidate with the same sequence is the same junction placed on another copy of what
+        // flanks the origin -- e.g. Stappia CM149982 ends in an rRNA operon identical to an
+        // inverted copy at 3814118, and the origin came out as JC 1 / 3814118, both +1. Reads
+        // cannot tell the two apart, and the origin needs no rearrangement, so that candidate
+        // becomes the origin junction instead of competing with it.
+        bool replaced = false;
+        const string origin_rc = reverse_complement(origin_sequence);
+        for (vector<JunctionCandidate>::iterator c = combined_candidate_junctions.begin(); c != combined_candidate_junctions.end(); c++) {
+          if (c->user_defined) continue;
+          if ((c->sequence != origin_sequence) && (c->sequence != origin_rc)) continue;
+          map<uint32_t, uint32_t> read_begin_hash = c->read_begin_hash;
+          *c = JunctionCandidate(origin_info, origin_sequence);
+          c->read_begin_hash = read_begin_hash;
+          replaced = true;
+          num_origin_junctions_replaced++;
+          break;
+        }
+        if (replaced) continue;
+
+        combined_candidate_junctions.push_back(JunctionCandidate(origin_info, origin_sequence));
+        num_origin_junctions_added++;
+      }
+      if (num_origin_junctions_added > 0)
+        cerr << "    Added origin junctions of circular sequences not already candidates: " << num_origin_junctions_added << endl;
+      if (num_origin_junctions_replaced > 0)
+        cerr << "    Moved candidates with an origin junction's sequence onto the origin: " << num_origin_junctions_replaced << endl;
+    }
+
 		///
 		// Print out the candidate junctions, sorted by the lower coordinate, higher coord, then number
 		///

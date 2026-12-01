@@ -1,6 +1,6 @@
 #=GENOME_DIFF	1.0
-#=CREATED	13:02:39 28 Nov 2026
-#=PROGRAM	breseq 0.50.0 revision 43c19b63ebc3
+#=CREATED	12:17:08 01 Dec 2026
+#=PROGRAM	breseq 0.50.0 revision 4c9661d9f0ad
 #=COMMAND	./src/breseq/breseq -j 4 --no-paired-mapping -o ./tests/tmv_plasmid_circular_deletion_start_only -r ./tests/tmv_plasmid_circular_deletion_start_only/../data/tmv_plasmid/tmv-plasmid-truncate-end.gbk ./tests/tmv_plasmid_circular_deletion_start_only/../data/tmv_plasmid/D3-9_1P.fastq.gz ./tests/tmv_plasmid_circular_deletion_start_only/../data/tmv_plasmid/D3-9_2P.fastq.gz
 #=REFSEQ	./tests/tmv_plasmid_circular_deletion_start_only/../data/tmv_plasmid/tmv-plasmid-truncate-end.gbk
 #=READSEQ	./tests/tmv_plasmid_circular_deletion_start_only/../data/tmv_plasmid/D3-9_1P.fastq.gz
@@ -9,15 +9,15 @@
 #=CONVERTED-READS	18371
 #=INPUT-BASES	2738037
 #=INPUT-READS	18386
-#=MAPPED-BASES	2292887
-#=MAPPED-READS	15416
+#=MAPPED-BASES	2293038
+#=MAPPED-READS	15417
 DEL	1	5,7,54	TMV-plasmid-truncate-end	1	7137	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	locus_tag=–/–	mutation_category=large_deletion	position_end=7137	position_start=1	ref_seq=7137-bp
-RA	2	.	TMV-plasmid-truncate-end	1565	0	C	T	allele_frequencies=T:1.000e+00	deleted=1	fisher_strand_p_value=1.00000e+00	frequency=1.000e+00	frequency_lower=7.129e-01	frequency_upper=1.000e+00	ks_quality_p_value=1.00000e+00	major_base=T	major_cov=1/3	major_frequency=1.000e+00	minor_base=N	minor_cov=0/0	new_cov=1/3	prediction=consensus	ref_cov=0/0	score=10.0	total_cov=1/3
+RA	2	.	TMV-plasmid-truncate-end	1565	0	C	T	allele_frequencies=T:1.000e+00	deleted=1	fisher_strand_p_value=1.00000e+00	frequency=1.000e+00	frequency_lower=7.129e-01	frequency_upper=1.000e+00	ks_quality_p_value=1.00000e+00	major_base=T	major_cov=1/3	major_frequency=1.000e+00	minor_base=N	minor_cov=0/0	new_cov=1/3	prediction=consensus	ref_cov=0/0	score=10.1	total_cov=1/3
 RA	3	.	TMV-plasmid-truncate-end	5198	0	A	G	allele_frequencies=G:1.000e+00	deleted=1	fisher_strand_p_value=1.00000e+00	frequency=1.000e+00	frequency_lower=7.981e-01	frequency_upper=1.000e+00	ks_quality_p_value=1.00000e+00	major_base=G	major_cov=3/3	major_frequency=1.000e+00	minor_base=N	minor_cov=0/0	new_cov=3/3	prediction=consensus	ref_cov=0/0	score=18.1	total_cov=3/3
-RA	4	.	TMV-plasmid-truncate-end	7566	0	T	A	allele_frequencies=A:1.258e-01,C:2.444e-03,T:8.717e-01	consensus_reject=FREQUENCY_CUTOFF	fisher_strand_p_value=7.56060e-01	frequency=1.258e-01	frequency_lower=1.074e-01	frequency_upper=1.459e-01	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ks_quality_p_value=1.00000e+00	locus_tag=–/–	major_base=T	major_cov=360/355	major_frequency=8.717e-01	minor_base=A	minor_cov=56/51	new_cov=56/51	prediction=polymorphism	ref_cov=360/355	score=201.4	snp_type=intergenic	total_cov=419/408
-MC	5	.	TMV-plasmid-truncate-end	1	7137	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	left_inside_cov=2	left_outside_cov=NA	locus_tag=–/–	right_inside_cov=41	right_outside_cov=852	sequence_end_zero_coverage_length=7137
+RA	4	.	TMV-plasmid-truncate-end	7566	0	T	A	allele_frequencies=A:1.258e-01,C:2.444e-03,T:8.717e-01	consensus_reject=FREQUENCY_CUTOFF	fisher_strand_p_value=7.56060e-01	frequency=1.258e-01	frequency_lower=1.074e-01	frequency_upper=1.459e-01	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	ks_quality_p_value=1.00000e+00	locus_tag=–/–	major_base=T	major_cov=360/355	major_frequency=8.717e-01	minor_base=A	minor_cov=56/51	new_cov=56/51	prediction=polymorphism	ref_cov=360/355	score=201.5	snp_type=intergenic	total_cov=419/408
+MC	5	.	TMV-plasmid-truncate-end	1	7137	0	0	gene_name=–/–	gene_position=intergenic (–/–)	gene_product=–/–	gene_strand=–/–	left_inside_cov=2	left_outside_cov=NA	locus_tag=–/–	right_inside_cov=41	right_outside_cov=851	sequence_end_zero_coverage_length=7137
 JC	6	.	TMV-plasmid-truncate-end	7033	1	TMV-plasmid-truncate-end	10204	-1	-49	alignment_overlap=-49	coverage_minus=20	coverage_plus=12	flanking_left=151	flanking_right=151	frequency=8.255e-01	frequency_lower=6.883e-01	frequency_upper=9.194e-01	junction_effective_depth=36.00	junction_mixture_iterations=1	junction_possible_overlap_registers=95	junction_possible_overlap_registers_before_trimming=98	key=TMV-plasmid-truncate-end__7033__1__TMV-plasmid-truncate-end__10204__-1__-49__CAACACCCGCTGACGCGCCCTGACGGGCTTGTCTGCTCCCGGCATCCGC__151__151__0__0	max_left=91	max_left_minus=86	max_left_plus=91	max_min_left=50	max_min_left_minus=33	max_min_left_plus=50	max_min_right=39	max_min_right_minus=34	max_min_right_plus=39	max_pos_hash_score=198	max_right=101	max_right_minus=101	max_right_plus=89	neg_log10_pos_hash_p_value=1.6	new_junction_coverage=0.18	new_junction_read_count=31	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=31.00	pos_hash_score=21	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.04	side_1_gene_name=–/–	side_1_gene_position=intergenic (–/–)	side_1_gene_product=–/–	side_1_gene_strand=–/–	side_1_locus_tag=–/–	side_1_overlap=0	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=10	side_1_redundant=0	side_1_weighted_read_count=10.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=–/–	side_2_gene_position=intergenic (–/–)	side_2_gene_product=–/–	side_2_gene_strand=–/–	side_2_locus_tag=–/–	side_2_overlap=0	side_2_possible_overlap_registers=0	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=32	unique_read_sequence=CAACACCCGCTGACGCGCCCTGACGGGCTTGTCTGCTCCCGGCATCCGC
-JC	7	.	TMV-plasmid-truncate-end	7138	1	TMV-plasmid-truncate-end	10204	-1	0	alignment_overlap=0	coverage_minus=407	coverage_plus=401	flanking_left=151	flanking_right=151	frequency=9.563e-01	frequency_lower=9.426e-01	frequency_upper=9.675e-01	junction_effective_depth=809.92	junction_mixture_iterations=3	junction_possible_overlap_registers=144	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7138__1__TMV-plasmid-truncate-end__10204__-1__0____151__151__0__0	max_left=150	max_left_minus=150	max_left_plus=150	max_min_left=75	max_min_left_minus=75	max_min_left_plus=74	max_min_right=75	max_min_right_minus=75	max_min_right_plus=75	max_pos_hash_score=296	max_right=149	max_right_minus=149	max_right_plus=149	neg_log10_pos_hash_p_value=-0.0	new_junction_coverage=3.07	new_junction_read_count=796	new_junction_reference_weighted_read_count=2.99	new_junction_weighted_read_count=793.01	pos_hash_score=214	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.13	side_1_gene_name=–/–	side_1_gene_position=intergenic (–/–)	side_1_gene_product=–/–	side_1_gene_strand=–/–	side_1_locus_tag=–/–	side_1_overlap=0	side_1_possible_overlap_registers=143	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=33	side_1_redundant=0	side_1_weighted_read_count=33.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=–/–	side_2_gene_position=intergenic (–/–)	side_2_gene_product=–/–	side_2_gene_strand=–/–	side_2_locus_tag=–/–	side_2_overlap=0	side_2_possible_overlap_registers=0	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=808
+JC	7	.	TMV-plasmid-truncate-end	7138	1	TMV-plasmid-truncate-end	10204	-1	0	alignment_overlap=0	coverage_minus=407	coverage_plus=400	flanking_left=151	flanking_right=151	frequency=9.565e-01	frequency_lower=9.428e-01	frequency_upper=9.677e-01	junction_effective_depth=808.97	junction_mixture_iterations=3	junction_possible_overlap_registers=144	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7138__1__TMV-plasmid-truncate-end__10204__-1__0____151__151__0__0	max_left=150	max_left_minus=150	max_left_plus=150	max_min_left=75	max_min_left_minus=75	max_min_left_plus=74	max_min_right=75	max_min_right_minus=75	max_min_right_plus=75	max_pos_hash_score=296	max_right=149	max_right_minus=149	max_right_plus=149	neg_log10_pos_hash_p_value=-0.0	new_junction_coverage=3.07	new_junction_read_count=795	new_junction_reference_weighted_read_count=2.76	new_junction_weighted_read_count=792.24	pos_hash_score=214	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.13	side_1_gene_name=–/–	side_1_gene_position=intergenic (–/–)	side_1_gene_product=–/–	side_1_gene_strand=–/–	side_1_locus_tag=–/–	side_1_overlap=0	side_1_possible_overlap_registers=143	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=33	side_1_redundant=0	side_1_weighted_read_count=33.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=–/–	side_2_gene_position=intergenic (–/–)	side_2_gene_product=–/–	side_2_gene_strand=–/–	side_2_locus_tag=–/–	side_2_overlap=0	side_2_possible_overlap_registers=0	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=807
 JC	8	.	TMV-plasmid-truncate-end	7260	1	TMV-plasmid-truncate-end	9306	1	0	alignment_overlap=1	coverage_minus=2	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=6.886e-03	frequency_lower=2.673e-03	frequency_upper=1.457e-02	junction_effective_depth=706.25	junction_mixture_iterations=5	junction_possible_overlap_registers=135	junction_possible_overlap_registers_before_trimming=146	key=TMV-plasmid-truncate-end__7260__1__TMV-plasmid-truncate-end__9305__1__1____151__151__0__0	max_left=147	max_left_minus=147	max_left_plus=58	max_min_left=58	max_min_left_minus=0	max_min_left_plus=58	max_min_right=75	max_min_right_minus=75	max_min_right_plus=0	max_pos_hash_score=294	max_right=92	max_right_minus=75	max_right_plus=92	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=3	new_junction_reference_weighted_read_count=0.99	new_junction_weighted_read_count=2.01	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=2.54	side_1_overlap=1	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=664	side_1_redundant=0	side_1_weighted_read_count=663.84	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.99	side_2_overlap=0	side_2_possible_overlap_registers=139	side_2_possible_overlap_registers_before_trimming=146	side_2_read_count=749	side_2_redundant=0	side_2_weighted_read_count=743.71	total_non_overlap_reads=3
 JC	9	.	TMV-plasmid-truncate-end	7444	1	TMV-plasmid-truncate-end	7622	-1	0	alignment_overlap=2	coverage_minus=3	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=8.148e-03	frequency_lower=3.827e-03	frequency_upper=1.526e-02	junction_effective_depth=857.87	junction_mixture_iterations=7	junction_possible_overlap_registers=140	junction_possible_overlap_registers_before_trimming=145	key=TMV-plasmid-truncate-end__7444__1__TMV-plasmid-truncate-end__7624__-1__2____151__151__0__0	max_left=148	max_left_minus=148	max_left_plus=52	max_min_left=52	max_min_left_minus=0	max_min_left_plus=52	max_min_right=73	max_min_right_minus=73	max_min_right_plus=0	max_pos_hash_score=292	max_right=97	max_right_minus=73	max_right_plus=97	neg_log10_pos_hash_p_value=9.3	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.17	side_1_overlap=2	side_1_possible_overlap_registers=144	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=822	side_1_redundant=0	side_1_weighted_read_count=819.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.56	side_2_overlap=0	side_2_possible_overlap_registers=140	side_2_possible_overlap_registers_before_trimming=145	side_2_read_count=897	side_2_redundant=0	side_2_weighted_read_count=890.07	total_non_overlap_reads=4
 JC	10	.	TMV-plasmid-truncate-end	7508	-1	TMV-plasmid-truncate-end	7607	1	0	alignment_overlap=0	coverage_minus=3	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=1.380e-02	frequency_lower=7.993e-03	frequency_upper=2.225e-02	junction_effective_depth=872.98	junction_mixture_iterations=7	junction_possible_overlap_registers=145	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7508__-1__TMV-plasmid-truncate-end__7607__1__0____151__151__0__0	max_left=150	max_left_minus=150	max_left_plus=82	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=70	max_min_right_minus=55	max_min_right_plus=70	max_pos_hash_score=296	max_right=70	max_right_minus=55	max_right_plus=70	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.41	side_1_overlap=0	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=891	side_1_redundant=0	side_1_weighted_read_count=878.20	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.37	side_2_overlap=0	side_2_possible_overlap_registers=143	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=867	side_2_redundant=0	side_2_weighted_read_count=859.42	total_non_overlap_reads=4
@@ -33,10 +33,10 @@ JC	19	.	TMV-plasmid-truncate-end	7657	1	TMV-plasmid-truncate-end	9272	1	0	alignm
 JC	20	.	TMV-plasmid-truncate-end	7707	1	TMV-plasmid-truncate-end	8742	1	0	alignment_overlap=0	coverage_minus=3	coverage_plus=3	flanking_left=151	flanking_right=151	frequency=1.720e-02	frequency_lower=1.014e-02	frequency_upper=2.733e-02	junction_effective_depth=740.82	junction_mixture_iterations=6	junction_possible_overlap_registers=142	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7707__1__TMV-plasmid-truncate-end__8742__1__0____151__151__0__0	max_left=150	max_left_minus=150	max_left_plus=137	max_min_left=59	max_min_left_minus=0	max_min_left_plus=59	max_min_right=57	max_min_right_minus=57	max_min_right_plus=13	max_pos_hash_score=296	max_right=92	max_right_minus=57	max_right_plus=92	neg_log10_pos_hash_p_value=8.7	new_junction_coverage=0.02	new_junction_read_count=5	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=5.00	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.27	side_1_overlap=0	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=853	side_1_redundant=0	side_1_weighted_read_count=841.89	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.47	side_2_overlap=0	side_2_possible_overlap_registers=142	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=631	side_2_redundant=0	side_2_weighted_read_count=626.48	total_non_overlap_reads=6
 JC	21	.	TMV-plasmid-truncate-end	7709	1	TMV-plasmid-truncate-end	9354	1	0	alignment_overlap=0	coverage_minus=3	coverage_plus=4	flanking_left=151	flanking_right=151	frequency=1.869e-02	frequency_lower=1.175e-02	frequency_upper=2.828e-02	junction_effective_depth=852.85	junction_mixture_iterations=6	junction_possible_overlap_registers=141	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7709__1__TMV-plasmid-truncate-end__9354__1__0____151__151__0__0	max_left=146	max_left_minus=142	max_left_plus=146	max_min_left=46	max_min_left_minus=0	max_min_left_plus=46	max_min_right=64	max_min_right_minus=64	max_min_right_plus=6	max_pos_hash_score=296	max_right=150	max_right_minus=64	max_right_plus=150	neg_log10_pos_hash_p_value=8.2	new_junction_coverage=0.02	new_junction_read_count=6	new_junction_reference_weighted_read_count=0.01	new_junction_weighted_read_count=5.99	pos_hash_score=5	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.34	side_1_gene_name=–/–	side_1_gene_position=intergenic (–/–)	side_1_gene_product=–/–	side_1_gene_strand=–/–	side_1_locus_tag=–/–	side_1_overlap=0	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=871	side_1_redundant=0	side_1_weighted_read_count=857.65	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.23	side_2_gene_name=–/–	side_2_gene_position=intergenic (–/–)	side_2_gene_product=–/–	side_2_gene_strand=–/–	side_2_locus_tag=–/–	side_2_overlap=0	side_2_possible_overlap_registers=144	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=838	side_2_redundant=0	side_2_weighted_read_count=831.43	total_non_overlap_reads=7
 JC	22	.	TMV-plasmid-truncate-end	7729	1	TMV-plasmid-truncate-end	9723	1	0	alignment_overlap=1	coverage_minus=3	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=1.295e-02	frequency_lower=7.205e-03	frequency_upper=2.149e-02	junction_effective_depth=825.36	junction_mixture_iterations=7	junction_possible_overlap_registers=143	junction_possible_overlap_registers_before_trimming=146	key=TMV-plasmid-truncate-end__7729__1__TMV-plasmid-truncate-end__9722__1__1____151__151__0__0	max_left=149	max_left_minus=149	max_left_plus=60	max_min_left=61	max_min_left_minus=61	max_min_left_plus=60	max_min_right=1	max_min_right_minus=1	max_min_right_plus=0	max_pos_hash_score=294	max_right=90	max_right_minus=89	max_right_plus=90	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.35	side_1_overlap=1	side_1_possible_overlap_registers=143	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=861	side_1_redundant=0	side_1_weighted_read_count=846.76	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.11	side_2_overlap=0	side_2_possible_overlap_registers=143	side_2_possible_overlap_registers_before_trimming=146	side_2_read_count=799	side_2_redundant=0	side_2_weighted_read_count=795.70	total_non_overlap_reads=4
-JC	23	.	TMV-plasmid-truncate-end	7754	1	TMV-plasmid-truncate-end	10127	-1	0	alignment_overlap=1	coverage_minus=2	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=2.432e-02	frequency_lower=1.491e-02	frequency_upper=3.747e-02	junction_effective_depth=596.60	junction_mixture_iterations=7	junction_possible_overlap_registers=144	junction_possible_overlap_registers_before_trimming=146	key=TMV-plasmid-truncate-end__7754__1__TMV-plasmid-truncate-end__10128__-1__1____151__151__0__0	max_left=48	max_left_minus=48	max_left_plus=39	max_min_left=48	max_min_left_minus=48	max_min_left_plus=39	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=294	max_right=133	max_right_minus=133	max_right_plus=111	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=3	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=3.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.27	side_1_overlap=1	side_1_possible_overlap_registers=143	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=842	side_1_redundant=0	side_1_weighted_read_count=823.75	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.82	side_2_overlap=0	side_2_possible_overlap_registers=72	side_2_possible_overlap_registers_before_trimming=146	side_2_read_count=365	side_2_redundant=0	side_2_weighted_read_count=357.93	total_non_overlap_reads=3
+JC	23	.	TMV-plasmid-truncate-end	7754	1	TMV-plasmid-truncate-end	10127	-1	0	alignment_overlap=1	coverage_minus=2	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=2.429e-02	frequency_lower=1.489e-02	frequency_upper=3.743e-02	junction_effective_depth=597.10	junction_mixture_iterations=7	junction_possible_overlap_registers=144	junction_possible_overlap_registers_before_trimming=146	key=TMV-plasmid-truncate-end__7754__1__TMV-plasmid-truncate-end__10128__-1__1____151__151__0__0	max_left=48	max_left_minus=48	max_left_plus=39	max_min_left=48	max_min_left_minus=48	max_min_left_plus=39	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=294	max_right=133	max_right_minus=133	max_right_plus=111	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=3	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=3.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.27	side_1_overlap=1	side_1_possible_overlap_registers=143	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=842	side_1_redundant=0	side_1_weighted_read_count=823.76	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.83	side_2_overlap=0	side_2_possible_overlap_registers=72	side_2_possible_overlap_registers_before_trimming=146	side_2_read_count=366	side_2_redundant=0	side_2_weighted_read_count=358.92	total_non_overlap_reads=3
 JC	24	.	TMV-plasmid-truncate-end	7758	-1	TMV-plasmid-truncate-end	7851	1	0	alignment_overlap=2	coverage_minus=5	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=1.833e-02	frequency_lower=1.132e-02	frequency_upper=2.810e-02	junction_effective_depth=815.66	junction_mixture_iterations=8	junction_possible_overlap_registers=143	junction_possible_overlap_registers_before_trimming=145	key=TMV-plasmid-truncate-end__7758__-1__TMV-plasmid-truncate-end__7849__1__2____151__151__0__0	max_left=147	max_left_minus=147	max_left_plus=39	max_min_left=43	max_min_left_minus=43	max_min_left_plus=39	max_min_right=3	max_min_right_minus=3	max_min_right_plus=0	max_pos_hash_score=292	max_right=110	max_right_minus=106	max_right_plus=110	neg_log10_pos_hash_p_value=8.7	new_junction_coverage=0.02	new_junction_read_count=6	new_junction_reference_weighted_read_count=3.61	new_junction_weighted_read_count=2.39	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.15	side_1_overlap=2	side_1_possible_overlap_registers=142	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=804	side_1_redundant=0	side_1_weighted_read_count=787.71	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.27	side_2_overlap=0	side_2_possible_overlap_registers=143	side_2_possible_overlap_registers_before_trimming=145	side_2_read_count=841	side_2_redundant=0	side_2_weighted_read_count=831.72	total_non_overlap_reads=6
 JC	25	.	TMV-plasmid-truncate-end	7790	1	TMV-plasmid-truncate-end	9223	1	0	alignment_overlap=3	coverage_minus=2	coverage_plus=2	flanking_left=151	flanking_right=151	frequency=1.372e-02	frequency_lower=7.667e-03	frequency_upper=2.271e-02	junction_effective_depth=787.68	junction_mixture_iterations=6	junction_possible_overlap_registers=142	junction_possible_overlap_registers_before_trimming=144	key=TMV-plasmid-truncate-end__7790__1__TMV-plasmid-truncate-end__9220__1__3____151__151__0__0	max_left=141	max_left_minus=141	max_left_plus=60	max_min_left=60	max_min_left_minus=0	max_min_left_plus=60	max_min_right=42	max_min_right_minus=42	max_min_right_plus=0	max_pos_hash_score=290	max_right=142	max_right_minus=42	max_right_plus=142	neg_log10_pos_hash_p_value=8.6	new_junction_coverage=0.02	new_junction_read_count=4	new_junction_reference_weighted_read_count=1.00	new_junction_weighted_read_count=3.00	pos_hash_score=4	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.19	side_1_gene_name=–/–	side_1_gene_position=intergenic (–/–)	side_1_gene_product=–/–	side_1_gene_strand=–/–	side_1_locus_tag=–/–	side_1_overlap=3	side_1_possible_overlap_registers=142	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=815	side_1_redundant=0	side_1_weighted_read_count=801.57	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.00	side_2_gene_name=–/–	side_2_gene_position=intergenic (–/–)	side_2_gene_product=–/–	side_2_gene_strand=–/–	side_2_locus_tag=–/–	side_2_overlap=0	side_2_possible_overlap_registers=142	side_2_possible_overlap_registers_before_trimming=144	side_2_read_count=767	side_2_redundant=0	side_2_weighted_read_count=764.61	total_non_overlap_reads=4
-JC	26	.	TMV-plasmid-truncate-end	7812	1	TMV-plasmid-truncate-end	10112	-1	0	alignment_overlap=0	coverage_minus=1	coverage_plus=2	flanking_left=151	flanking_right=151	frequency=1.847e-02	frequency_lower=1.065e-02	frequency_upper=2.983e-02	junction_effective_depth=642.00	junction_mixture_iterations=6	junction_possible_overlap_registers=142	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7812__1__TMV-plasmid-truncate-end__10112__-1__0____151__151__0__0	max_left=83	max_left_minus=83	max_left_plus=49	max_min_left=49	max_min_left_minus=0	max_min_left_plus=49	max_min_right=68	max_min_right_minus=68	max_min_right_plus=0	max_pos_hash_score=296	max_right=148	max_right_minus=68	max_right_plus=148	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.27	side_1_overlap=0	side_1_possible_overlap_registers=142	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=836	side_1_redundant=0	side_1_weighted_read_count=823.82	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.82	side_2_overlap=0	side_2_possible_overlap_registers=91	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=461	side_2_redundant=0	side_2_weighted_read_count=452.92	total_non_overlap_reads=3
+JC	26	.	TMV-plasmid-truncate-end	7812	1	TMV-plasmid-truncate-end	10112	-1	0	alignment_overlap=0	coverage_minus=1	coverage_plus=2	flanking_left=151	flanking_right=151	frequency=1.845e-02	frequency_lower=1.064e-02	frequency_upper=2.981e-02	junction_effective_depth=642.50	junction_mixture_iterations=6	junction_possible_overlap_registers=142	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7812__1__TMV-plasmid-truncate-end__10112__-1__0____151__151__0__0	max_left=83	max_left_minus=83	max_left_plus=49	max_min_left=49	max_min_left_minus=0	max_min_left_plus=49	max_min_right=68	max_min_right_minus=68	max_min_right_plus=0	max_pos_hash_score=296	max_right=148	max_right_minus=68	max_right_plus=148	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.27	side_1_overlap=0	side_1_possible_overlap_registers=142	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=836	side_1_redundant=0	side_1_weighted_read_count=823.82	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.82	side_2_overlap=0	side_2_possible_overlap_registers=91	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=462	side_2_redundant=0	side_2_weighted_read_count=453.91	total_non_overlap_reads=3
 JC	27	.	TMV-plasmid-truncate-end	7846	-1	TMV-plasmid-truncate-end	9812	1	0	alignment_overlap=0	coverage_minus=2	coverage_plus=3	flanking_left=151	flanking_right=151	frequency=9.143e-03	frequency_lower=4.481e-03	frequency_upper=1.663e-02	junction_effective_depth=840.63	junction_mixture_iterations=7	junction_possible_overlap_registers=145	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7846__-1__TMV-plasmid-truncate-end__9812__1__0____151__151__0__0	max_left=149	max_left_minus=149	max_left_plus=41	max_min_left=41	max_min_left_minus=0	max_min_left_plus=41	max_min_right=62	max_min_right_minus=62	max_min_right_plus=0	max_pos_hash_score=296	max_right=150	max_right_minus=62	max_right_plus=150	neg_log10_pos_hash_p_value=8.2	new_junction_coverage=0.01	new_junction_read_count=3	new_junction_reference_weighted_read_count=0.80	new_junction_weighted_read_count=2.20	pos_hash_score=5	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.25	side_1_gene_name=–/–	side_1_gene_position=intergenic (–/–)	side_1_gene_product=–/–	side_1_gene_strand=–/–	side_1_locus_tag=–/–	side_1_overlap=0	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=849	side_1_redundant=0	side_1_weighted_read_count=839.80	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.20	side_2_gene_name=–/–	side_2_gene_position=intergenic (–/–)	side_2_gene_product=–/–	side_2_gene_strand=–/–	side_2_locus_tag=–/–	side_2_overlap=0	side_2_possible_overlap_registers=145	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=836	side_2_redundant=0	side_2_weighted_read_count=834.13	total_non_overlap_reads=5
 JC	28	.	TMV-plasmid-truncate-end	7847	1	TMV-plasmid-truncate-end	8069	-1	0	alignment_overlap=0	coverage_minus=2	coverage_plus=3	flanking_left=151	flanking_right=151	frequency=1.563e-02	frequency_lower=9.122e-03	frequency_upper=2.503e-02	junction_effective_depth=789.95	junction_mixture_iterations=7	junction_possible_overlap_registers=140	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7847__1__TMV-plasmid-truncate-end__8069__-1__0____151__151__0__0	max_left=149	max_left_minus=149	max_left_plus=51	max_min_left=51	max_min_left_minus=0	max_min_left_plus=51	max_min_right=42	max_min_right_minus=42	max_min_right_plus=0	max_pos_hash_score=296	max_right=150	max_right_minus=42	max_right_plus=150	neg_log10_pos_hash_p_value=8.7	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=3.25	side_1_overlap=0	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=849	side_1_redundant=0	side_1_weighted_read_count=838.65	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.85	side_2_overlap=0	side_2_possible_overlap_registers=145	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=743	side_2_redundant=0	side_2_weighted_read_count=732.55	total_non_overlap_reads=5
 JC	29	.	TMV-plasmid-truncate-end	7958	1	TMV-plasmid-truncate-end	8183	-1	0	alignment_overlap=0	coverage_minus=1	coverage_plus=2	flanking_left=151	flanking_right=151	frequency=8.050e-03	frequency_lower=3.283e-03	frequency_upper=1.651e-02	junction_effective_depth=657.57	junction_mixture_iterations=6	junction_possible_overlap_registers=142	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__7958__1__TMV-plasmid-truncate-end__8183__-1__0____151__151__0__0	max_left=65	max_left_minus=65	max_left_plus=40	max_min_left=65	max_min_left_minus=65	max_min_left_plus=40	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=296	max_right=149	max_right_minus=86	max_right_plus=149	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=2.59	side_1_overlap=0	side_1_possible_overlap_registers=138	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=642	side_1_redundant=0	side_1_weighted_read_count=639.45	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.58	side_2_overlap=0	side_2_possible_overlap_registers=145	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=674	side_2_redundant=0	side_2_weighted_read_count=669.88	total_non_overlap_reads=3
@@ -52,7 +52,7 @@ JC	38	.	TMV-plasmid-truncate-end	8127	1	TMV-plasmid-truncate-end	9785	-1	0	align
 JC	39	.	TMV-plasmid-truncate-end	8260	1	TMV-plasmid-truncate-end	8891	-1	-1	alignment_overlap=-1	coverage_minus=4	coverage_plus=3	flanking_left=151	flanking_right=151	frequency=2.547e-02	frequency_lower=1.477e-02	frequency_upper=4.093e-02	junction_effective_depth=471.96	junction_mixture_iterations=6	junction_possible_overlap_registers=141	junction_possible_overlap_registers_before_trimming=146	key=TMV-plasmid-truncate-end__8260__1__TMV-plasmid-truncate-end__8891__-1__-1__A__151__151__0__0	max_left=92	max_left_minus=92	max_left_plus=83	max_min_left=9	max_min_left_minus=9	max_min_left_plus=0	max_min_right=67	max_min_right_minus=58	max_min_right_plus=67	max_pos_hash_score=294	max_right=141	max_right_minus=141	max_right_plus=67	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.03	new_junction_read_count=7	new_junction_reference_weighted_read_count=1.00	new_junction_weighted_read_count=6.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=1.96	side_1_overlap=0	side_1_possible_overlap_registers=123	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=433	side_1_redundant=0	side_1_weighted_read_count=427.27	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=1.95	side_2_overlap=0	side_2_possible_overlap_registers=145	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=509	side_2_redundant=0	side_2_weighted_read_count=501.77	total_non_overlap_reads=7	unique_read_sequence=A
 JC	40	.	TMV-plasmid-truncate-end	8269	1	TMV-plasmid-truncate-end	9469	1	0	alignment_overlap=1	coverage_minus=2	coverage_plus=2	flanking_left=151	flanking_right=151	frequency=1.137e-02	frequency_lower=5.483e-03	frequency_upper=2.089e-02	junction_effective_depth=651.31	junction_mixture_iterations=6	junction_possible_overlap_registers=141	junction_possible_overlap_registers_before_trimming=146	key=TMV-plasmid-truncate-end__8269__1__TMV-plasmid-truncate-end__9468__1__1____151__151__0__0	max_left=141	max_left_minus=141	max_left_plus=58	max_min_left=73	max_min_left_minus=73	max_min_left_plus=58	max_min_right=9	max_min_right_minus=9	max_min_right_plus=0	max_pos_hash_score=294	max_right=148	max_right_minus=77	max_right_plus=148	neg_log10_pos_hash_p_value=8.7	new_junction_coverage=0.01	new_junction_read_count=3	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=3.00	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=1.96	side_1_overlap=1	side_1_possible_overlap_registers=123	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=433	side_1_redundant=0	side_1_weighted_read_count=428.08	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.43	side_2_overlap=0	side_2_possible_overlap_registers=141	side_2_possible_overlap_registers_before_trimming=146	side_2_read_count=870	side_2_redundant=0	side_2_weighted_read_count=866.04	total_non_overlap_reads=4
 JC	41	.	TMV-plasmid-truncate-end	8454	-1	TMV-plasmid-truncate-end	8774	1	0	alignment_overlap=4	coverage_minus=2	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=9.748e-03	frequency_lower=4.144e-03	frequency_upper=1.947e-02	junction_effective_depth=585.36	junction_mixture_iterations=5	junction_possible_overlap_registers=136	junction_possible_overlap_registers_before_trimming=143	key=TMV-plasmid-truncate-end__8454__-1__TMV-plasmid-truncate-end__8770__1__4____151__151__0__0	max_left=144	max_left_minus=144	max_left_plus=63	max_min_left=63	max_min_left_minus=62	max_min_left_plus=63	max_min_right=2	max_min_right_minus=2	max_min_right_plus=0	max_pos_hash_score=288	max_right=85	max_right_minus=85	max_right_plus=84	neg_log10_pos_hash_p_value=9.2	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=2.22	side_1_overlap=4	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=579	side_1_redundant=0	side_1_weighted_read_count=577.68	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.43	side_2_overlap=0	side_2_possible_overlap_registers=136	side_2_possible_overlap_registers_before_trimming=143	side_2_read_count=594	side_2_redundant=0	side_2_weighted_read_count=588.11	total_non_overlap_reads=3
-JC	42	.	TMV-plasmid-truncate-end	8486	-1	TMV-plasmid-truncate-end	10083	1	0	alignment_overlap=0	coverage_minus=3	coverage_plus=2	flanking_left=151	flanking_right=122	frequency=1.329e-02	frequency_lower=6.558e-03	frequency_upper=2.403e-02	junction_effective_depth=586.55	junction_mixture_iterations=4	junction_possible_overlap_registers=121	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__8486__-1__TMV-plasmid-truncate-end__10083__1__0____151__122__0__0	max_left=147	max_left_minus=147	max_left_plus=37	max_min_left=54	max_min_left_minus=54	max_min_left_plus=37	max_min_right=4	max_min_right_minus=4	max_min_right_plus=0	max_pos_hash_score=296	max_right=114	max_right_minus=97	max_right_plus=114	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.02	new_junction_read_count=5	new_junction_reference_weighted_read_count=1.00	new_junction_weighted_read_count=4.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=2.15	side_1_overlap=0	side_1_possible_overlap_registers=144	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=556	side_1_redundant=0	side_1_weighted_read_count=555.58	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.82	side_2_overlap=0	side_2_possible_overlap_registers=121	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=615	side_2_redundant=0	side_2_weighted_read_count=608.84	total_non_overlap_reads=5
+JC	42	.	TMV-plasmid-truncate-end	8486	-1	TMV-plasmid-truncate-end	10083	1	0	alignment_overlap=0	coverage_minus=3	coverage_plus=2	flanking_left=151	flanking_right=122	frequency=1.328e-02	frequency_lower=6.552e-03	frequency_upper=2.401e-02	junction_effective_depth=587.05	junction_mixture_iterations=4	junction_possible_overlap_registers=121	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__8486__-1__TMV-plasmid-truncate-end__10083__1__0____151__122__0__0	max_left=147	max_left_minus=147	max_left_plus=37	max_min_left=54	max_min_left_minus=54	max_min_left_plus=37	max_min_right=4	max_min_right_minus=4	max_min_right_plus=0	max_pos_hash_score=296	max_right=114	max_right_minus=97	max_right_plus=114	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.02	new_junction_read_count=5	new_junction_reference_weighted_read_count=1.00	new_junction_weighted_read_count=4.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=2.15	side_1_overlap=0	side_1_possible_overlap_registers=144	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=556	side_1_redundant=0	side_1_weighted_read_count=555.58	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.83	side_2_overlap=0	side_2_possible_overlap_registers=121	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=616	side_2_redundant=0	side_2_weighted_read_count=609.84	total_non_overlap_reads=5
 JC	43	.	TMV-plasmid-truncate-end	8583	1	TMV-plasmid-truncate-end	9664	-1	0	alignment_overlap=2	coverage_minus=2	coverage_plus=1	flanking_left=151	flanking_right=151	frequency=5.240e-03	frequency_lower=1.710e-03	frequency_upper=1.227e-02	junction_effective_depth=715.00	junction_mixture_iterations=4	junction_possible_overlap_registers=141	junction_possible_overlap_registers_before_trimming=145	key=TMV-plasmid-truncate-end__8583__1__TMV-plasmid-truncate-end__9666__-1__2____151__151__0__0	max_left=143	max_left_minus=143	max_left_plus=50	max_min_left=74	max_min_left_minus=74	max_min_left_plus=50	max_min_right=6	max_min_right_minus=6	max_min_right_plus=0	max_pos_hash_score=292	max_right=99	max_right_minus=75	max_right_plus=99	neg_log10_pos_hash_p_value=9.3	new_junction_coverage=0.01	new_junction_read_count=3	new_junction_reference_weighted_read_count=1.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=2.34	side_1_overlap=2	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=611	side_1_redundant=0	side_1_weighted_read_count=609.90	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=3.20	side_2_overlap=0	side_2_possible_overlap_registers=142	side_2_possible_overlap_registers_before_trimming=145	side_2_read_count=818	side_2_redundant=0	side_2_weighted_read_count=815.65	total_non_overlap_reads=3
 JC	44	.	TMV-plasmid-truncate-end	8626	1	TMV-plasmid-truncate-end	8784	1	0	alignment_overlap=0	coverage_minus=1	coverage_plus=3	flanking_left=151	flanking_right=151	frequency=9.181e-03	frequency_lower=3.866e-03	frequency_upper=1.845e-02	junction_effective_depth=610.89	junction_mixture_iterations=5	junction_possible_overlap_registers=145	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__8626__1__TMV-plasmid-truncate-end__8784__1__0____151__151__0__0	max_left=105	max_left_minus=102	max_left_plus=105	max_min_left=1	max_min_left_minus=0	max_min_left_plus=1	max_min_right=49	max_min_right_minus=49	max_min_right_plus=46	max_pos_hash_score=296	max_right=150	max_right_minus=49	max_right_plus=150	neg_log10_pos_hash_p_value=9.4	new_junction_coverage=0.01	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	no_show=1	pos_hash_score=3	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=2.38	side_1_overlap=0	side_1_possible_overlap_registers=145	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=622	side_1_redundant=0	side_1_weighted_read_count=620.67	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.31	side_2_overlap=0	side_2_possible_overlap_registers=145	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=602	side_2_redundant=0	side_2_weighted_read_count=596.06	total_non_overlap_reads=4
 JC	45	.	TMV-plasmid-truncate-end	8671	1	TMV-plasmid-truncate-end	8720	-1	0	alignment_overlap=0	coverage_minus=2	coverage_plus=2	flanking_left=151	flanking_right=151	frequency=8.880e-03	frequency_lower=3.836e-03	frequency_upper=1.756e-02	junction_effective_depth=663.00	junction_mixture_iterations=5	junction_possible_overlap_registers=145	junction_possible_overlap_registers_before_trimming=147	key=TMV-plasmid-truncate-end__8671__1__TMV-plasmid-truncate-end__8720__-1__0____151__151__0__0	max_left=147	max_left_minus=147	max_left_plus=85	max_min_left=6	max_min_left_minus=0	max_min_left_plus=6	max_min_right=72	max_min_right_minus=72	max_min_right_plus=65	max_pos_hash_score=296	max_right=145	max_right_minus=72	max_right_plus=145	neg_log10_pos_hash_p_value=8.7	new_junction_coverage=0.02	new_junction_read_count=4	new_junction_reference_weighted_read_count=1.01	new_junction_weighted_read_count=2.99	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=COVERAGE_EVENNESS_SKEW,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=2.53	side_1_overlap=0	side_1_possible_overlap_registers=144	side_1_possible_overlap_registers_before_trimming=147	side_1_read_count=655	side_1_redundant=0	side_1_weighted_read_count=652.49	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=2.57	side_2_overlap=0	side_2_possible_overlap_registers=145	side_2_possible_overlap_registers_before_trimming=147	side_2_read_count=670	side_2_redundant=0	side_2_weighted_read_count=666.63	total_non_overlap_reads=4
@@ -87,126 +87,128 @@ UN	73	.	TMV-plasmid-truncate-end	301	301
 UN	74	.	TMV-plasmid-truncate-end	304	304
 UN	75	.	TMV-plasmid-truncate-end	306	772
 UN	76	.	TMV-plasmid-truncate-end	779	1544
-UN	77	.	TMV-plasmid-truncate-end	1564	1567
-UN	78	.	TMV-plasmid-truncate-end	1569	1576
-UN	79	.	TMV-plasmid-truncate-end	1579	1579
-UN	80	.	TMV-plasmid-truncate-end	1582	1583
-UN	81	.	TMV-plasmid-truncate-end	1586	1586
-UN	82	.	TMV-plasmid-truncate-end	1590	1592
-UN	83	.	TMV-plasmid-truncate-end	1597	1598
-UN	84	.	TMV-plasmid-truncate-end	1600	1754
-UN	85	.	TMV-plasmid-truncate-end	1764	1764
-UN	86	.	TMV-plasmid-truncate-end	1774	1774
-UN	87	.	TMV-plasmid-truncate-end	1777	1777
-UN	88	.	TMV-plasmid-truncate-end	1779	1779
-UN	89	.	TMV-plasmid-truncate-end	1781	1781
-UN	90	.	TMV-plasmid-truncate-end	1785	1785
-UN	91	.	TMV-plasmid-truncate-end	1958	1958
-UN	92	.	TMV-plasmid-truncate-end	1964	1964
-UN	93	.	TMV-plasmid-truncate-end	1969	2427
-UN	94	.	TMV-plasmid-truncate-end	2430	2430
-UN	95	.	TMV-plasmid-truncate-end	2435	2435
-UN	96	.	TMV-plasmid-truncate-end	2441	2441
-UN	97	.	TMV-plasmid-truncate-end	2540	2540
-UN	98	.	TMV-plasmid-truncate-end	2547	2548
-UN	99	.	TMV-plasmid-truncate-end	2552	2552
-UN	100	.	TMV-plasmid-truncate-end	2563	2563
-UN	101	.	TMV-plasmid-truncate-end	2570	2879
-UN	102	.	TMV-plasmid-truncate-end	2882	2882
-UN	103	.	TMV-plasmid-truncate-end	2888	2888
-UN	104	.	TMV-plasmid-truncate-end	2935	2936
-UN	105	.	TMV-plasmid-truncate-end	2938	2938
-UN	106	.	TMV-plasmid-truncate-end	2944	2944
-UN	107	.	TMV-plasmid-truncate-end	2952	2956
-UN	108	.	TMV-plasmid-truncate-end	2989	2989
-UN	109	.	TMV-plasmid-truncate-end	3024	3031
-UN	110	.	TMV-plasmid-truncate-end	3037	3037
-UN	111	.	TMV-plasmid-truncate-end	3044	3044
-UN	112	.	TMV-plasmid-truncate-end	3056	3056
-UN	113	.	TMV-plasmid-truncate-end	3062	3062
-UN	114	.	TMV-plasmid-truncate-end	3070	3070
-UN	115	.	TMV-plasmid-truncate-end	3072	3072
-UN	116	.	TMV-plasmid-truncate-end	3076	3076
-UN	117	.	TMV-plasmid-truncate-end	3109	3109
-UN	118	.	TMV-plasmid-truncate-end	3181	3181
-UN	119	.	TMV-plasmid-truncate-end	3183	3189
-UN	120	.	TMV-plasmid-truncate-end	3194	3195
-UN	121	.	TMV-plasmid-truncate-end	3199	3199
-UN	122	.	TMV-plasmid-truncate-end	3202	3202
-UN	123	.	TMV-plasmid-truncate-end	3204	3204
-UN	124	.	TMV-plasmid-truncate-end	3206	3206
-UN	125	.	TMV-plasmid-truncate-end	3213	3214
-UN	126	.	TMV-plasmid-truncate-end	3216	3216
-UN	127	.	TMV-plasmid-truncate-end	3218	3219
-UN	128	.	TMV-plasmid-truncate-end	3222	3222
-UN	129	.	TMV-plasmid-truncate-end	3224	3225
-UN	130	.	TMV-plasmid-truncate-end	3228	3229
-UN	131	.	TMV-plasmid-truncate-end	3235	3235
-UN	132	.	TMV-plasmid-truncate-end	3239	3292
-UN	133	.	TMV-plasmid-truncate-end	3298	3322
-UN	134	.	TMV-plasmid-truncate-end	3408	3408
-UN	135	.	TMV-plasmid-truncate-end	3416	3416
-UN	136	.	TMV-plasmid-truncate-end	3438	3576
-UN	137	.	TMV-plasmid-truncate-end	3582	3582
-UN	138	.	TMV-plasmid-truncate-end	3739	3739
-UN	139	.	TMV-plasmid-truncate-end	3758	3758
-UN	140	.	TMV-plasmid-truncate-end	3763	3802
-UN	141	.	TMV-plasmid-truncate-end	3837	3837
-UN	142	.	TMV-plasmid-truncate-end	3842	3842
-UN	143	.	TMV-plasmid-truncate-end	3846	3846
-UN	144	.	TMV-plasmid-truncate-end	3864	3864
-UN	145	.	TMV-plasmid-truncate-end	3866	3877
-UN	146	.	TMV-plasmid-truncate-end	3879	3883
-UN	147	.	TMV-plasmid-truncate-end	3887	3887
-UN	148	.	TMV-plasmid-truncate-end	3891	3892
-UN	149	.	TMV-plasmid-truncate-end	3894	3894
-UN	150	.	TMV-plasmid-truncate-end	3896	3896
-UN	151	.	TMV-plasmid-truncate-end	3900	3900
-UN	152	.	TMV-plasmid-truncate-end	3903	3904
-UN	153	.	TMV-plasmid-truncate-end	3906	3907
-UN	154	.	TMV-plasmid-truncate-end	3909	3913
-UN	155	.	TMV-plasmid-truncate-end	3915	3915
-UN	156	.	TMV-plasmid-truncate-end	3917	3921
-UN	157	.	TMV-plasmid-truncate-end	3926	3927
-UN	158	.	TMV-plasmid-truncate-end	3929	3930
-UN	159	.	TMV-plasmid-truncate-end	3932	3932
-UN	160	.	TMV-plasmid-truncate-end	3934	3934
-UN	161	.	TMV-plasmid-truncate-end	3937	3938
-UN	162	.	TMV-plasmid-truncate-end	3940	4236
-UN	163	.	TMV-plasmid-truncate-end	4239	4241
-UN	164	.	TMV-plasmid-truncate-end	4391	4391
-UN	165	.	TMV-plasmid-truncate-end	4393	4395
-UN	166	.	TMV-plasmid-truncate-end	4397	4399
-UN	167	.	TMV-plasmid-truncate-end	4401	4401
-UN	168	.	TMV-plasmid-truncate-end	4404	4407
-UN	169	.	TMV-plasmid-truncate-end	4409	4409
-UN	170	.	TMV-plasmid-truncate-end	4411	4411
-UN	171	.	TMV-plasmid-truncate-end	4416	4416
-UN	172	.	TMV-plasmid-truncate-end	4418	4432
-UN	173	.	TMV-plasmid-truncate-end	4434	4682
-UN	174	.	TMV-plasmid-truncate-end	4686	4686
-UN	175	.	TMV-plasmid-truncate-end	4831	4831
-UN	176	.	TMV-plasmid-truncate-end	4846	4846
-UN	177	.	TMV-plasmid-truncate-end	4850	5173
-UN	178	.	TMV-plasmid-truncate-end	5299	5299
-UN	179	.	TMV-plasmid-truncate-end	5303	5400
-UN	180	.	TMV-plasmid-truncate-end	5406	5406
-UN	181	.	TMV-plasmid-truncate-end	5483	5483
-UN	182	.	TMV-plasmid-truncate-end	5493	5493
-UN	183	.	TMV-plasmid-truncate-end	5509	5542
-UN	184	.	TMV-plasmid-truncate-end	5545	5551
-UN	185	.	TMV-plasmid-truncate-end	5557	5558
-UN	186	.	TMV-plasmid-truncate-end	5562	5562
-UN	187	.	TMV-plasmid-truncate-end	5564	5564
-UN	188	.	TMV-plasmid-truncate-end	5586	5586
-UN	189	.	TMV-plasmid-truncate-end	5595	5595
-UN	190	.	TMV-plasmid-truncate-end	5598	5598
-UN	191	.	TMV-plasmid-truncate-end	5625	5625
-UN	192	.	TMV-plasmid-truncate-end	5634	5634
-UN	193	.	TMV-plasmid-truncate-end	5643	5643
-UN	194	.	TMV-plasmid-truncate-end	5673	5673
-UN	195	.	TMV-plasmid-truncate-end	5677	5677
-UN	196	.	TMV-plasmid-truncate-end	5688	6662
-UN	197	.	TMV-plasmid-truncate-end	6800	6800
-UN	198	.	TMV-plasmid-truncate-end	6802	6802
-UN	199	.	TMV-plasmid-truncate-end	6804	6888
+UN	77	.	TMV-plasmid-truncate-end	1564	1564
+UN	78	.	TMV-plasmid-truncate-end	1566	1567
+UN	79	.	TMV-plasmid-truncate-end	1569	1571
+UN	80	.	TMV-plasmid-truncate-end	1576	1576
+UN	81	.	TMV-plasmid-truncate-end	1579	1579
+UN	82	.	TMV-plasmid-truncate-end	1582	1583
+UN	83	.	TMV-plasmid-truncate-end	1586	1586
+UN	84	.	TMV-plasmid-truncate-end	1590	1592
+UN	85	.	TMV-plasmid-truncate-end	1598	1598
+UN	86	.	TMV-plasmid-truncate-end	1600	1754
+UN	87	.	TMV-plasmid-truncate-end	1764	1764
+UN	88	.	TMV-plasmid-truncate-end	1774	1774
+UN	89	.	TMV-plasmid-truncate-end	1777	1777
+UN	90	.	TMV-plasmid-truncate-end	1779	1779
+UN	91	.	TMV-plasmid-truncate-end	1781	1781
+UN	92	.	TMV-plasmid-truncate-end	1785	1785
+UN	93	.	TMV-plasmid-truncate-end	1958	1958
+UN	94	.	TMV-plasmid-truncate-end	1964	1964
+UN	95	.	TMV-plasmid-truncate-end	1969	2427
+UN	96	.	TMV-plasmid-truncate-end	2430	2430
+UN	97	.	TMV-plasmid-truncate-end	2435	2435
+UN	98	.	TMV-plasmid-truncate-end	2441	2441
+UN	99	.	TMV-plasmid-truncate-end	2540	2540
+UN	100	.	TMV-plasmid-truncate-end	2547	2548
+UN	101	.	TMV-plasmid-truncate-end	2552	2552
+UN	102	.	TMV-plasmid-truncate-end	2563	2563
+UN	103	.	TMV-plasmid-truncate-end	2570	2879
+UN	104	.	TMV-plasmid-truncate-end	2882	2882
+UN	105	.	TMV-plasmid-truncate-end	2888	2888
+UN	106	.	TMV-plasmid-truncate-end	2935	2936
+UN	107	.	TMV-plasmid-truncate-end	2938	2938
+UN	108	.	TMV-plasmid-truncate-end	2944	2944
+UN	109	.	TMV-plasmid-truncate-end	2952	2956
+UN	110	.	TMV-plasmid-truncate-end	2989	2989
+UN	111	.	TMV-plasmid-truncate-end	3024	3031
+UN	112	.	TMV-plasmid-truncate-end	3037	3037
+UN	113	.	TMV-plasmid-truncate-end	3044	3044
+UN	114	.	TMV-plasmid-truncate-end	3056	3056
+UN	115	.	TMV-plasmid-truncate-end	3062	3062
+UN	116	.	TMV-plasmid-truncate-end	3070	3070
+UN	117	.	TMV-plasmid-truncate-end	3072	3072
+UN	118	.	TMV-plasmid-truncate-end	3076	3076
+UN	119	.	TMV-plasmid-truncate-end	3109	3109
+UN	120	.	TMV-plasmid-truncate-end	3181	3181
+UN	121	.	TMV-plasmid-truncate-end	3183	3189
+UN	122	.	TMV-plasmid-truncate-end	3194	3195
+UN	123	.	TMV-plasmid-truncate-end	3199	3199
+UN	124	.	TMV-plasmid-truncate-end	3202	3202
+UN	125	.	TMV-plasmid-truncate-end	3204	3204
+UN	126	.	TMV-plasmid-truncate-end	3206	3206
+UN	127	.	TMV-plasmid-truncate-end	3213	3214
+UN	128	.	TMV-plasmid-truncate-end	3216	3216
+UN	129	.	TMV-plasmid-truncate-end	3218	3219
+UN	130	.	TMV-plasmid-truncate-end	3222	3222
+UN	131	.	TMV-plasmid-truncate-end	3224	3225
+UN	132	.	TMV-plasmid-truncate-end	3228	3229
+UN	133	.	TMV-plasmid-truncate-end	3235	3235
+UN	134	.	TMV-plasmid-truncate-end	3239	3292
+UN	135	.	TMV-plasmid-truncate-end	3298	3322
+UN	136	.	TMV-plasmid-truncate-end	3408	3408
+UN	137	.	TMV-plasmid-truncate-end	3416	3416
+UN	138	.	TMV-plasmid-truncate-end	3438	3576
+UN	139	.	TMV-plasmid-truncate-end	3582	3582
+UN	140	.	TMV-plasmid-truncate-end	3739	3739
+UN	141	.	TMV-plasmid-truncate-end	3758	3758
+UN	142	.	TMV-plasmid-truncate-end	3763	3802
+UN	143	.	TMV-plasmid-truncate-end	3837	3837
+UN	144	.	TMV-plasmid-truncate-end	3842	3842
+UN	145	.	TMV-plasmid-truncate-end	3846	3846
+UN	146	.	TMV-plasmid-truncate-end	3864	3864
+UN	147	.	TMV-plasmid-truncate-end	3866	3877
+UN	148	.	TMV-plasmid-truncate-end	3879	3883
+UN	149	.	TMV-plasmid-truncate-end	3887	3887
+UN	150	.	TMV-plasmid-truncate-end	3891	3892
+UN	151	.	TMV-plasmid-truncate-end	3894	3894
+UN	152	.	TMV-plasmid-truncate-end	3896	3896
+UN	153	.	TMV-plasmid-truncate-end	3900	3900
+UN	154	.	TMV-plasmid-truncate-end	3903	3904
+UN	155	.	TMV-plasmid-truncate-end	3906	3907
+UN	156	.	TMV-plasmid-truncate-end	3909	3913
+UN	157	.	TMV-plasmid-truncate-end	3915	3915
+UN	158	.	TMV-plasmid-truncate-end	3917	3921
+UN	159	.	TMV-plasmid-truncate-end	3926	3927
+UN	160	.	TMV-plasmid-truncate-end	3929	3930
+UN	161	.	TMV-plasmid-truncate-end	3932	3932
+UN	162	.	TMV-plasmid-truncate-end	3934	3934
+UN	163	.	TMV-plasmid-truncate-end	3937	3938
+UN	164	.	TMV-plasmid-truncate-end	3940	4236
+UN	165	.	TMV-plasmid-truncate-end	4239	4241
+UN	166	.	TMV-plasmid-truncate-end	4391	4391
+UN	167	.	TMV-plasmid-truncate-end	4393	4395
+UN	168	.	TMV-plasmid-truncate-end	4397	4399
+UN	169	.	TMV-plasmid-truncate-end	4401	4401
+UN	170	.	TMV-plasmid-truncate-end	4404	4407
+UN	171	.	TMV-plasmid-truncate-end	4409	4409
+UN	172	.	TMV-plasmid-truncate-end	4416	4416
+UN	173	.	TMV-plasmid-truncate-end	4418	4432
+UN	174	.	TMV-plasmid-truncate-end	4434	4434
+UN	175	.	TMV-plasmid-truncate-end	4436	4682
+UN	176	.	TMV-plasmid-truncate-end	4686	4686
+UN	177	.	TMV-plasmid-truncate-end	4831	4831
+UN	178	.	TMV-plasmid-truncate-end	4846	4846
+UN	179	.	TMV-plasmid-truncate-end	4850	5173
+UN	180	.	TMV-plasmid-truncate-end	5299	5299
+UN	181	.	TMV-plasmid-truncate-end	5303	5400
+UN	182	.	TMV-plasmid-truncate-end	5406	5406
+UN	183	.	TMV-plasmid-truncate-end	5483	5483
+UN	184	.	TMV-plasmid-truncate-end	5493	5493
+UN	185	.	TMV-plasmid-truncate-end	5509	5542
+UN	186	.	TMV-plasmid-truncate-end	5545	5551
+UN	187	.	TMV-plasmid-truncate-end	5557	5558
+UN	188	.	TMV-plasmid-truncate-end	5562	5562
+UN	189	.	TMV-plasmid-truncate-end	5564	5564
+UN	190	.	TMV-plasmid-truncate-end	5586	5586
+UN	191	.	TMV-plasmid-truncate-end	5595	5595
+UN	192	.	TMV-plasmid-truncate-end	5598	5598
+UN	193	.	TMV-plasmid-truncate-end	5625	5625
+UN	194	.	TMV-plasmid-truncate-end	5634	5634
+UN	195	.	TMV-plasmid-truncate-end	5643	5643
+UN	196	.	TMV-plasmid-truncate-end	5673	5673
+UN	197	.	TMV-plasmid-truncate-end	5677	5677
+UN	198	.	TMV-plasmid-truncate-end	5688	6662
+UN	199	.	TMV-plasmid-truncate-end	6800	6800
+UN	200	.	TMV-plasmid-truncate-end	6802	6802
+UN	201	.	TMV-plasmid-truncate-end	6804	6888

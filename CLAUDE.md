@@ -590,6 +590,24 @@ spurious competing candidate had been making one side of a good junction look re
 `tests/long_ltee_ara_m1_40k_pe36`, and without it `DEL 547700 8224` is predicted. In the read
 alignment view of a junction, flagged reads have a magenta name (`.LQ`).
 
+**The origin junction of every circular sequence is always a candidate** (`candidate_junctions.cpp`,
+after the user-junction step). A junction is otherwise seeded only from split alignments. A read is
+not split when one alignment already covers nearly all of it, and bowtie2's end-to-end first stage
+makes no split alignments for any read it can place. So reads across an origin that resemble
+something elsewhere were placed there with a few mismatches, and the origin junction was never
+proposed. The results were:
+- MCs at both ends, when there was no candidate at all (Undibacterium CM197959 HiFi).
+- DPs from the misplaced reads' mates, when one copy of a 98%-identical inverted repeat crosses the
+  origin (Lacticaseibacillus CP129890).
+- A wrong junction made from the few error-carrying reads that did split, which became `SUB 1 4 AGTA`
+  (Nostoc CP023283).
+
+A candidate with exactly the origin junction's sequence (or its reverse complement) is the same
+junction on another copy of what flanks the origin, such as Stappia's JC 1 / 3814118 on an inverted
+identical rRNA operon. It is converted into the origin junction rather than left to compete with it.
+In the short suite this moved evidence only, in the two `tmv_plasmid_circular_deletion_*` tests,
+where the true junction is not the exact join.
+
 **FUTURE WORK: bias-correct what a junction is expected to have.** The `COVERAGE_EVENNESS_SKEW`
 p-value (`PosHashProbabilityTable`, `resolve_alignments.cpp`) and a JC's `frequency` both compare
 the junction's reads against genome-wide expectations: the per-position read-start chance and the
