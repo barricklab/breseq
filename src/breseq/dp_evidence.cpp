@@ -2166,7 +2166,21 @@ namespace breseq {
             // (1, L) -- NOT only when the coordinates move. A DP already pinned to the origin (e.g. it
             // snapped onto the circular JC in step 1) is at c1==s1_pos/c2==s2_pos, for which the log-
             // likelihood difference is 0 (>= snap_lbf_floor), so it is still flagged/ignored.
-            if (cand && dp_pairs_logL(pr, c1, s1_strand, c2, s2_strand, insert_model) - lp_cur >= snap_lbf_floor) {
+            //
+            // It is also circular when every supporting pair would be CONCORDANT measured around the
+            // origin: each pair's insert across (1, L) is within the distance cutoff. Such pairs are
+            // just fragments that straddle the join, and the likelihood gate alone misjudges them
+            // when they are few and from the insert tail, because the pair-derived coordinates sit
+            // at the reads' inner edges and so imply shorter inserts than the origin does.
+            // Allorhizobium CP192697 (1,291,542 bp, median insert 145, cutoff 767) had DP 55 / 1291492
+            // from three pairs of 553-608 bp across the origin, which failed the gate.
+            bool all_concordant_across_origin = cand;
+            for (vector<dp_pair_ends>::const_iterator e = pr.begin(); all_concordant_across_origin && (e != pr.end()); e++) {
+              int32_t d = dp_reach(c1, e->o1, s1_strand) + dp_reach(c2, e->o2, s2_strand);
+              if ((d < 0) || (static_cast<double>(d) > distance_cutoff)) all_concordant_across_origin = false;
+            }
+            if (cand && (all_concordant_across_origin
+                         || (dp_pairs_logL(pr, c1, s1_strand, c2, s2_strand, insert_model) - lp_cur >= snap_lbf_floor))) {
               s1_pos = c1; s2_pos = c2; circular_dp = true;
               lp_cur = dp_pairs_logL(pr, s1_pos, s1_strand, s2_pos, s2_strand, insert_model);
             }
