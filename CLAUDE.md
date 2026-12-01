@@ -616,8 +616,19 @@ cutoff (half the average). Two rules in `mutation_predictor.cpp` tag such an MC
   `sequence_end_zero_coverage_length` on every MC that touches a sequence end: the number of its
   bases with zero TOTAL depth (unique + redundant/X1, so repeat-only coverage counts), when they are
   one run against that end, and the MC's length otherwise. The MC is ignored when its sequence is
-  linear, it touches one end only, that count is at most 25, and it is no longer than one fragment
-  (the largest paired distance cutoff, or the longest read without pairs).
+  linear, it touches one end only, that count is at most half a read length (half the longest
+  converted read, never fewer than 25), and it is no longer than the taper can reach: the largest
+  paired distance cutoff, the longest read of a file whose reads were not split, or, for split long
+  reads, `original_read_length_q99`, the original read length under which 99% of the bases lie.
+  - **Why half a read length:** Illumina libraries lack the last tens of bases of a real molecule
+    end. dcasm found 46 uncovered bases at the end of the linear Agrobacterium chromosome CP067033,
+    and 70 at the end of the linear Rhodococcus plasmid AP028675, whose HiFi reads run to the last
+    base. Both were 2x301 libraries.
+  - **Why not the split pieces for long reads:** a long-read taper runs about one ORIGINAL read
+    length. The 200-bp pieces, or the synthetic pairs' cutoff (2016 for DRR495761), are far shorter,
+    so the HiFi tapers at AP028675's ends (MC 1-9240 and 246151-257365, mean read 9.5 kb) stayed called.
+    Depth x bases from an end is at least the fraction of bases in reads no longer than x, so past
+    the 99% length it is back above half the average.
 
 The motivating cases (dcasm report 8):
 - **Vibrio phage GR28A, MT366762:** MC 1-186 and 153878-154046, at 117× with a cutoff of 60. The

@@ -195,6 +195,7 @@ void to_json(json& j, const AnalyzeFastqSummary& s)
     {"num_original_bases", s.num_original_bases},
     {"num_bases", s.num_bases},
     {"reads_were_split", s.reads_were_split},
+    {"original_read_length_q99", s.original_read_length_q99},
     {"quality_format_original", s.quality_format_original},
     {"quality_format", s.quality_format},
     {"converted_fastq_name", s.converted_fastq_name},
@@ -228,6 +229,7 @@ void from_json(const json& j, AnalyzeFastqSummary& s)
   s.num_original_bases = j.at("num_original_bases").get<uint64_t>();
   s.num_bases = j.at("num_bases").get<uint64_t>();
   s.reads_were_split = j.at("reads_were_split").get<bool>();
+  s.original_read_length_q99 = j.count("original_read_length_q99") ? j.at("original_read_length_q99").get<uint32_t>() : 0;
   s.quality_format_original = j.at("quality_format_original").get<string>();
   s.quality_format = j.at("quality_format").get<string>();
   s.converted_fastq_name = j.at("converted_fastq_name").get<string>();

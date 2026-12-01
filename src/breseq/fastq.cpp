@@ -157,6 +157,23 @@ namespace breseq {
     thread m_thread;
   };
 
+  // The read length at or below which `fraction` of all bases lie, from read counts by length.
+  // Depth at distance x from the end of a linear molecule is, relative to the average, at least the
+  // fraction of bases in reads no longer than x, so at this length (fraction 0.99) the end can no
+  // longer hold depth down. See MutationPredictor::ignore_missing_coverage_taper_at_linear_end.
+  static uint32_t length_at_base_fraction(const map<uint32_t, uint64_t>& counts, const double fraction)
+  {
+    double total = 0.0;
+    for (map<uint32_t, uint64_t>::const_iterator it = counts.begin(); it != counts.end(); it++)
+      total += static_cast<double>(it->first) * static_cast<double>(it->second);
+    double cumulative = 0.0;
+    for (map<uint32_t, uint64_t>::const_iterator it = counts.begin(); it != counts.end(); it++) {
+      cumulative += static_cast<double>(it->first) * static_cast<double>(it->second);
+      if (cumulative >= fraction * total) return it->first;
+    }
+    return counts.empty() ? 0 : counts.rbegin()->first;
+  }
+
   AnalyzeFastqSummary normalize_fastq(
                                         const string &file_name,
                                         const string &convert_file_name,
@@ -242,6 +259,8 @@ namespace breseq {
       uint32_t read_length_min = numeric_limits<uint32_t>::max();
       uint32_t read_length_max = 0;
       bool     file_has_split_reads = false;
+      // Reads (after trimming, before splitting) by length, for original_read_length_q99
+      map<uint32_t, uint64_t> original_read_length_counts;
       uint64_t num_filtered_coverage_limit_reads = 0;
       uint64_t num_filtered_coverage_limit_bases = 0;
       // Synthetic long-read pairs: [0] is mate 1, [1] is mate 2. NOT included in num_reads/num_bases.
@@ -350,6 +369,7 @@ namespace breseq {
         if (effective_split_length != numeric_limits<uint32_t>::max()) {
           r.file_has_split_reads = true;
         }
+        r.original_read_length_counts[static_cast<uint32_t>(original_sequence.m_sequence.length())]++;
 
         // Always have at least one piece and only add new pieces if it is over the length (hence minus 1)
         uint32_t num_split_read_pieces = 1 + (original_sequence.m_sequence.length()-1) / effective_split_length;
@@ -714,6 +734,8 @@ namespace breseq {
                                  convert_file_name
                                  );
     retval.replaced_constant_base_quality = replaced_constant_base_quality;
+    if (result.file_has_split_reads)
+      retval.original_read_length_q99 = length_at_base_fraction(result.original_read_length_counts, 0.99);
     retval.junction_adapter_fraction = junction_adapter_fraction;
     retval.junction_adapter_name = junction_adapter_name;
     retval.junction_adapter_trimmed = trim_junction_adapter;

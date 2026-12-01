@@ -2861,24 +2861,46 @@ namespace breseq {
   // as sequence_end_zero_coverage_length when those bases are one run against the end, and the MC's
   // length otherwise. An MC is tagged SEQUENCE_END when:
   //   - its sequence is not circular, and it touches exactly one end;
-  //   - at most kMaxZero of its bases are uncovered, all against that end. A loss that short cannot
-  //     be told from end processing anyway;
-  //   - it is no longer than one fragment: the largest paired distance cutoff, or the longest read
-  //     without pairs. The taper cannot reach further, and the cap keeps a partly lost end -- low but
-  //     non-zero depth over kilobases, such as a polymorphic terminal deletion -- from being hidden.
+  //   - at most half a read length of its bases are uncovered (half the longest converted read, and
+  //     never fewer than kMinMaxZero), all against that end. Illumina libraries lack the last tens of
+  //     bases of a real molecule end: 46 uncovered bases at the end of the linear Agrobacterium
+  //     chromosome CP067033, and 70 at the end of the linear Rhodococcus plasmid AP028675, whose HiFi
+  //     reads run to the last base, both with 2x301 reads. A loss that short cannot be told from that
+  //     end processing anyway;
+  //   - it is no longer than the taper can reach: the largest paired distance cutoff, the longest read
+  //     of a file whose reads were not split, or, for split long reads, the original read length
+  //     under which 99% of the bases lie (original_read_length_q99). Depth x bases in from the end is
+  //     at least the fraction of bases in reads no longer than x, so past that length it is back
+  //     above half the average. The cap keeps a partly lost end -- low but non-zero depth over
+  //     kilobases, such as a polymorphic terminal deletion -- from being hidden. For long reads it
+  //     must be the original read length, not the 200-bp pieces or the synthetic pair distance:
+  //     the HiFi tapers at the ends of AP028675 (mean read 9.5 kb) were MC 1-9240 and
+  //     246151-257365, each with one uncovered base, against a pair-distance cutoff of 2016.
   // A contig with no reads at all (lambda_mixed_pop_bad_contigs) is all zero and is still called.
   void MutationPredictor::ignore_missing_coverage_taper_at_linear_end(Settings& settings, Summary& summary, cGenomeDiff& gd)
   {
     (void) settings;
-    const int32_t kMaxZero = 25;
+    const int32_t kMinMaxZero = 25;
 
-    double max_fragment = 0.0;
+    double max_taper = 0.0;
     for (PairedMappingDistanceDistributionSummaries::const_iterator it = summary.preliminary_paired_mapping_distance_distribution.begin();
          it != summary.preliminary_paired_mapping_distance_distribution.end(); it++)
-      max_fragment = max(max_fragment, it->second.distance_cutoff);
-    if (!(max_fragment > 0.0) && (summary.sequence_conversion.read_length_max != UNDEFINED_UINT32))
-      max_fragment = static_cast<double>(summary.sequence_conversion.read_length_max);
-    if (!(max_fragment > 0.0)) return;
+      max_taper = max(max_taper, it->second.distance_cutoff);
+    for (map<string, AnalyzeFastqSummary>::const_iterator it = summary.sequence_conversion.reads.begin();
+         it != summary.sequence_conversion.reads.end(); it++) {
+      const AnalyzeFastqSummary& s = it->second;
+      if (s.original_read_length_q99 > 0)
+        max_taper = max(max_taper, static_cast<double>(s.original_read_length_q99));
+      else if (!s.reads_were_split)
+        max_taper = max(max_taper, static_cast<double>(s.read_length_max));
+    }
+    if (!(max_taper > 0.0) && (summary.sequence_conversion.read_length_max != UNDEFINED_UINT32))
+      max_taper = static_cast<double>(summary.sequence_conversion.read_length_max);
+    if (!(max_taper > 0.0)) return;
+
+    int32_t max_zero = kMinMaxZero;
+    if (summary.sequence_conversion.read_length_max != UNDEFINED_UINT32)
+      max_zero = max(max_zero, static_cast<int32_t>(summary.sequence_conversion.read_length_max / 2));
 
     diff_entry_list_t mc = gd.get_list(make_vector<gd_entry_type>(MC));
     for (diff_entry_list_t::iterator it = mc.begin(); it != mc.end(); it++) {
@@ -2891,8 +2913,8 @@ namespace breseq {
       const int32_t seq_length = static_cast<int32_t>(seq.get_sequence_length());
       const int32_t start = n(m[START]), end = n(m[END]);
       if ((start == 1) == (end == seq_length)) continue;      // touches neither end, or both
-      if (static_cast<double>(end - start + 1) > max_fragment) continue;
-      if (n(m[SEQUENCE_END_ZERO_COVERAGE_LENGTH]) > kMaxZero) continue;
+      if (static_cast<double>(end - start + 1) > max_taper) continue;
+      if (n(m[SEQUENCE_END_ZERO_COVERAGE_LENGTH]) > max_zero) continue;
       m[IGNORE] = "SEQUENCE_END";
     }
   }
