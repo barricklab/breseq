@@ -863,3 +863,23 @@ make distcheck
 # macOS universal binary
 ./binarydist.sh
 ```
+
+**Conda prerelease builds** (`breseq-prerelease`, plus `cnery-prerelease`) are not built by this
+repo's CI. They come from the separate channel repo `barricklab/conda` (local checkout
+`~/src/breseq-dev-conda-channel`, published at `https://barricklab.github.io/conda/`). Its
+`build-and-publish.yml` workflow builds breseq's GitHub `master` for linux-64, linux-aarch64,
+osx-arm64 and osx-64.
+- **When it runs:** daily at 7:13 UTC, and only when `master` has a commit newer than
+  `state/last-published-commit.json`.
+- **To publish a fix right away,** push it to `origin/master` first (the build checks out GitHub,
+  not this machine), then:
+
+  ```bash
+  gh workflow run build-and-publish.yml -R barricklab/conda   # add -f force=true to rebuild with no new commit
+  gh run list -R barricklab/conda -w build-and-publish.yml -L 1
+  gh run watch <run-id> -R barricklab/conda --exit-status
+  ```
+
+- **The version** is a PEP440 dev version from `git describe`, e.g. `0.40.1.dev536+g4c9661d9`. Give
+  it to whoever installs the build (e.g. brefito's prerelease env) so they can confirm they have the
+  fix.
