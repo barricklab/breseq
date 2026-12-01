@@ -634,19 +634,20 @@ cutoff (half the average). Two rules in `mutation_predictor.cpp` tag such an MC
   `sequence_end_zero_coverage_length` on every MC that touches a sequence end: the number of its
   bases with zero TOTAL depth (unique + redundant/X1, so repeat-only coverage counts), when they are
   one run against that end, and the MC's length otherwise. The MC is ignored when its sequence is
-  linear, it touches one end only, that count is at most half a read length (half the longest
-  converted read, never fewer than 25), and it is no longer than the taper can reach: the largest
-  paired distance cutoff, the longest read of a file whose reads were not split, or, for split long
-  reads, `original_read_length_q99`, the original read length under which 99% of the bases lie.
+  linear, it touches one end only, and that count is at most half the average read length, never
+  fewer than 25. The average is over the reads breseq aligns: after trimming, and the 200-bp pieces
+  of split long reads.
   - **Why half a read length:** Illumina libraries lack the last tens of bases of a real molecule
     end. dcasm found 46 uncovered bases at the end of the linear Agrobacterium chromosome CP067033,
     and 70 at the end of the linear Rhodococcus plasmid AP028675, whose HiFi reads run to the last
     base. Both were 2x301 libraries.
-  - **Why not the split pieces for long reads:** a long-read taper runs about one ORIGINAL read
-    length. The 200-bp pieces, or the synthetic pairs' cutoff (2016 for DRR495761), are far shorter,
-    so the HiFi tapers at AP028675's ends (MC 1-9240 and 246151-257365, mean read 9.5 kb) stayed called.
-    Depth x bases from an end is at least the fraction of bases in reads no longer than x, so past
-    the 99% length it is back above half the average.
+  - **Why the average, not the longest read:** a long-read file also holds unsplit reads up to the
+    split trigger (1000 bp), which would set the limit by a few outliers.
+  - **The MC's length does not matter.** A long-read taper runs about one ORIGINAL read length: the
+    HiFi tapers at AP028675's ends were MC 1-9240 and 246151-257365, with one uncovered base each.
+    An earlier version also capped the MC at one fragment, or at the original long-read length, to
+    keep a partly lost end (low but non-zero depth over kilobases) from being hidden. That cap is
+    gone: such an end is now ignored too, while a whole loss has no reads and stays called.
 
 The motivating cases (dcasm report 8):
 - **Vibrio phage GR28A, MT366762:** MC 1-186 and 153878-154046, at 117× with a cutoff of 60. The
@@ -660,7 +661,7 @@ The motivating cases (dcasm report 8):
 A real loss at an end has no reads over nearly its whole length and stays called:
 `jc_is_copy_merge_1` (AP025630 1-1384 and 80011-81244, more than 1,000 zero-depth bases each) and
 `lambda_mixed_pop_bad_contigs` (contigs no read maps to) check it. With pre-aligned SAM input there is
-no read-length summary, so there is no fragment cap and the rule does nothing.
+no read-length summary, so the rule does nothing.
 
 **A sequence whose coverage fit failed is called missing as a whole, unless uniquely placed reads show
 it is present** (`unfit_target_support`, `identify_mutations.cpp`).

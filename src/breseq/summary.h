@@ -163,9 +163,6 @@ namespace breseq{
     uint64_t num_original_bases;
     uint64_t num_bases;
     bool reads_were_split;
-    // Only when reads_were_split: the original (unsplit) read length at or below which 99% of the
-    // file's bases lie; read_length_* describe the split pieces. 0 = not recorded.
-    uint32_t original_read_length_q99 = 0;
     string quality_format_original;
     string quality_format;
     string converted_fastq_name;
