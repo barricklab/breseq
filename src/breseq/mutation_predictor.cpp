@@ -2962,55 +2962,72 @@ namespace breseq {
 
       const bool redundant_1 = d.entry_exists("side_1_redundant") && (n(d["side_1_redundant"]) == 1);
       const bool redundant_2 = d.entry_exists("side_2_redundant") && (n(d["side_2_redundant"]) == 1);
-      if (redundant_1 == redundant_2) continue;
-      const string r_key = redundant_1 ? "side_1" : "side_2";
-      const string u_key = redundant_1 ? "side_2" : "side_1";
+      if (!redundant_1 && !redundant_2) continue;
 
-      const string u_seq_id = d[u_key + "_seq_id"], r_seq_id = d[r_key + "_seq_id"];
-      if (!ref_seq_info.seq_id_exists(u_seq_id) || !ref_seq_info.seq_id_exists(r_seq_id)) continue;
-      cAnnotatedSequence& u_seq = ref_seq_info[u_seq_id];
-      cAnnotatedSequence& r_seq = ref_seq_info[r_seq_id];
-      if (!u_seq.is_circular()) continue;
-      const int32_t u_length = static_cast<int32_t>(u_seq.get_sequence_length());
-      const int32_t r_length = static_cast<int32_t>(r_seq.get_sequence_length());
-      if (u_length < 4 * match_length) continue;
-      const int32_t end_window = min(max_end_window, u_length / 4);
+      // Which side stays put (u, the anchor at an end) and which is re-placed (r). Normally the
+      // anchor is the unique side. When BOTH sides are redundant -- the sequence starts inside a
+      // repeat, so the mates on both sides of the origin each have another equally good copy --
+      // either side may be the anchor, and the first that has a far-end placement is used.
+      // Bifidobacterium CM143382 starts in an rRNA operon whose copy at 2435529-2441223 ends 528
+      // bases before the last base; HiFi split-read pairs across the origin had their end-side mate
+      // placed in the start copy instead, giving DP 37 (+1) / 5664 (-1), both sides redundant.
+      vector<pair<string, string> > roles; // (u_key, r_key)
+      if (!redundant_1 || redundant_2) roles.push_back(make_pair(string("side_1"), string("side_2")));
+      if (!redundant_2 || redundant_1) roles.push_back(make_pair(string("side_2"), string("side_1")));
 
-      const int32_t u_position = n(d[u_key + "_position"]), u_strand = n(d[u_key + "_strand"]);
-      const int32_t r_position = n(d[r_key + "_position"]), r_strand = n(d[r_key + "_strand"]);
+      string u_key, r_key, u_seq_id, r_seq_id;
+      int32_t origin_position = 0, origin_strand = 0, r_position = 0, r_strand = 0;
+      for (size_t role = 0; (role < roles.size()) && (origin_position == 0); role++) {
+        u_key = roles[role].first;
+        r_key = roles[role].second;
 
-      // The unique side at the start facing in (+1) means the pairs leave by the END, and vice versa.
-      const bool u_at_start = (u_strand == +1) && (u_position <= end_window);
-      const bool u_at_end = (u_strand == -1) && (u_position > u_length - end_window);
-      if (!u_at_start && !u_at_end) continue;
-      // At the far end the redundant side must face back across the origin, toward the unique side.
-      const int32_t origin_strand = -u_strand;
+        u_seq_id = d[u_key + "_seq_id"];
+        r_seq_id = d[r_key + "_seq_id"];
+        if (!ref_seq_info.seq_id_exists(u_seq_id) || !ref_seq_info.seq_id_exists(r_seq_id)) continue;
+        cAnnotatedSequence& u_seq = ref_seq_info[u_seq_id];
+        cAnnotatedSequence& r_seq = ref_seq_info[r_seq_id];
+        if (!u_seq.is_circular()) continue;
+        const int32_t u_length = static_cast<int32_t>(u_seq.get_sequence_length());
+        const int32_t r_length = static_cast<int32_t>(r_seq.get_sequence_length());
+        if (u_length < 4 * match_length) continue;
+        const int32_t end_window = min(max_end_window, u_length / 4);
 
-      // Already near the far end and facing the right way: there is nothing to re-place.
-      if ((r_seq_id == u_seq_id) && (r_strand == origin_strand)) {
-        const bool near_far_end = u_at_start ? (r_position > u_length - end_window - search_window)
-                                             : (r_position <= end_window + search_window);
-        if (near_far_end) continue;
-      }
+        const int32_t u_position = n(d[u_key + "_position"]), u_strand = n(d[u_key + "_strand"]);
+        r_position = n(d[r_key + "_position"]);
+        r_strand = n(d[r_key + "_strand"]);
 
-      // The bases the redundant side's reads could sit on, read away from the breakpoint, for every
-      // placement within search_window of where it was reported. Reversed for a -1 side, so that a
-      // placement's away-from-breakpoint string is a substring of `around` either way.
-      int32_t lo = (r_strand == +1) ? (r_position - search_window) : (r_position - search_window - match_length + 1);
-      int32_t hi = (r_strand == +1) ? (r_position + search_window + match_length - 1) : (r_position + search_window);
-      lo = max(1, lo);
-      hi = min(r_length, hi);
-      if (hi - lo + 1 < match_length) continue;
-      string around = r_seq.get_sequence_1(lo, hi);
-      if (r_strand == -1) around = reverse_complement(around);
+        // The anchor side at the start facing in (+1) means the pairs leave by the END, and vice versa.
+        const bool u_at_start = (u_strand == +1) && (u_position <= end_window);
+        const bool u_at_end = (u_strand == -1) && (u_position > u_length - end_window);
+        if (!u_at_start && !u_at_end) continue;
+        // At the far end the re-placed side must face back across the origin, toward the anchor.
+        origin_strand = -u_strand;
 
-      // The far-end placement nearest the end whose reference reads the same.
-      int32_t origin_position = 0;
-      for (int32_t offset = 0; (offset < end_window) && (origin_position == 0); offset++) {
-        const int32_t candidate = u_at_start ? (u_length - offset) : (1 + offset);
-        const string target = away_from_breakpoint_sequence(u_seq, candidate, origin_strand, match_length);
-        if (target.empty()) break;
-        if (around.find(target) != string::npos) origin_position = candidate;
+        // Already near the far end and facing the right way: there is nothing to re-place.
+        if ((r_seq_id == u_seq_id) && (r_strand == origin_strand)) {
+          const bool near_far_end = u_at_start ? (r_position > u_length - end_window - search_window)
+                                               : (r_position <= end_window + search_window);
+          if (near_far_end) continue;
+        }
+
+        // The bases the re-placed side's reads could sit on, read away from the breakpoint, for every
+        // placement within search_window of where it was reported. Reversed for a -1 side, so that a
+        // placement's away-from-breakpoint string is a substring of `around` either way.
+        int32_t lo = (r_strand == +1) ? (r_position - search_window) : (r_position - search_window - match_length + 1);
+        int32_t hi = (r_strand == +1) ? (r_position + search_window + match_length - 1) : (r_position + search_window);
+        lo = max(1, lo);
+        hi = min(r_length, hi);
+        if (hi - lo + 1 < match_length) continue;
+        string around = r_seq.get_sequence_1(lo, hi);
+        if (r_strand == -1) around = reverse_complement(around);
+
+        // The far-end placement nearest the end whose reference reads the same.
+        for (int32_t offset = 0; (offset < end_window) && (origin_position == 0); offset++) {
+          const int32_t candidate = u_at_start ? (u_length - offset) : (1 + offset);
+          const string target = away_from_breakpoint_sequence(u_seq, candidate, origin_strand, match_length);
+          if (target.empty()) break;
+          if (around.find(target) != string::npos) origin_position = candidate;
+        }
       }
       if (origin_position == 0) continue;
 
