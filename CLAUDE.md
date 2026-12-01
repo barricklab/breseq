@@ -410,13 +410,13 @@ would silently discard every translocation call.
 `dp_evidence.cpp`). A pair in the library orientation, on one sequence, whose fragment is merely
 longer than the cutoff is discordant, and its mate is always one insert length away. Such pairs can
 fake only a deletion-type DP (left side facing right, right side facing left, both regions in the
-majority orientation), and a heavy-tailed library has thousands of them: SRR21198993 (Tolypothrix
-PCC 7712, MiSeq 2x300) had a median insert of 178, 3,533 pairs past the 926-bp cutoff in 10 Mb, and
-13 accepted DPs. All 13 were deletion-type, 75-360 bp, 3-4 pairs each, with no coverage change or split
-read, and each was scored `background_e_value` ~1e-11. The edge-weight background fit could not catch
-them. The candidate regions are already seeded with `--discordant-pair-seed` (3) reads, so the
-spectrum had no weight-1 or weight-2 edges, and the fit fell to its uniform-placement floor,
-N·(w/G)², which assumes a chance pair's mates land independently anywhere in the genome.
+majority orientation), and a heavy-tailed library has thousands of them. In such a library (a 2x300
+MiSeq run with a median insert under 200 and thousands of pairs past the cutoff), chance clusters of
+3-4 tail pairs became accepted deletion-type DPs of 75-360 bp, with no coverage change or split read,
+each scored `background_e_value` ~1e-11. The edge-weight background fit could not catch them. The
+candidate regions are already seeded with `--discordant-pair-seed` (3) reads, so the spectrum had no
+weight-1 or weight-2 edges, and the fit fell to its uniform-placement floor, N·(w/G)², which assumes a
+chance pair's mates land independently anywhere in the genome.
 
 The second null is a closed form that counts each chance cluster once, at its leftmost pair. For tail
 pair i, the others that could join it are the n_i tail pairs on that sequence whose insert is within
@@ -426,14 +426,12 @@ number that join is Poisson with mean μ_i = n_i·w/L, and
   E(k | D) = Σ over pairs i with |insert_i − D| ≤ w of P(Poisson(μ_i) ≥ k−1)
 
 is the expected number of chance clusters of k or more pairs at fragment size D, the item's seed
-median insert. On SRR21198993 this gave 14.1 clusters of ≥ 3 and 0.46 of ≥ 4, against 12 and ~0.5
-from 100 randomized placements and 15 and 1 observed.
+median insert. It agreed with randomized placements of the same tail pairs to within about 20%.
 - **Repeats:** a read that maps equally well to several copies of a repeat is written at every copy
   (X1 > 1), so each copy carries all the copies' tail pairs, while the null counts each pair once.
   An item's μ_i are therefore multiplied by its redundancy r, the median over its seed pairs of the
-  larger mate X1. Without that, the one SRR21198993 DP left after the null was a 6-pair item in a
-  4-copy repeat on plasmid CP063787, at about 5× the plasmid's depth: E(6) was 2.7e-4 at r = 1 and is
-  0.20 at r = 4.
+  larger mate X1. Without that, a chance cluster in a 4-copy repeat on a multicopy plasmid looks
+  thousands of times less likely than it is.
 - **Self-inclusion:** a real event's own discordant pairs are tail pairs too, so they sit in its own
   null. This is conservative and matters only for a real event with very few pairs on a small
   sequence. In the short suite it raised the reported e-value of 9 DP items without changing any outcome.
@@ -451,7 +449,8 @@ Two things limit where it matters:
   lie beyond it, so chance clusters need very deep coverage to be common.
 - **The skew test usually rejects them first.** It does so wherever concordant pairs can span a
   breakpoint, so chance clusters survive it only in a library whose mates overlap
-  (`expected_concordant_count` ≪ `--discordant-pair-minimum-crossing`), as in SRR21198993.
+  (`expected_concordant_count` ≪ `--discordant-pair-minimum-crossing`), like the short-insert 2x300
+  library above.
 
 `tests/dp_insert_tail_background` reproduces that regime on a 12-kb reference. It has fewer than 20
 pair-distance regions, so the cutoff stays put. A denser tail there gives the edge-weight fit its
@@ -463,15 +462,15 @@ weight-1 and weight-2 edges, and the floor then rises past every chance cluster 
 alignments, because `eligible_read_alignments` prunes the rest first. So overlapping mates on two
 repeat copies that differ at one base -- one mate with a good call for copy A, the other with a
 low-quality call for copy B, usually near its 3' end -- each placed uniquely on a different copy and
-became a discordant pair; four such DPs on a Thermincola Illumina run were all reference-consistent by
-nanopore. When no best-score combination is concordant, near-best alignments (kept only for this,
+became a discordant pair, and enough of them made DPs that long reads showed were not there. When no
+best-score combination is concordant, near-best alignments (kept only for this,
 `MateResolution::near_best_reference_alignments`) are searched for a concordant combination whose
 summed `alignment_log10_likelihood` loss over the two mates is within the limit; a mismatch costs
 log10(3(1-e)/e) for its base quality (about 1 at q7, 2.5 at q20, 4 at q35). Rescued pairs get the X4
 ambiguous-placement stamp, and stage 07 prints how many there were. The limit is a log10 prior-odds
 bound and does NOT scale with read length: bases that read the same on both copies, errors included,
-cancel out of the ratio. 3 was chosen on data, and the reason not to raise it is specific: 3 cleared all
-four Thermincola DPs (1.5 cleared two) with no call changed in any test or on Tolypothrix, but at 5 and
+cancel out of the ratio. 3 was chosen on data, and the reason not to raise it is specific: 3 cleared
+those spurious DPs (1.5 cleared half) with no call changed in any test, but at 5 and
 8 `tests/long_ltee_ara_p3_30k_pe150` gained gene conversions the curated LTEE genome diff does not have
 (CON 1421875/233, CON 3903379/314, CON 3903693/923; at 8 the curated single SNP 3903294 became a
 1,361-bp CON). Above 3 the rescue starts overruling confident paralog-specific calls, which pulls reads
@@ -483,7 +482,7 @@ RA, coverage, JC and MC are untouched -- but is stamped `X4:i:2` (`concordant_al
 and neither DP (seeding, side classification, pair gathering) nor PD (which skips any non-zero X4)
 counts it. On the same clone this removed six accepted DPs, each joining copies of a repeat or
 paralog (IS, rRNA-operon and prophage regions) and none matched by the curated genome diff, with
-every mutation call unchanged; on Thermincola it set aside 11 pairs beyond the 90 rescued. The cost,
+every mutation call unchanged. The cost,
 accepted knowingly: an event between two DIVERGED repeat copies puts its real pairs inside the
 counting margin too, so they stop counting -- `tests/long_ltee_ara_m1_40k_pe36` loses the 46-pair DP
 behind its 23,293-bp DEL at 2031703 and `long_ltee_ara_p3_30k_pe150` the two DPs behind CON 1604567.
@@ -497,8 +496,8 @@ whose mate CROSSES the origin is junction-best on the origin junction and is nev
 paired loop's `else` branch; its `-M1`/`-M2` pieces are written later with no pair fields), and a pair
 whose mates STRADDLE it is measured as RF about a sequence length apart. Both are the long fragments
 covering a position near the origin, so within one maximum fragment length of it the surviving pairs
-look short and PD saw a size shift with no event (a 6,114-bp Salmonella plasmid at 620x: PD 510 bp
-from the end, -170 bp). For now a PD within `distance_cutoff` of a circular origin is
+look short and PD saw a size shift with no event (on a small, deeply covered plasmid, a -170 bp PD
+a few hundred bases from the end). `tests/pd_circular_origin` covers it. For now a PD within `distance_cutoff` of a circular origin is
 `ignore=CIRCULAR_CHROMOSOME`, like the origin's JC, DP and MC. A real fix would make those functions
 wrap-aware on circular sequences (including the concordant-crossing accumulator, whose gap would
 otherwise cover the whole interior), hold an origin-crossing pair until its junction resolves so the
@@ -510,10 +509,10 @@ only pairs whose mates were each placed once (no `X1 > 1`, no `X4`). Next to a r
 inside it is not among them, and for a point near the repeat those are the LONG fragments, the ones whose
 far mate reaches into the copy. The pairs left look short, and the genome-wide null g(d) reads that as an
 insertion.
-- **The case:** Paraburkholderia IMGN_8 (GCA_038050405.1) had an accepted PD CP150901 4027094 (−226 bp,
-  score 3.4), 227 bp past a 774-bp IS481 segment shared with 3 other copies. Its 41 uniquely placed
-  covering pairs averaged 442 bp, against 559 at an ordinary site; the 14 set aside (`X4:i:1`) averaged
-  624. HiFi reads showed no change.
+- **The case:** an accepted −226 bp PD about 230 bp past a 4-copy IS segment, with no change in long
+  reads. Its uniquely placed covering pairs averaged about 120 bp shorter than at an ordinary site,
+  while the pairs set aside (`X4:i:1`) were longer than average. `tests/pd_repeat_censoring` builds
+  the same situation synthetically.
 - **The correction:**
   - **Observability:** PD tallies, per position in a candidate's window and per mate role (`pair_geometry::faces_right`), the reads starting there and how many were placed once. A read was placed once when `X1 = 1` and its own placement count `X3` is not above 1.
   - **The factor:** c(d) is the fraction of distance-d pairs covering the column whose two mate positions are both observable.
@@ -540,9 +539,9 @@ A never-aligned mate whose sequence is a **sequencing artifact** is not counted 
 instead of `X9:i:1`, and `mate_never_aligned()` accepts only 1). On two-colour Illumina a read that
 runs into a long homopolymer or a strong hairpin fails for the rest of its length -- into poly-G from
 dark cycles, often called at HIGH quality, or into a low-quality tail of G/T/A/C runs -- aligns
-nowhere, and its mapped mates made MPs with no insertion present (Trueperella CP097247 at a 12-bp C
-run: failed mates 55-100% G; Varibaculum AP041144 at a 20-bp-stem hairpin: 21-49% of their bases in
-runs of 5 or more). A mate is an artifact when one base is at least
+nowhere, and its mapped mates made MPs with no insertion present (at a 12-bp C run the failed mates
+were 55-100% G; at a 20-bp-stem hairpin, 21-49% of their bases were in runs of 5 or more).
+`tests/mp_sequencing_artifact_mates` covers it. A mate is an artifact when one base is at least
 `--missing-pair-maximum-mate-base-fraction` (0.55) of it or bases in homopolymer runs of 5 or more
 are at least `--missing-pair-maximum-mate-run-fraction` (0.20). There is no quality term, because
 poly-G is called confidently. Calibrated on 200,000 aligned reads each of a 24%-, ~55%- and 70%-GC
@@ -596,15 +595,15 @@ not split when one alignment already covers nearly all of it, and bowtie2's end-
 makes no split alignments for any read it can place. So reads across an origin that resemble
 something elsewhere were placed there with a few mismatches, and the origin junction was never
 proposed. The results were:
-- MCs at both ends, when there was no candidate at all (Undibacterium CM197959 HiFi).
-- DPs from the misplaced reads' mates, when one copy of a 98%-identical inverted repeat crosses the
-  origin (Lacticaseibacillus CP129890).
-- A wrong junction made from the few error-carrying reads that did split, which became `SUB 1 4 AGTA`
-  (Nostoc CP023283).
+- MCs at both ends, when no candidate was proposed at all.
+- DPs from the misplaced reads' mates, for example when one copy of a near-identical inverted repeat
+  crosses the origin.
+- A wrong junction at the origin, made from the few error-carrying reads that did split, which then
+  became a spurious SUB there.
 
 A candidate with exactly the origin junction's sequence (or its reverse complement) is the same
-junction on another copy of what flanks the origin, such as Stappia's JC 1 / 3814118 on an inverted
-identical rRNA operon. It is converted into the origin junction rather than left to compete with it.
+junction on another copy of what flanks the origin, for example on an identical inverted rRNA
+operon elsewhere. It is converted into the origin junction rather than left to compete with it.
 In the short suite this moved evidence only, in the two `tmv_plasmid_circular_deletion_*` tests,
 where the true junction is not the exact join.
 
@@ -614,11 +613,10 @@ the junction's reads against genome-wide expectations: the per-position read-sta
 coverage distribution of the whole sequence, and its two sides' read counts. Neither is corrected
 for the sequence-dependent coverage biases CNery already models -- GC content and the origin-to-
 terminus (ori-ter) gradient -- so a junction in a low-coverage context is judged against too high
-an expectation. Seen on Tolypothrix PCC 7712 CP063785 (MiSeq 2x300): a real tandem-duplication
-junction 5199474/5213701 had 33 reads at 31 distinct registers (no skew at all) and failed the
-consensus-mode test, while the same 30-mer count gave 83 and 123 reads at its two edges -- a 1.5x
-swing between two sequences that should be equally covered -- in a G-rich junction context
-(`...CTCTGGGGA|TTCACTTT...`). Correcting both the null and the frequency for local GC/ori-ter bias,
+an expectation. Seen in a 2x300 MiSeq library: a real tandem-duplication junction in a G-rich
+context had 33 reads at 31 distinct registers (no skew at all) and failed the consensus-mode test,
+while the same k-mer count gave 83 and 123 reads at its two edges -- a 1.5x swing between two
+sequences that should be equally covered. Correcting both the null and the frequency for local GC/ori-ter bias,
 from CNery's fitted curves, is the likely fix, but it reaches every junction call and every JC
 golden, so it needs its own measured pass across the suites and real datasets.
 
@@ -637,26 +635,19 @@ cutoff (half the average). Two rules in `mutation_predictor.cpp` tag such an MC
   linear, it touches one end only, and that count is at most half the average read length, never
   fewer than 25. The average is over the reads breseq aligns: after trimming, and the 200-bp pieces
   of split long reads.
-  - **Why half a read length:** Illumina libraries lack the last tens of bases of a real molecule
-    end. dcasm found 46 uncovered bases at the end of the linear Agrobacterium chromosome CP067033,
-    and 70 at the end of the linear Rhodococcus plasmid AP028675, whose HiFi reads run to the last
-    base. Both were 2x301 libraries.
+  - **Why half a read length:** Illumina libraries often lack the last tens of bases of a real
+    molecule end, even where long reads run to the last base.
   - **Why the average, not the longest read:** a long-read file also holds unsplit reads up to the
     split trigger (1000 bp), which would set the limit by a few outliers.
-  - **The MC's length does not matter.** A long-read taper runs about one ORIGINAL read length: the
-    HiFi tapers at AP028675's ends were MC 1-9240 and 246151-257365, with one uncovered base each.
-    An earlier version also capped the MC at one fragment, or at the original long-read length, to
-    keep a partly lost end (low but non-zero depth over kilobases) from being hidden. That cap is
-    gone: such an end is now ignored too, while a whole loss has no reads and stays called.
-
-The motivating cases (dcasm report 8):
-- **Vibrio phage GR28A, MT366762:** MC 1-186 and 153878-154046, at 117× with a cutoff of 60. The
-  only zero-depth bases were the 20-bp terminal repeat.
-- **Vibrio phage B1_1, HG992588:** MC 76688-77004, where a 247-bp direct terminal repeat runs to the
-  end. Unique depth there was 5-11, but total depth was 13-30 and was zero only in the last 4 bases.
-  The repeat MC had no redundant range, because unique depth was not zero, so the repeat rule did not
-  apply. The redundant range was deliberately left as it is: widening it to "unique below the cutoff
-  but redundant reads present" would change MC ranges at every repeat in every golden.
+  - **The MC's length does not matter.** A long-read taper runs about one ORIGINAL read length, so
+    a correct end can give an MC kilobases long with only a base or two uncovered. A partly lost end
+    (low but non-zero depth over kilobases) is ignored too; a whole loss has no reads and stays
+    called.
+  - **Terminal repeats:** at a short terminal repeat, total depth (counting redundant reads) can
+    reach zero only in the last few bases while unique depth stays low across the whole repeat. The
+    repeat MC then has no redundant range, so the repeat rule does not apply and this rule does. The
+    redundant range was deliberately left as it is: widening it to "unique below the cutoff but
+    redundant reads present" would change MC ranges at every repeat in every golden.
 
 A real loss at an end has no reads over nearly its whole length and stays called:
 `jc_is_copy_merge_1` (AP025630 1-1384 and 80011-81244, more than 1,000 zero-depth bases each) and
@@ -672,12 +663,10 @@ CN item gets `ignore=SEQUENCE_END` when all of these hold:
   are split), rounded up to a whole tile;
 - no MC touching that end is still called.
 
-Ignored CN items are dropped from the list the AMP/DEL predictors use.
-
-What dcasm saw (follow-up 16):
-- Agrobacterium CP067033, 2x301: CN 1-400 and 2075001-2075400.
-- Rhodococcus AP028675: CN 1-600 and 256901-257300 with 2x301 reads, and CN 1-7800 and
-  248001-257300 with HiFi (mean read 9.5 kb).
+Ignored CN items are dropped from the list the AMP/DEL predictors use. Typical end tapers are a few
+hundred bases with 2x301 Illumina reads and several kilobases with HiFi reads; the short-suite tests
+`dp_insert_tail_background`, `mp_sequencing_artifact_mates`, `pd_repeat_censoring` and
+`gene_conversion_2` each have one.
 
 How the CN items meet a sequence end (`CNEvidence::ingest_csv_for_seq_id`):
 - **Repeat windows at an end belong to no item.** CNery leaves repeat windows (`is_redundant`) out
@@ -698,11 +687,11 @@ it is present** (`unfit_target_support`, `identify_mutations.cpp`).
   itself is deleted"), and `add_missing_coverage_for_unfit_target` emits MC 1..length, which becomes a
   DEL.
 - **Where it went wrong:** that is right for a sequence no read maps to, and wrong for one whose reads
-  are nearly all shared with another copy of it in the reference. Fructilactobacillus YLN 2507
-  JCAOJA010000003 is a 38,445-bp plasmid present both integrated into the chromosome and free at about
-  13 copies per chromosome, and it came out as DEL 1-38445. The free record alone has attP contiguously
-  (the integrated copy is the plasmid opened there), and 970 reads span it uniquely at about 1,180×, but
-  58 or more redundant reads overlap every position, so not one position entered the histogram.
+  are nearly all shared with another copy of it in the reference. A plasmid present both integrated
+  into the chromosome and free at high copy came out as a DEL of the whole plasmid record. Only the
+  free record has its attachment site contiguously (the integrated copy is the plasmid opened there),
+  so hundreds of reads span that site uniquely, but redundant reads overlap every position, so not one
+  position entered the histogram.
 - **The rule:** before the pileup, each unfit sequence is scanned once. It is *supported*, and not
   called missing, when at some position the uniquely placed reads are more than half of all the reads
   there AND more than the propagation cutoff of the longest sequence whose fit succeeded (the depth MC
