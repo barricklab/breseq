@@ -927,13 +927,16 @@ public:
   void set_default_read_group(const read_group_ref& rg) { m_default_read_group = rg; }
   const read_group_ref& default_read_group() const { return m_default_read_group; }
 
+  // extra_placements adds to X1 (the count of equally good placements) for placements that are not
+  // in `alignments`: an accepted junction a read tied with (see HeldTiedRead, resolve_alignments.h).
   void write_alignments(
                         const read_group_ref& rg,
                         const alignment_list& alignments,
                         const SequenceTrimsList* trims_list = NULL,
                         const cReferenceSequences* ref_seq_info = NULL,
                         bool shift_gaps = false,
-                        bool soft_clip_ends = false
+                        bool soft_clip_ends = false,
+                        uint32_t extra_placements = 0
                         );
 
   void write_moved_alignment(

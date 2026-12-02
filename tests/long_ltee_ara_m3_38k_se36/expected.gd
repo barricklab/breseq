@@ -1,6 +1,6 @@
 #=GENOME_DIFF	1.0
-#=CREATED	12:51:59 28 Nov 2026
-#=PROGRAM	breseq 0.50.0 revision 43c19b63ebc3
+#=CREATED	17:15:53 01 Dec 2026
+#=PROGRAM	breseq 0.50.0 revision 36afc0857578
 #=COMMAND	./src/breseq/breseq -j 7 -o tests/long_ltee_ara_m3_38k_se36 -r tests/long_ltee_ara_m3_38k_se36/../data/downloads/ltee_REL606/REL606.gbk tests/long_ltee_ara_m3_38k_se36/../data/downloads/ena_SRR098038/SRR098038.fastq.gz
 #=REFSEQ	tests/long_ltee_ara_m3_38k_se36/../data/downloads/ltee_REL606/REL606.gbk
 #=READSEQ	tests/long_ltee_ara_m3_38k_se36/../data/downloads/ena_SRR098038/SRR098038.fastq.gz
@@ -332,7 +332,7 @@ RA	319	.	REL606	734890	0	C	T	aa_new_seq=T	aa_position=124	aa_ref_seq=A	allele_fr
 RA	320	.	REL606	767233	0	C	T	aa_new_seq=I	aa_position=324	aa_ref_seq=I	allele_frequencies=A:1.745e-02,C:1.227e-01,T:8.599e-01	codon_new_seq=ATT	codon_number=324	codon_position=3	codon_ref_seq=ATC	fisher_strand_p_value=1.00000e+00	frequency=8.599e-01	frequency_lower=7.734e-01	frequency_upper=9.239e-01	gene_name=aroG	gene_position=972	gene_product=3-deoxy-D-arabino-heptulosonate-7-phosphate synthase, phenylalanine repressible	gene_strand=>	ks_quality_p_value=5.66405e-01	locus_tag=ECB_00707	major_base=T	major_cov=17/32	major_frequency=8.599e-01	minor_base=C	minor_cov=2/5	new_cov=17/32	new_seq=T	prediction=consensus	ref_cov=2/5	ref_seq=C	score=161.0	snp_type=synonymous	total_cov=19/38	transl_table=11
 RA	321	.	REL606	767369	0	C	T	allele_frequencies=C:2.551e-02,T:9.745e-01	fisher_strand_p_value=3.33333e-01	frequency=9.745e-01	frequency_lower=9.097e-01	frequency_upper=9.974e-01	gene_name=aroG/gpmA	gene_position=intergenic (+55/+103)	gene_product=3-deoxy-D-arabino-heptulosonate-7-phosphate synthase, phenylalanine repressible/phosphoglyceromutase	gene_strand=>/<	ks_quality_p_value=9.23077e-01	locus_tag=ECB_00707/ECB_00708	major_base=T	major_cov=12/26	major_frequency=9.745e-01	minor_base=C	minor_cov=1/0	new_cov=12/26	prediction=consensus	ref_cov=1/0	score=127.5	snp_type=intergenic	total_cov=13/26
 RA	322	.	REL606	771216	0	A	G	aa_new_seq=A	aa_position=148	aa_ref_seq=V	allele_frequencies=A:7.679e-02,G:9.232e-01	codon_new_seq=GCG	codon_number=148	codon_position=2	codon_ref_seq=GTG	fisher_strand_p_value=1.69231e-01	frequency=9.232e-01	frequency_lower=8.086e-01	frequency_upper=9.814e-01	gene_name=galT	gene_position=443	gene_product=galactose-1-phosphate uridylyltransferase	gene_strand=<	ks_quality_p_value=7.10769e-01	locus_tag=ECB_00711	major_base=G	major_cov=15/9	major_frequency=9.232e-01	minor_base=A	minor_cov=0/2	new_cov=15/9	new_seq=G	prediction=consensus	ref_cov=0/2	ref_seq=A	score=76.3	snp_type=nonsynonymous	total_cov=15/11	transl_table=11
-RA	323	.	REL606	804446	0	C	T	aa_new_seq=V	aa_position=100	aa_ref_seq=A	allele_frequencies=C:8.978e-02,G:8.333e-03,T:9.019e-01	codon_new_seq=GTG	codon_number=100	codon_position=2	codon_ref_seq=GCG	fisher_strand_p_value=4.02181e-01	frequency=9.019e-01	frequency_lower=8.261e-01	frequency_upper=9.555e-01	gene_name=bioC	gene_position=299	gene_product=predicted methltransferase, enzyme of biotin synthesis	gene_strand=>	ks_quality_p_value=9.53831e-01	locus_tag=ECB_00744	major_base=T	major_cov=35/22	major_frequency=9.019e-01	minor_base=C	minor_cov=5/1	new_cov=35/22	new_seq=T	prediction=consensus	ref_cov=5/1	ref_seq=C	score=177.3	snp_type=nonsynonymous	total_cov=40/24	transl_table=11
+RA	323	.	REL606	804446	0	C	T	aa_new_seq=V	aa_position=100	aa_ref_seq=A	allele_frequencies=C:8.978e-02,G:8.337e-03,T:9.019e-01	codon_new_seq=GTG	codon_number=100	codon_position=2	codon_ref_seq=GCG	fisher_strand_p_value=4.02181e-01	frequency=9.019e-01	frequency_lower=8.261e-01	frequency_upper=9.555e-01	gene_name=bioC	gene_position=299	gene_product=predicted methltransferase, enzyme of biotin synthesis	gene_strand=>	ks_quality_p_value=9.53831e-01	locus_tag=ECB_00744	major_base=T	major_cov=35/22	major_frequency=9.019e-01	minor_base=C	minor_cov=5/1	new_cov=35/22	new_seq=T	prediction=consensus	ref_cov=5/1	ref_seq=C	score=177.3	snp_type=nonsynonymous	total_cov=40/24	transl_table=11
 RA	324	.	REL606	817276	0	C	T	aa_new_seq=C	aa_position=8	aa_ref_seq=R	allele_frequencies=C:1.384e-01,T:8.616e-01	codon_new_seq=TGT	codon_number=8	codon_position=1	codon_ref_seq=CGT	fisher_strand_p_value=1.60551e-01	frequency=8.616e-01	frequency_lower=7.816e-01	frequency_upper=9.219e-01	gene_name=ybhQ	gene_position=22	gene_product=predicted inner membrane protein	gene_strand=>	ks_quality_p_value=9.05975e-01	locus_tag=ECB_00758	major_base=T	major_cov=28/28	major_frequency=8.616e-01	minor_base=C	minor_cov=7/2	new_cov=28/28	new_seq=T	prediction=consensus	ref_cov=7/2	ref_seq=C	score=187.4	snp_type=nonsynonymous	total_cov=35/30	transl_table=11
 RA	325	.	REL606	819195	0	A	G	aa_new_seq=P	aa_position=228	aa_ref_seq=L	allele_frequencies=G:1.000e+00	codon_new_seq=CCG	codon_number=228	codon_position=2	codon_ref_seq=CTG	fisher_strand_p_value=1.00000e+00	frequency=1.000e+00	frequency_lower=9.544e-01	frequency_upper=1.000e+00	gene_name=ybhS	gene_position=683	gene_product=predicted transporter subunit: membrane component of ABC superfamily	gene_strand=<	ks_quality_p_value=1.00000e+00	locus_tag=ECB_00760	major_base=G	major_cov=20/9	major_frequency=1.000e+00	minor_base=N	minor_cov=0/0	new_cov=20/9	new_seq=G	prediction=consensus	ref_cov=0/0	ref_seq=A	score=100.9	snp_type=nonsynonymous	total_cov=20/9	transl_table=11
 RA	326	.	REL606	828156	0	C	T	aa_new_seq=V	aa_position=95	aa_ref_seq=A	allele_frequencies=C:1.086e-01,T:8.914e-01	codon_new_seq=GTC	codon_number=95	codon_position=2	codon_ref_seq=GCC	fisher_strand_p_value=3.48837e-01	frequency=8.914e-01	frequency_lower=8.012e-01	frequency_upper=9.516e-01	gene_name=ybiB	gene_position=284	gene_product=hypothetical protein	gene_strand=>	ks_quality_p_value=7.96298e-01	locus_tag=ECB_00767	major_base=T	major_cov=21/20	major_frequency=8.914e-01	minor_base=C	minor_cov=1/4	new_cov=21/20	new_seq=T	prediction=consensus	ref_cov=1/4	ref_seq=C	score=133.4	snp_type=nonsynonymous	total_cov=22/24	transl_table=11
@@ -400,7 +400,7 @@ RA	387	.	REL606	2216447	0	C	T	aa_new_seq=T	aa_position=13	aa_ref_seq=A	allele_fr
 RA	388	.	REL606	2244525	0	G	A	aa_new_seq=A	aa_position=123	aa_ref_seq=A	allele_frequencies=A:9.474e-01,G:5.261e-02	codon_new_seq=GCT	codon_number=123	codon_position=3	codon_ref_seq=GCC	fisher_strand_p_value=1.00000e+00	frequency=9.474e-01	frequency_lower=8.209e-01	frequency_upper=9.944e-01	gene_name=ccmF	gene_position=369	gene_product=heme lyase, CcmF subunit	gene_strand=<	ks_quality_p_value=4.73684e-01	locus_tag=ECB_02123	major_base=A	major_cov=18/0	major_frequency=9.474e-01	minor_base=G	minor_cov=1/0	new_cov=18/0	new_seq=A	prediction=consensus	ref_cov=1/0	ref_seq=G	score=42.0	snp_type=synonymous	total_cov=19/0	transl_table=11
 RA	389	.	REL606	2258836	0	G	A	aa_new_seq=C	aa_position=204	aa_ref_seq=R	allele_frequencies=A:9.667e-01,G:3.326e-02	codon_new_seq=TGC	codon_number=204	codon_position=1	codon_ref_seq=CGC	fisher_strand_p_value=1.00000e+00	frequency=9.667e-01	frequency_lower=8.837e-01	frequency_upper=9.965e-01	gene_name=alkB	gene_position=610	gene_product=oxidative demethylase of N1-methyladenine or N3-methylcytosine DNA lesions	gene_strand=<	ks_quality_p_value=8.33333e-01	locus_tag=ECB_02139	major_base=A	major_cov=21/8	major_frequency=9.667e-01	minor_base=G	minor_cov=1/0	new_cov=21/8	new_seq=A	prediction=consensus	ref_cov=1/0	ref_seq=G	score=93.3	snp_type=nonsynonymous	total_cov=22/8	transl_table=11
 RA	390	.	REL606	2271283	0	A	G	aa_new_seq=A	aa_position=159	aa_ref_seq=T	allele_frequencies=A:6.236e-02,G:9.376e-01	codon_new_seq=GCT	codon_number=159	codon_position=1	codon_ref_seq=ACT	fisher_strand_p_value=1.00000e+00	frequency=9.376e-01	frequency_lower=8.427e-01	frequency_upper=9.850e-01	gene_name=atoA	gene_position=475	gene_product=acetyl-CoA:acetoacetyl-CoA transferase, beta subunit	gene_strand=>	ks_quality_p_value=7.62097e-01	locus_tag=ECB_02149	major_base=G	major_cov=15/15	major_frequency=9.376e-01	minor_base=A	minor_cov=1/1	new_cov=15/15	new_seq=G	prediction=consensus	ref_cov=1/1	ref_seq=A	score=100.1	snp_type=nonsynonymous	total_cov=16/16	transl_table=11
-RA	391	.	REL606	2277269	0	C	T	aa_new_seq=L	aa_position=1278	aa_ref_seq=L	allele_frequencies=C:3.015e-02,T:9.698e-01	codon_new_seq=CTA	codon_number=1278	codon_position=3	codon_ref_seq=CTG	fisher_strand_p_value=1.00000e+00	frequency=9.698e-01	frequency_lower=8.916e-01	frequency_upper=9.978e-01	gene_name=yfaS	gene_position=3834	gene_product=putative membrane protein	gene_strand=<	ks_quality_p_value=9.37500e-01	locus_tag=ECB_02154	major_base=T	major_cov=20/11	major_frequency=9.698e-01	minor_base=C	minor_cov=1/0	new_cov=20/11	new_seq=T	prediction=consensus	ref_cov=1/0	ref_seq=C	score=99.8	snp_type=synonymous	total_cov=21/11	transl_table=11
+RA	391	.	REL606	2277269	0	C	T	aa_new_seq=L	aa_position=1278	aa_ref_seq=L	allele_frequencies=C:3.015e-02,T:9.699e-01	codon_new_seq=CTA	codon_number=1278	codon_position=3	codon_ref_seq=CTG	fisher_strand_p_value=1.00000e+00	frequency=9.699e-01	frequency_lower=8.916e-01	frequency_upper=9.978e-01	gene_name=yfaS	gene_position=3834	gene_product=putative membrane protein	gene_strand=<	ks_quality_p_value=9.37500e-01	locus_tag=ECB_02154	major_base=T	major_cov=20/11	major_frequency=9.699e-01	minor_base=C	minor_cov=1/0	new_cov=20/11	new_seq=T	prediction=consensus	ref_cov=1/0	ref_seq=C	score=99.8	snp_type=synonymous	total_cov=21/11	transl_table=11
 RA	392	.	REL606	2283856	0	A	G	aa_new_seq=R	aa_position=755	aa_ref_seq=R	allele_frequencies=A:1.185e-02,G:9.881e-01	codon_new_seq=CGC	codon_number=755	codon_position=3	codon_ref_seq=CGT	fisher_strand_p_value=1.00000e+00	frequency=9.881e-01	frequency_lower=9.565e-01	frequency_upper=9.991e-01	gene_name=gyrA	gene_position=2265	gene_product=DNA gyrase subunit A	gene_strand=<	ks_quality_p_value=9.63415e-01	locus_tag=ECB_02157	major_base=G	major_cov=36/45	major_frequency=9.881e-01	minor_base=A	minor_cov=0/1	new_cov=36/45	new_seq=G	prediction=consensus	ref_cov=0/1	ref_seq=A	score=287.2	snp_type=synonymous	total_cov=36/46	transl_table=11
 RA	393	.	REL606	2293568	0	G	A	aa_new_seq=L	aa_position=668	aa_ref_seq=L	allele_frequencies=A:8.381e-01,G:1.619e-01	codon_new_seq=CTA	codon_number=668	codon_position=3	codon_ref_seq=CTG	fisher_strand_p_value=3.70694e-01	frequency=8.381e-01	frequency_lower=7.234e-01	frequency_upper=9.207e-01	gene_name=nrdA	gene_position=2004	gene_product=ribonucleotide-diphosphate reductase alpha subunit	gene_strand=>	ks_quality_p_value=4.15387e-01	locus_tag=ECB_02160	major_base=A	major_cov=12/19	major_frequency=8.381e-01	minor_base=G	minor_cov=4/2	new_cov=12/19	new_seq=A	prediction=consensus	ref_cov=4/2	ref_seq=G	score=97.8	snp_type=synonymous	total_cov=16/21	transl_table=11
 RA	394	.	REL606	2319260	0	G	A	aa_new_seq=D	aa_position=64	aa_ref_seq=G	allele_frequencies=A:9.845e-01,G:1.550e-02	codon_new_seq=GAC	codon_number=64	codon_position=2	codon_ref_seq=GGC	fisher_strand_p_value=4.68750e-01	frequency=9.845e-01	frequency_lower=9.443e-01	frequency_upper=9.985e-01	gene_name=yfbW	gene_position=191	gene_product=hypothetical protein	gene_strand=>	ks_quality_p_value=7.18750e-01	locus_tag=ECB_02184	major_base=A	major_cov=29/34	major_frequency=9.845e-01	minor_base=G	minor_cov=1/0	new_cov=29/34	new_seq=A	prediction=consensus	ref_cov=1/0	ref_seq=G	score=215.6	snp_type=nonsynonymous	total_cov=30/34	transl_table=11
@@ -422,7 +422,7 @@ RA	409	.	REL606	2659827	0	T	C	aa_new_seq=R	aa_position=226	aa_ref_seq=W	allele_f
 RA	410	.	REL606	2665639	0	A	T	aa_new_seq=Q	aa_position=100	aa_ref_seq=L	allele_frequencies=T:1.000e+00	codon_new_seq=CAG	codon_number=100	codon_position=2	codon_ref_seq=CTG	fisher_strand_p_value=1.00000e+00	frequency=1.000e+00	frequency_lower=9.720e-01	frequency_upper=1.000e+00	gene_name=rplS	gene_position=299	gene_product=50S ribosomal protein L19	gene_strand=<	ks_quality_p_value=1.00000e+00	locus_tag=ECB_02495	major_base=T	major_cov=28/20	major_frequency=1.000e+00	minor_base=N	minor_cov=0/0	new_cov=28/20	new_seq=T	prediction=consensus	ref_cov=0/0	ref_seq=A	score=159.6	snp_type=nonsynonymous	total_cov=28/20	transl_table=11
 RA	411	.	REL606	2697224	0	T	C	aa_new_seq=A	aa_position=375	aa_ref_seq=A	allele_frequencies=C:1.000e+00	codon_new_seq=GCC	codon_number=375	codon_position=3	codon_ref_seq=GCT	fisher_strand_p_value=1.00000e+00	frequency=1.000e+00	frequency_lower=9.640e-01	frequency_upper=1.000e+00	gene_name=nrdE	gene_position=1125	gene_product=ribonucleotide-diphosphate reductase alpha subunit	gene_strand=>	ks_quality_p_value=1.00000e+00	locus_tag=ECB_02531	major_base=C	major_cov=19/18	major_frequency=1.000e+00	minor_base=N	minor_cov=0/0	new_cov=19/18	new_seq=C	prediction=consensus	ref_cov=0/0	ref_seq=T	score=126.4	snp_type=synonymous	total_cov=19/18	transl_table=11
 RA	412	.	REL606	2724782	0	T	C	aa_new_seq=T	aa_position=37	aa_ref_seq=I	allele_frequencies=C:9.112e-01,T:8.880e-02	codon_new_seq=ACC	codon_number=37	codon_position=2	codon_ref_seq=ATC	fisher_strand_p_value=1.59737e-02	frequency=9.112e-01	frequency_lower=8.253e-01	frequency_upper=9.649e-01	gene_name=gutQ	gene_position=110	gene_product=predicted phosphosugar-binding protein	gene_strand=>	ks_quality_p_value=4.95419e-01	locus_tag=ECB_02558	major_base=C	major_cov=13/28	major_frequency=9.112e-01	minor_base=T	minor_cov=4/0	new_cov=13/28	new_seq=C	prediction=consensus	ref_cov=4/0	ref_seq=T	score=135.8	snp_type=nonsynonymous	total_cov=17/28	transl_table=11
-RA	413	.	REL606	2753451	0	G	A	aa_new_seq=H	aa_position=500	aa_ref_seq=R	allele_frequencies=A:9.763e-01,G:2.368e-02	codon_new_seq=CAC	codon_number=500	codon_position=2	codon_ref_seq=CGC	fisher_strand_p_value=4.76190e-01	frequency=9.763e-01	frequency_lower=9.160e-01	frequency_upper=9.976e-01	gene_name=mutS	gene_position=1499	gene_product=DNA mismatch repair protein	gene_strand=>	ks_quality_p_value=8.80952e-01	locus_tag=ECB_02583	major_base=A	major_cov=22/19	major_frequency=9.763e-01	minor_base=G	minor_cov=0/1	new_cov=22/19	new_seq=A	prediction=consensus	ref_cov=0/1	ref_seq=G	score=138.0	snp_type=nonsynonymous	total_cov=22/20	transl_table=11
+RA	413	.	REL606	2753451	0	G	A	aa_new_seq=H	aa_position=500	aa_ref_seq=R	allele_frequencies=A:9.763e-01,G:2.368e-02	codon_new_seq=CAC	codon_number=500	codon_position=2	codon_ref_seq=CGC	fisher_strand_p_value=4.76190e-01	frequency=9.763e-01	frequency_lower=9.160e-01	frequency_upper=9.976e-01	gene_name=mutS	gene_position=1499	gene_product=DNA mismatch repair protein	gene_strand=>	ks_quality_p_value=8.80952e-01	locus_tag=ECB_02583	major_base=A	major_cov=22/19	major_frequency=9.763e-01	minor_base=G	minor_cov=0/1	new_cov=22/19	new_seq=A	prediction=consensus	ref_cov=0/1	ref_seq=G	score=138.1	snp_type=nonsynonymous	total_cov=22/20	transl_table=11
 RA	414	.	REL606	2753768	0	C	T	aa_new_seq=*	aa_position=606	aa_ref_seq=Q	allele_frequencies=C:3.939e-02,T:9.606e-01	codon_new_seq=TAG	codon_number=606	codon_position=1	codon_ref_seq=CAG	fisher_strand_p_value=1.00000e+00	frequency=9.606e-01	frequency_lower=8.852e-01	frequency_upper=9.947e-01	gene_name=mutS	gene_position=1816	gene_product=DNA mismatch repair protein	gene_strand=>	ks_quality_p_value=9.51220e-01	locus_tag=ECB_02583	major_base=T	major_cov=20/19	major_frequency=9.606e-01	minor_base=C	minor_cov=1/1	new_cov=20/19	new_seq=T	prediction=consensus	ref_cov=1/1	ref_seq=C	score=126.7	snp_type=nonsense	total_cov=21/20	transl_table=11
 RA	415	.	REL606	2771282	0	G	A	allele_frequencies=A:9.698e-01,G:3.018e-02	fisher_strand_p_value=4.54545e-01	frequency=9.698e-01	frequency_lower=8.939e-01	frequency_upper=9.969e-01	gene_name=cysD/iap	gene_position=intergenic (-92/-160)	gene_product=sulfate adenylyltransferase subunit 2/aminopeptidase in alkaline phosphatase isozyme conversion	gene_strand=</>	ks_quality_p_value=7.57576e-01	locus_tag=ECB_02602/ECB_02603	major_base=A	major_cov=14/18	major_frequency=9.698e-01	minor_base=G	minor_cov=1/0	new_cov=14/18	prediction=consensus	ref_cov=1/0	score=109.2	snp_type=intergenic	total_cov=15/18
 RA	416	.	REL606	2780858	0	A	G	aa_new_seq=A	aa_position=49	aa_ref_seq=T	allele_frequencies=A:1.332e-01,G:8.668e-01	codon_new_seq=GCG	codon_number=49	codon_position=1	codon_ref_seq=ACG	fisher_strand_p_value=5.84018e-01	frequency=8.668e-01	frequency_lower=7.444e-01	frequency_upper=9.465e-01	gene_name=ygcM	gene_position=145	gene_product=6-pyruvoyl tetrahydrobiopterin synthase (PTPS)	gene_strand=>	ks_quality_p_value=5.45521e-01	locus_tag=ECB_02610	major_base=G	major_cov=8/18	major_frequency=8.668e-01	minor_base=A	minor_cov=2/2	new_cov=8/18	new_seq=G	prediction=consensus	ref_cov=2/2	ref_seq=A	score=82.6	snp_type=nonsynonymous	total_cov=10/20	transl_table=11
@@ -528,7 +528,7 @@ RA	515	.	REL606	4588672	0	A	G	aa_new_seq=P	aa_position=2	aa_ref_seq=S	allele_fre
 RA	516	.	REL606	4616538	0	A	C	aa_new_seq=S	aa_position=337	aa_ref_seq=Y	allele_frequencies=C:1.000e+00	codon_new_seq=TCC	codon_number=337	codon_position=2	codon_ref_seq=TAC	fisher_strand_p_value=1.00000e+00	frequency=1.000e+00	frequency_lower=9.650e-01	frequency_upper=1.000e+00	gene_name=nadR	gene_position=1010	gene_product=nicotinamide-nucleotide adenylyltransferase	gene_strand=>	ks_quality_p_value=1.00000e+00	locus_tag=ECB_04266	major_base=C	major_cov=19/19	major_frequency=1.000e+00	minor_base=N	minor_cov=0/0	new_cov=19/19	new_seq=C	prediction=consensus	ref_cov=0/0	ref_seq=A	score=134.6	snp_type=nonsynonymous	total_cov=19/19	transl_table=11
 RA	517	.	REL606	4629225	0	C	T	aa_new_seq=S	aa_position=42	aa_ref_seq=P	allele_frequencies=C:1.722e-01,T:8.278e-01	codon_new_seq=TCA	codon_number=42	codon_position=1	codon_ref_seq=CCA	fisher_strand_p_value=5.39093e-02	frequency=8.278e-01	frequency_lower=6.944e-01	frequency_upper=9.218e-01	gene_name=lasT	gene_position=124	gene_product=predicted rRNA methyltransferase	gene_strand=>	ks_quality_p_value=4.86750e-01	locus_tag=ECB_04279	major_base=T	major_cov=7/17	major_frequency=8.278e-01	minor_base=C	minor_cov=4/1	new_cov=7/17	new_seq=T	prediction=consensus	ref_cov=4/1	ref_seq=C	score=72.1	snp_type=nonsynonymous	total_cov=11/18	transl_table=11
 MC	518	.	REL606	546957	550350	743	0	gene_name=[insB-6]–[ybcU]	gene_product=[insB-6],insA-6,nmpC,ybcR,ybcS,ybcT,[ybcU]	left_inside_cov=13	left_outside_cov=15	locus_tag=[ECB_00504]–[ECB_00509]	right_inside_cov=0	right_outside_cov=45
-MC	519	.	REL606	581862	589529	0	1035	gene_name=[cusA]–[insK-1]	gene_product=[cusA],pheP,ybdG,nfnB,ybdF,ybdJ,ybdK,insJ-1,[insK-1]	left_inside_cov=3	left_outside_cov=48	locus_tag=[ECB_00536]–[ECB_00544]	right_inside_cov=13	right_outside_cov=16
+MC	519	.	REL606	581862	589529	0	1037	gene_name=[cusA]–[insK-1]	gene_product=[cusA],pheP,ybdG,nfnB,ybdF,ybdJ,ybdK,insJ-1,[insK-1]	left_inside_cov=3	left_outside_cov=48	locus_tag=[ECB_00536]–[ECB_00544]	right_inside_cov=13	right_outside_cov=16
 MC	520	.	REL606	1270054	1270659	77	90	gene_name=ldrC	gene_product=ldrC	left_inside_cov=14	left_outside_cov=15	locus_tag=[ECB_01193]	right_inside_cov=3	right_outside_cov=38
 MC	521	.	REL606	1451973	1462319	0	0	gene_name=[acpD]–mokB	gene_product=[acpD],hrpA,ydcF,aldA,gapC,insA-12,insB-12,cybB,ydcA,hokB,mokB	left_inside_cov=4	left_outside_cov=53	locus_tag=[ECB_01367]–[ECB_01377]	right_inside_cov=0	right_outside_cov=44
 MC	522	.	REL606	1607925	1616701	1251	1230	gene_name=[ECB_01510]–insF-4	gene_product=[ECB_01510],insE-3,insF-3,ybcW,gnsB,ynfN,ECB_01516,cspI,ydfP,ydfQ,ydfR,essQ,ECB_01522,ECB_01523,insE-4,insF-4	left_inside_cov=14	left_outside_cov=15	locus_tag=[ECB_01510]–[ECB_01525]	right_inside_cov=13	right_outside_cov=15
@@ -538,103 +538,103 @@ MC	525	.	REL606	2086531	2122425	80	0	gene_name=yegM–[ECB_02013]	gene_product=y
 MC	526	.	REL606	3015774	3035122	0	0	gene_name=[ECB_02816]–[ECB_02836]	gene_product=[ECB_02816],ECB_02817,ECB_02818,ECB_02819,ECB_02820,ECB_02821,ECB_02822,insB-22,insA-22,ECB_02825,ECB_02826,ECB_02827,ECB_02828,yghD,yghE,ECB_02831,ECB_02832,ECB_02833,ECB_02834,ECB_02835,[ECB_02836]	left_inside_cov=1	left_outside_cov=50	locus_tag=[ECB_02816]–[ECB_02836]	right_inside_cov=6	right_outside_cov=61
 MC	527	.	REL606	3549931	3553520	25	265	gene_name=rhsB	gene_position=coding (52-3641/4236 nt)	gene_product=rhsB element core protein RshB	gene_strand=>	left_inside_cov=14	left_outside_cov=15	locus_tag=ECB_03331	right_inside_cov=14	right_outside_cov=17
 MC	528	.	REL606	3741222	3742142	746	0	gene_name=[insB-24]–[waaT]	gene_product=[insB-24],insA-24,[waaT]	left_inside_cov=14	left_outside_cov=16	locus_tag=[ECB_03484]–[ECB_03483]	right_inside_cov=0	right_outside_cov=54
-MC	529	.	REL606	3893570	3901456	1426	0	gene_name=insJ-5–[yieO]	gene_product=insJ-5,insK-5,rbsD,rbsA,rbsC,rbsB,rbsK,rbsR,[yieO]	left_inside_cov=14	left_outside_cov=16	locus_tag=[ECB_03632]–[ECB_03640]	right_inside_cov=0	right_outside_cov=42
+MC	529	.	REL606	3893569	3901456	1429	0	gene_name=insJ-5–[yieO]	gene_product=insJ-5,insK-5,rbsD,rbsA,rbsC,rbsB,rbsK,rbsR,[yieO]	left_inside_cov=14	left_outside_cov=15	locus_tag=[ECB_03632]–[ECB_03640]	right_inside_cov=0	right_outside_cov=42
 MC	530	.	REL606	4017659	4017991	96	227	gene_name=rrlA	gene_position=noncoding (1768-2100/2904 nt)	gene_product=23S ribosomal RNA	gene_strand=>	left_inside_cov=13	left_outside_cov=17	locus_tag=ECB_r00015	right_inside_cov=11	right_outside_cov=17
 MC	531	.	REL606	4289283	4333227	0	0	gene_name=[alsA]–[lysU]	gene_product=[alsA],alsB,rpiR,rpiB,yjdP,phnP,phnO,phnN,phnM,phnL,phnK,phnJ,phnI,phnH,phnG,phnF,phnE,phnD,phnC,phnB,phnA,yjdA,yjcZ,proP,basS,basR,yjdB,yjdE,adiY,adiA,melR,melA,melB,yjdF,fumB,dcuB,dcuR,dcuS,dcuS,yjdI,yjdJ,yjdK,[lysU]	left_inside_cov=2	left_outside_cov=57	locus_tag=[ECB_03959]–[ECB_04000]	right_inside_cov=6	right_outside_cov=41
-MC	532	.	REL606	4521600	4561282	739	0	gene_name=[insB-27]–[hsdR]	gene_product=[insB-27],insA-27,fimB,fimE,fimA,fimI,fimC,fimD,fimF,fimG,fimH,gntP,uxuA,uxuB,uxuR,yjiC,yjiD,yjiE,iadA,yjiG,yjiH,kptA,yjiJ,yjiK,yjiL,yjiM,yjiN,yjiO,yjiPQ,insA-28,insB-28,yjiV,mcrC,mcrB,yjiW,hsdS,hsdM,[hsdR]	left_inside_cov=14	left_outside_cov=15	locus_tag=[ECB_04180]–[ECB_04216]	right_inside_cov=4	right_outside_cov=59
+MC	532	.	REL606	4521597	4561282	742	0	gene_name=[insB-27]–[hsdR]	gene_product=[insB-27],insA-27,fimB,fimE,fimA,fimI,fimC,fimD,fimF,fimG,fimH,gntP,uxuA,uxuB,uxuR,yjiC,yjiD,yjiE,iadA,yjiG,yjiH,kptA,yjiJ,yjiK,yjiL,yjiM,yjiN,yjiO,yjiPQ,insA-28,insB-28,yjiV,mcrC,mcrB,yjiW,hsdS,hsdM,[hsdR]	left_inside_cov=12	left_outside_cov=15	locus_tag=[ECB_04180]–[ECB_04216]	right_inside_cov=4	right_outside_cov=59
 JC	533	.	REL606	1	1	REL606	4629812	-1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=18	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	ignore=CIRCULAR_CHROMOSOME	junction_effective_depth=33.99	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__1__1__REL606__4629812__-1__0____36__36__0__0	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=14	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.6	new_junction_coverage=0.69	new_junction_read_count=34	new_junction_reference_weighted_read_count=0.15	new_junction_weighted_read_count=33.85	pos_hash_score=29	prediction=unknown	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=–/thrL	side_1_gene_position=intergenic (–/-189)	side_1_gene_product=–/thr operon leader peptide	side_1_gene_strand=–/>	side_1_locus_tag=–/ECB_00001	side_1_overlap=0	side_1_possible_overlap_registers=0	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=lasT/–	side_2_gene_position=intergenic (+24/–)	side_2_gene_product=predicted rRNA methyltransferase/–	side_2_gene_strand=>/–	side_2_locus_tag=ECB_04279/–	side_2_overlap=0	side_2_possible_overlap_registers=0	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=36
 JC	534	.	REL606	9904	-1	REL606	3928526	1	0	alignment_overlap=4	coverage_minus=0	coverage_plus=7	flanking_left=36	flanking_right=36	frequency=1.434e-01	frequency_lower=5.955e-02	frequency_upper=2.749e-01	junction_effective_depth=36.23	junction_mixture_iterations=5	junction_possible_overlap_registers=25	junction_possible_overlap_registers_before_trimming=31	key=REL606__9904__-1__REL606__3928522__1__4____36__36__0__0	low_quality_side_expected_read_count=0.1	low_quality_side_read_count=2	max_left=12	max_left_minus=0	max_left_plus=12	max_min_left=12	max_min_left_minus=0	max_min_left_plus=12	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=62	max_right=31	max_right_minus=0	max_right_plus=31	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.13	new_junction_read_count=5	new_junction_reference_weighted_read_count=0.53	new_junction_weighted_read_count=4.47	no_show=1	pos_hash_score=6	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.65	side_1_overlap=4	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=32	side_1_redundant=0	side_1_weighted_read_count=32.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.80	side_2_overlap=0	side_2_possible_overlap_registers=26	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=31	side_2_redundant=0	side_2_weighted_read_count=30.74	total_non_overlap_reads=7
-JC	535	.	REL606	15386	1	REL606	3517313	-1	0	alignment_overlap=3	coverage_minus=24	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.382e-01	frequency_upper=1.000e+00	junction_effective_depth=47.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=32	key=REL606__590715__1__REL606__3517316__-1__3____36__36__1__0	max_left=30	max_left_minus=30	max_left_plus=29	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=15	max_min_right_minus=15	max_min_right_plus=15	max_pos_hash_score=64	max_right=32	max_right_minus=32	max_right_plus=31	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=1.05	new_junction_read_count=47	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=47.00	pos_hash_score=30	prediction=consensus	read_count_offset=8	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS186	side_1_gene_position=noncoding (1/1343 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=3	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ggt	side_2_gene_position=coding (187/1743 nt)	side_2_gene_product=gamma-glutamyltranspeptidase periplasmic precursor	side_2_gene_strand=<	side_2_locus_tag=ECB_03296	side_2_overlap=0	side_2_possible_overlap_registers=21	side_2_possible_overlap_registers_before_trimming=24	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=48
-JC	536	.	REL606	15386	1	REL606	3625445	-1	0	alignment_overlap=3	coverage_minus=28	coverage_plus=23	flanking_left=36	flanking_right=36	frequency=5.258e-01	frequency_lower=4.375e-01	frequency_upper=6.128e-01	junction_effective_depth=97.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=32	key=REL606__2772854__1__REL606__3625448__-1__3____36__36__1__0	max_left=29	max_left_minus=28	max_left_plus=29	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=16	max_min_right_minus=16	max_min_right_plus=16	max_pos_hash_score=64	max_right=31	max_right_minus=31	max_right_plus=26	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.14	new_junction_read_count=51	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=51.00	pos_hash_score=34	prediction=polymorphism	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS186	side_1_gene_position=noncoding (1/1343 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=3	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=1.03	side_2_gene_name=yhjQ	side_2_gene_position=pseudogene (18/738 nt)	side_2_gene_product=b3534; cell division protein (chromosome partitioning ATPase)	side_2_gene_strand=<	side_2_locus_tag=ECB_03382	side_2_overlap=0	side_2_possible_overlap_registers=30	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=46	side_2_redundant=0	side_2_weighted_read_count=46.00	total_non_overlap_reads=51
+JC	535	.	REL606	15386	1	REL606	3517313	-1	0	alignment_overlap=3	coverage_minus=24	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.382e-01	frequency_upper=1.000e+00	junction_effective_depth=47.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=32	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__590715__1__REL606__3517316__-1__3____36__36__1__0	max_left=30	max_left_minus=30	max_left_plus=29	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=15	max_min_right_minus=15	max_min_right_plus=15	max_pos_hash_score=60	max_right=32	max_right_minus=32	max_right_plus=31	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.05	new_junction_read_count=47	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=47.00	pos_hash_score=30	prediction=consensus	read_count_offset=8	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS186	side_1_gene_position=noncoding (1/1343 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=3	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ggt	side_2_gene_position=coding (187/1743 nt)	side_2_gene_product=gamma-glutamyltranspeptidase periplasmic precursor	side_2_gene_strand=<	side_2_locus_tag=ECB_03296	side_2_overlap=0	side_2_possible_overlap_registers=21	side_2_possible_overlap_registers_before_trimming=24	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=48
+JC	536	.	REL606	15386	1	REL606	3625445	-1	0	alignment_overlap=3	coverage_minus=28	coverage_plus=23	flanking_left=36	flanking_right=36	frequency=5.342e-01	frequency_lower=4.459e-01	frequency_upper=6.210e-01	junction_effective_depth=97.00	junction_mixture_iterations=1	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=32	junction_tied_reads_ambiguous=17	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__2772854__1__REL606__3625448__-1__3____36__36__1__0	max_left=29	max_left_minus=28	max_left_plus=29	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=16	max_min_right_minus=16	max_min_right_plus=16	max_pos_hash_score=60	max_right=31	max_right_minus=31	max_right_plus=26	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.18	new_junction_read_count=51	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=51.00	pos_hash_score=34	prediction=polymorphism	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS186	side_1_gene_position=noncoding (1/1343 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=3	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=1.03	side_2_gene_name=yhjQ	side_2_gene_position=pseudogene (18/738 nt)	side_2_gene_product=b3534; cell division protein (chromosome partitioning ATPase)	side_2_gene_strand=<	side_2_locus_tag=ECB_03382	side_2_overlap=0	side_2_possible_overlap_registers=30	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=46	side_2_redundant=0	side_2_weighted_read_count=46.00	total_non_overlap_reads=51
 JC	537	.	REL606	16726	-1	REL606	3517306	1	0	alignment_overlap=1	coverage_minus=35	coverage_plus=46	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.598e-01	frequency_upper=1.000e+00	junction_effective_depth=73.00	junction_mixture_iterations=1	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=34	key=REL606__2774194__-1__REL606__3517305__1__1____36__36__1__0	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=17	max_min_right_minus=17	max_min_right_plus=16	max_pos_hash_score=68	max_right=34	max_right_minus=33	max_right_plus=34	neg_log10_pos_hash_p_value=0.0	new_junction_coverage=1.69	new_junction_read_count=73	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=73.00	pos_hash_score=47	prediction=consensus	read_count_offset=8	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS186	side_1_gene_position=noncoding (1341/1343 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=1	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ggt	side_2_gene_position=coding (194/1743 nt)	side_2_gene_product=gamma-glutamyltranspeptidase periplasmic precursor	side_2_gene_strand=<	side_2_locus_tag=ECB_03296	side_2_overlap=0	side_2_possible_overlap_registers=21	side_2_possible_overlap_registers_before_trimming=26	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=81
-JC	538	.	REL606	16990	1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=24	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.312e-01	frequency_upper=1.000e+00	junction_effective_depth=42.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__16990__1__REL606__590471__-1__0____36__36__0__1	max_left=35	max_left_minus=34	max_left_plus=35	max_min_left=16	max_min_left_minus=16	max_min_left_plus=13	max_min_right=18	max_min_right_minus=18	max_min_right_plus=17	max_pos_hash_score=70	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.85	new_junction_read_count=42	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=42.00	pos_hash_score=31	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=mokC/nhaA	side_1_gene_position=intergenic (-32/-498)	side_1_gene_product=regulatory protein for HokC, overlaps CDS of hokC/pH-dependent sodium/proton antiporter	side_1_gene_strand=</>	side_1_locus_tag=ECB_00017/ECB_00018	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=44
-JC	539	.	REL606	16992	-1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=20	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__16992__-1__REL606__2775877__-1__0____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=31	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=70	max_right=33	max_right_minus=33	max_right_plus=31	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.81	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=31	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=mokC/nhaA	side_1_gene_position=intergenic (-34/-496)	side_1_gene_product=regulatory protein for HokC, overlaps CDS of hokC/pH-dependent sodium/proton antiporter	side_1_gene_strand=</>	side_1_locus_tag=ECB_00017/ECB_00018	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=40
+JC	538	.	REL606	16990	1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=24	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.312e-01	frequency_upper=1.000e+00	junction_effective_depth=42.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=14	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__16990__1__REL606__590471__-1__0____36__36__0__1	max_left=35	max_left_minus=34	max_left_plus=35	max_min_left=16	max_min_left_minus=16	max_min_left_plus=13	max_min_right=18	max_min_right_minus=18	max_min_right_plus=17	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.85	new_junction_read_count=42	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=42.00	pos_hash_score=31	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=mokC/nhaA	side_1_gene_position=intergenic (-32/-498)	side_1_gene_product=regulatory protein for HokC, overlaps CDS of hokC/pH-dependent sodium/proton antiporter	side_1_gene_strand=</>	side_1_locus_tag=ECB_00017/ECB_00018	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=44
+JC	539	.	REL606	16992	-1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=20	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__16992__-1__REL606__2775877__-1__0____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=31	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=68	max_right=33	max_right_minus=33	max_right_plus=31	neg_log10_pos_hash_p_value=0.4	new_junction_coverage=0.81	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=31	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=mokC/nhaA	side_1_gene_position=intergenic (-34/-496)	side_1_gene_product=regulatory protein for HokC, overlaps CDS of hokC/pH-dependent sodium/proton antiporter	side_1_gene_strand=</>	side_1_locus_tag=ECB_00017/ECB_00018	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=40
 JC	540	.	REL606	335691	-1	REL606	757747	1	0	alignment_overlap=3	coverage_minus=0	coverage_plus=7	flanking_left=36	flanking_right=36	frequency=1.092e-01	frequency_lower=2.127e-02	frequency_upper=2.977e-01	junction_effective_depth=19.45	junction_mixture_iterations=5	junction_possible_overlap_registers=24	junction_possible_overlap_registers_before_trimming=32	key=REL606__335691__-1__REL606__757744__1__3____36__36__0__0	max_left=18	max_left_minus=0	max_left_plus=18	max_min_left=15	max_min_left_minus=0	max_min_left_plus=15	max_min_right=15	max_min_right_minus=0	max_min_right_plus=15	max_pos_hash_score=64	max_right=31	max_right_minus=0	max_right_plus=31	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.08	new_junction_read_count=3	new_junction_reference_weighted_read_count=0.24	new_junction_weighted_read_count=2.76	no_show=1	pos_hash_score=6	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.49	side_1_overlap=3	side_1_possible_overlap_registers=22	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=16	side_1_redundant=0	side_1_weighted_read_count=16.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.76	side_2_overlap=0	side_2_possible_overlap_registers=15	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=17	side_2_redundant=0	side_2_weighted_read_count=17.00	total_non_overlap_reads=7
 JC	541	.	REL606	443502	-1	REL606	2016095	-1	0	alignment_overlap=2	coverage_minus=12	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=2.006e-01	frequency_lower=1.013e-01	frequency_upper=3.379e-01	junction_effective_depth=37.50	junction_mixture_iterations=2	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=33	key=REL606__443502__-1__REL606__2016097__-1__2____36__36__0__0	max_left=32	max_left_minus=32	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=15	max_min_right_minus=15	max_min_right_plus=0	max_pos_hash_score=66	max_right=15	max_right_minus=15	max_right_plus=0	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.17	new_junction_read_count=7	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=7.00	pos_hash_score=7	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.92	side_1_gene_name=mdlB	side_1_gene_position=coding (800/1782 nt)	side_1_gene_product=fused predicted multidrug transporter subunits of ABC superfamily: ATP-binding components	side_1_gene_strand=>	side_1_locus_tag=ECB_00401	side_1_overlap=2	side_1_possible_overlap_registers=29	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=40	side_1_redundant=0	side_1_weighted_read_count=39.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.53	side_2_gene_name=yeeE/yeeF	side_2_gene_position=intergenic (-127/+52)	side_2_gene_product=predicted inner membrane protein/predicted amino-acid transporter	side_2_gene_strand=</<	side_2_locus_tag=ECB_01916/ECB_01917	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=22	side_2_redundant=0	side_2_weighted_read_count=22.00	total_non_overlap_reads=12
 JC	542	.	REL606	473904	-1	REL606	4613553	-1	0	alignment_overlap=9	coverage_minus=7	coverage_plus=6	flanking_left=36	flanking_right=36	frequency=3.879e-01	frequency_lower=2.509e-01	frequency_upper=5.397e-01	junction_effective_depth=35.50	junction_mixture_iterations=1	junction_possible_overlap_registers=18	junction_possible_overlap_registers_before_trimming=26	key=REL606__473904__-1__REL606__4613562__-1__9____36__36__0__0	max_left=26	max_left_minus=24	max_left_plus=26	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=9	max_min_right_minus=9	max_min_right_plus=9	max_pos_hash_score=52	max_right=9	max_right_minus=9	max_right_plus=9	neg_log10_pos_hash_p_value=2.3	new_junction_coverage=0.41	new_junction_read_count=11	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=11.00	pos_hash_score=9	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.62	side_1_gene_name=ybaL	side_1_gene_position=coding (1402/1677 nt)	side_1_gene_product=predicted transporter with NAD(P)-binding Rossmann-fold domain	side_1_gene_strand=<	side_1_locus_tag=ECB_00429	side_1_overlap=9	side_1_possible_overlap_registers=28	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=26	side_1_redundant=0	side_1_weighted_read_count=26.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.67	side_2_gene_name=serB	side_2_gene_position=coding (445/969 nt)	side_2_gene_product=3-phosphoserine phosphatase	side_2_gene_strand=>	side_2_locus_tag=ECB_04264	side_2_overlap=0	side_2_possible_overlap_registers=23	side_2_possible_overlap_registers_before_trimming=26	side_2_read_count=23	side_2_redundant=0	side_2_weighted_read_count=23.00	total_non_overlap_reads=13
-JC	543	.	REL606	546191	1	REL606	1194382	-1	0	alignment_overlap=1	coverage_minus=25	coverage_plus=18	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	key=REL606__546190__1__REL606__546932__1__1____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=16	max_min_right_minus=14	max_min_right_plus=16	max_pos_hash_score=68	max_right=32	max_right_minus=32	max_right_plus=30	neg_log10_pos_hash_p_value=0.6	new_junction_coverage=0.84	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=28	prediction=consensus	read_count_offset=9	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ybcQ	side_1_gene_position=coding (346/384 nt)	side_1_gene_product=predicted antitermination protein	side_1_gene_strand=>	side_1_locus_tag=ECB_00502	side_1_overlap=0	side_1_possible_overlap_registers=20	side_1_possible_overlap_registers_before_trimming=25	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS1	side_2_gene_position=noncoding (768/768 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=43
-JC	544	.	REL606	546199	-1	REL606	1193615	1	0	alignment_overlap=0	coverage_minus=25	coverage_plus=32	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.382e-01	frequency_upper=1.000e+00	junction_effective_depth=47.00	junction_mixture_iterations=1	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=35	key=REL606__546199__-1__REL606__547699__-1__0____36__36__0__1	max_left=35	max_left_minus=35	max_left_plus=35	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=70	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.09	new_junction_read_count=47	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=47.00	pos_hash_score=39	prediction=consensus	read_count_offset=9	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ybcQ	side_1_gene_position=coding (354/384 nt)	side_1_gene_product=predicted antitermination protein	side_1_gene_strand=>	side_1_locus_tag=ECB_00502	side_1_overlap=0	side_1_possible_overlap_registers=24	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS1	side_2_gene_position=noncoding (1/768 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=57
+JC	543	.	REL606	546191	1	REL606	1194382	-1	0	alignment_overlap=1	coverage_minus=25	coverage_plus=18	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=14	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__546190__1__REL606__546932__1__1____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=16	max_min_right_minus=14	max_min_right_plus=16	max_pos_hash_score=64	max_right=32	max_right_minus=32	max_right_plus=30	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.84	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=28	prediction=consensus	read_count_offset=9	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ybcQ	side_1_gene_position=coding (346/384 nt)	side_1_gene_product=predicted antitermination protein	side_1_gene_strand=>	side_1_locus_tag=ECB_00502	side_1_overlap=0	side_1_possible_overlap_registers=20	side_1_possible_overlap_registers_before_trimming=25	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS1	side_2_gene_position=noncoding (768/768 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=43
+JC	544	.	REL606	546199	-1	REL606	1193615	1	0	alignment_overlap=0	coverage_minus=25	coverage_plus=32	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.382e-01	frequency_upper=1.000e+00	junction_effective_depth=47.00	junction_mixture_iterations=1	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__546199__-1__REL606__547699__-1__0____36__36__0__1	max_left=35	max_left_minus=35	max_left_plus=35	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.09	new_junction_read_count=47	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=47.00	pos_hash_score=39	prediction=consensus	read_count_offset=9	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ybcQ	side_1_gene_position=coding (354/384 nt)	side_1_gene_product=predicted antitermination protein	side_1_gene_strand=>	side_1_locus_tag=ECB_00502	side_1_overlap=0	side_1_possible_overlap_registers=24	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS1	side_2_gene_position=noncoding (1/768 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=57
 JC	545	.	REL606	581288	1	REL606	3184114	-1	0	alignment_overlap=5	coverage_minus=0	coverage_plus=5	flanking_left=36	flanking_right=36	frequency=1.806e-01	frequency_lower=6.861e-02	frequency_upper=3.556e-01	junction_effective_depth=24.50	junction_mixture_iterations=3	junction_possible_overlap_registers=26	junction_possible_overlap_registers_before_trimming=30	key=REL606__581288__1__REL606__3184119__-1__5____36__36__0__0	max_left=9	max_left_minus=0	max_left_plus=9	max_min_left=9	max_min_left_minus=0	max_min_left_plus=9	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=60	max_right=30	max_right_minus=0	max_right_plus=30	neg_log10_pos_hash_p_value=2.6	new_junction_coverage=0.10	new_junction_read_count=4	new_junction_reference_weighted_read_count=0.02	new_junction_weighted_read_count=3.98	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.58	side_1_overlap=5	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=27	side_1_redundant=0	side_1_weighted_read_count=27.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.35	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=14	side_2_redundant=0	side_2_weighted_read_count=14.00	total_non_overlap_reads=5
-JC	546	.	REL606	581861	-1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=17	coverage_plus=25	flanking_left=36	flanking_right=36	frequency=9.333e-01	frequency_lower=8.366e-01	frequency_upper=9.816e-01	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	key=REL606__581861__-1__REL606__2775877__-1__0____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=18	max_min_right_minus=18	max_min_right_plus=16	max_pos_hash_score=70	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.88	new_junction_read_count=42	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=42.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.06	side_1_gene_name=cusA	side_1_gene_position=coding (2245/3144 nt)	side_1_gene_product=copper/silver efflux system, membrane component	side_1_gene_strand=>	side_1_locus_tag=ECB_00536	side_1_overlap=0	side_1_possible_overlap_registers=32	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=3	side_1_redundant=0	side_1_weighted_read_count=3.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=42
+JC	546	.	REL606	581861	-1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=17	coverage_plus=25	flanking_left=36	flanking_right=36	frequency=9.333e-01	frequency_lower=8.366e-01	frequency_upper=9.816e-01	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=17	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__581861__-1__REL606__2775877__-1__0____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=18	max_min_right_minus=18	max_min_right_plus=16	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.88	new_junction_read_count=42	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=42.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.06	side_1_gene_name=cusA	side_1_gene_position=coding (2245/3144 nt)	side_1_gene_product=copper/silver efflux system, membrane component	side_1_gene_strand=>	side_1_locus_tag=ECB_00536	side_1_overlap=0	side_1_possible_overlap_registers=32	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=3	side_1_redundant=0	side_1_weighted_read_count=3.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=42
 JC	547	.	REL606	625889	1	REL606	628821	-1	0	alignment_overlap=1	coverage_minus=48	coverage_plus=83	flanking_left=36	flanking_right=36	frequency=7.591e-01	frequency_lower=6.956e-01	frequency_upper=8.148e-01	junction_effective_depth=154.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	key=REL606__625889__1__REL606__628822__-1__1____36__36__0__0	max_left=34	max_left_minus=33	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=16	max_min_right_minus=16	max_min_right_plus=15	max_pos_hash_score=68	max_right=34	max_right_minus=34	max_right_plus=34	neg_log10_pos_hash_p_value=0.0	new_junction_coverage=2.49	new_junction_read_count=119	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=119.00	pos_hash_score=60	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=1.03	side_1_gene_name=rnk	side_1_gene_position=coding (130/411 nt)	side_1_gene_product=nucleoside diphosphate kinase regulator	side_1_gene_strand=<	side_1_locus_tag=ECB_00578	side_1_overlap=1	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=46	side_1_redundant=0	side_1_weighted_read_count=46.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.55	side_2_gene_name=citG	side_2_gene_position=coding (740/879 nt)	side_2_gene_product=triphosphoribosyl-dephospho-CoA transferase	side_2_gene_strand=<	side_2_locus_tag=ECB_00581	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=34	side_2_read_count=24	side_2_redundant=0	side_2_weighted_read_count=24.00	total_non_overlap_reads=131
 JC	548	.	REL606	640118	1	REL606	859794	-1	0	alignment_overlap=4	coverage_minus=0	coverage_plus=8	flanking_left=36	flanking_right=36	frequency=2.404e-01	frequency_lower=1.165e-01	frequency_upper=4.083e-01	junction_effective_depth=28.00	junction_mixture_iterations=2	junction_possible_overlap_registers=26	junction_possible_overlap_registers_before_trimming=31	key=REL606__640118__1__REL606__859798__-1__4____36__36__0__0	low_quality_side_expected_read_count=0.1	low_quality_side_read_count=1	max_left=11	max_left_minus=0	max_left_plus=11	max_min_left=11	max_min_left_minus=0	max_min_left_plus=11	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=62	max_right=27	max_right_minus=0	max_right_plus=27	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.15	new_junction_read_count=6	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=6.00	pos_hash_score=6	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.67	side_1_gene_name=cspE/ccrB	side_1_gene_position=intergenic (+36/+19)	side_1_gene_product=cold shock protein E/camphor resistance protein CrcB	side_1_gene_strand=>/<	side_1_locus_tag=ECB_00593/ECB_00594	side_1_overlap=4	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=33	side_1_redundant=0	side_1_weighted_read_count=33.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.31	side_2_gene_name=ybiK	side_2_gene_position=coding (675/966 nt)	side_2_gene_product=L-asparaginase	side_2_gene_strand=>	side_2_locus_tag=ECB_00795	side_2_overlap=0	side_2_possible_overlap_registers=24	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=11	side_2_redundant=0	side_2_weighted_read_count=11.00	total_non_overlap_reads=8
 JC	549	.	REL606	640118	1	REL606	886651	1	0	alignment_overlap=4	coverage_minus=0	coverage_plus=8	flanking_left=36	flanking_right=36	frequency=2.614e-01	frequency_lower=1.413e-01	frequency_upper=4.157e-01	junction_effective_depth=32.94	junction_mixture_iterations=4	junction_possible_overlap_registers=27	junction_possible_overlap_registers_before_trimming=31	key=REL606__640118__1__REL606__886647__1__4____36__36__0__0	max_left=14	max_left_minus=0	max_left_plus=14	max_min_left=14	max_min_left_minus=0	max_min_left_plus=14	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=62	max_right=30	max_right_minus=0	max_right_plus=30	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.20	new_junction_read_count=8	new_junction_reference_weighted_read_count=0.38	new_junction_weighted_read_count=7.62	pos_hash_score=7	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.67	side_1_gene_name=cspE/ccrB	side_1_gene_position=intergenic (+36/+19)	side_1_gene_product=cold shock protein E/camphor resistance protein CrcB	side_1_gene_strand=>/<	side_1_locus_tag=ECB_00593/ECB_00594	side_1_overlap=4	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=33	side_1_redundant=0	side_1_weighted_read_count=33.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.48	side_2_gene_name=ECB_00825	side_2_gene_position=coding (760/2415 nt)	side_2_gene_product=putative replication protein for prophage	side_2_gene_strand=>	side_2_locus_tag=ECB_00825	side_2_overlap=0	side_2_possible_overlap_registers=25	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=18	side_2_redundant=0	side_2_weighted_read_count=17.00	total_non_overlap_reads=8
 JC	550	.	REL606	640118	1	REL606	3744618	1	0	alignment_overlap=4	coverage_minus=0	coverage_plus=8	flanking_left=36	flanking_right=36	frequency=2.529e-01	frequency_lower=1.268e-01	frequency_upper=4.201e-01	junction_effective_depth=28.50	junction_mixture_iterations=3	junction_possible_overlap_registers=23	junction_possible_overlap_registers_before_trimming=31	key=REL606__640118__1__REL606__3744614__1__4____36__36__0__0	max_left=10	max_left_minus=0	max_left_plus=10	max_min_left=10	max_min_left_minus=0	max_min_left_plus=10	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=62	max_right=31	max_right_minus=0	max_right_plus=31	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.17	new_junction_read_count=6	new_junction_reference_weighted_read_count=0.06	new_junction_weighted_read_count=5.94	pos_hash_score=7	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.67	side_1_gene_name=cspE/ccrB	side_1_gene_position=intergenic (+36/+19)	side_1_gene_product=cold shock protein E/camphor resistance protein CrcB	side_1_gene_strand=>/<	side_1_locus_tag=ECB_00593/ECB_00594	side_1_overlap=4	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=33	side_1_redundant=0	side_1_weighted_read_count=33.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.35	side_2_gene_name=waaG	side_2_gene_position=coding (810/1125 nt)	side_2_gene_product=glucosyltransferase I	side_2_gene_strand=<	side_2_locus_tag=ECB_03488	side_2_overlap=0	side_2_possible_overlap_registers=23	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=12	side_2_redundant=0	side_2_weighted_read_count=12.00	total_non_overlap_reads=8
-JC	551	.	REL606	643362	1	REL606	666130	-1	0	alignment_overlap=1	coverage_minus=22	coverage_plus=25	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.342e-01	frequency_upper=1.000e+00	junction_effective_depth=44.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=34	key=REL606__643361__1__REL606__666130__-1__1____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=30	max_min_left=15	max_min_left_minus=15	max_min_left_plus=15	max_min_right=15	max_min_right_minus=15	max_min_right_plus=15	max_pos_hash_score=68	max_right=32	max_right_minus=31	max_right_plus=32	neg_log10_pos_hash_p_value=0.4	new_junction_coverage=0.98	new_junction_read_count=44	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=44.00	pos_hash_score=31	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ybeF	side_1_gene_position=coding (600/954 nt)	side_1_gene_product=predicted DNA-binding transcriptional regulator	side_1_gene_strand=<	side_1_locus_tag=ECB_00598	side_1_overlap=0	side_1_possible_overlap_registers=25	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=47
+JC	551	.	REL606	643362	1	REL606	666130	-1	0	alignment_overlap=1	coverage_minus=22	coverage_plus=25	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.342e-01	frequency_upper=1.000e+00	junction_effective_depth=44.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=11	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__643361__1__REL606__666130__-1__1____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=30	max_min_left=15	max_min_left_minus=15	max_min_left_plus=15	max_min_right=15	max_min_right_minus=15	max_min_right_plus=15	max_pos_hash_score=64	max_right=32	max_right_minus=31	max_right_plus=32	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.98	new_junction_read_count=44	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=44.00	pos_hash_score=31	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ybeF	side_1_gene_position=coding (600/954 nt)	side_1_gene_product=predicted DNA-binding transcriptional regulator	side_1_gene_strand=<	side_1_locus_tag=ECB_00598	side_1_overlap=0	side_1_possible_overlap_registers=25	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=47
 JC	552	.	REL606	643364	-1	REL606	664688	1	0	alignment_overlap=1	coverage_minus=25	coverage_plus=29	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.261e-01	frequency_upper=1.000e+00	junction_effective_depth=39.00	junction_mixture_iterations=1	junction_possible_overlap_registers=26	junction_possible_overlap_registers_before_trimming=34	key=REL606__643365__-1__REL606__664688__1__1____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=17	max_min_right_minus=17	max_min_right_plus=16	max_pos_hash_score=68	max_right=34	max_right_minus=33	max_right_plus=34	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.00	new_junction_read_count=39	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=39.00	pos_hash_score=37	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ybeF	side_1_gene_position=coding (598/954 nt)	side_1_gene_product=predicted DNA-binding transcriptional regulator	side_1_gene_strand=<	side_1_locus_tag=ECB_00598	side_1_overlap=0	side_1_possible_overlap_registers=25	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=54
 JC	553	.	REL606	664686	1	REL606	4613019	-1	0	alignment_overlap=0	coverage_minus=27	coverage_plus=22	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.222e-01	frequency_upper=1.000e+00	junction_effective_depth=37.00	junction_mixture_iterations=1	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=35	key=REL606__664686__1__REL606__4613019__-1__0____36__36__1__0	max_left=35	max_left_minus=35	max_left_plus=35	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=14	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.85	new_junction_read_count=37	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=37.00	pos_hash_score=35	prediction=consensus	read_count_offset=0	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=gltL/insJ-2	side_1_gene_position=intergenic (-77/-49)	side_1_gene_product=ATP-binding protein of glutamate/aspartate transport system; b0652_1/IS150 hypothetical protein	side_1_gene_strand=</>	side_1_locus_tag=ECB_00618/ECB_00619	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=smp/serB	side_2_gene_position=intergenic (-16/-90)	side_2_gene_product=hypothetical protein/3-phosphoserine phosphatase	side_2_gene_strand=</>	side_2_locus_tag=ECB_04263/ECB_04264	side_2_overlap=0	side_2_possible_overlap_registers=31	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=49
 JC	554	.	REL606	664688	1	REL606	1270660	1	0	alignment_overlap=2	coverage_minus=14	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.079e-01	frequency_upper=1.000e+00	junction_effective_depth=31.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__664688__1__REL606__1270658__1__2____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=31	max_min_left=16	max_min_left_minus=15	max_min_left_plus=16	max_min_right=17	max_min_right_minus=15	max_min_right_plus=17	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.7	new_junction_coverage=0.69	new_junction_read_count=31	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=31.00	pos_hash_score=26	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ldrC/chaA	side_2_gene_position=intergenic (-167/+238)	side_2_gene_product=toxic polypeptide, small/calcium/sodium:proton antiporter	side_2_gene_strand=</<	side_2_locus_tag=ECB_01193/ECB_01194	side_2_overlap=0	side_2_possible_overlap_registers=30	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=34
-JC	555	.	REL606	664688	1	REL606	1462320	1	0	alignment_overlap=2	coverage_minus=23	coverage_plus=21	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__664688__1__REL606__1462318__1__2____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=15	max_min_left_minus=15	max_min_left_plus=15	max_min_right=17	max_min_right_minus=17	max_min_right_plus=16	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.89	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=33	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=mokB/trg	side_2_gene_position=intergenic (-82/-259)	side_2_gene_product=regulatory peptide/methyl-accepting chemotaxis protein III, ribose and galactose sensor receptor	side_2_gene_strand=</>	side_2_locus_tag=ECB_01377/ECB_01378	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=44
-JC	556	.	REL606	664688	1	REL606	2899615	1	0	alignment_overlap=2	coverage_minus=20	coverage_plus=17	flanking_left=36	flanking_right=36	frequency=9.655e-01	frequency_lower=8.650e-01	frequency_upper=9.971e-01	junction_effective_depth=36.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__2775877__-1__REL606__2899613__1__2____36__36__1__0	max_left=28	max_left_minus=28	max_left_plus=28	max_min_left=16	max_min_left_minus=16	max_min_left_plus=15	max_min_right=15	max_min_right_minus=14	max_min_right_plus=15	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=32	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.78	new_junction_read_count=35	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=35.00	pos_hash_score=28	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.03	side_2_gene_name=yqeB	side_2_gene_position=coding (380/1626 nt)	side_2_gene_product=conserved protein with NAD(P)-binding Rossman fold	side_2_gene_strand=<	side_2_locus_tag=ECB_02708	side_2_overlap=0	side_2_possible_overlap_registers=24	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=37
-JC	557	.	REL606	664688	1	REL606	3035123	1	0	alignment_overlap=2	coverage_minus=28	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.430e-01	frequency_upper=1.000e+00	junction_effective_depth=51.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__2775877__-1__REL606__3035121__1__2____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=16	max_min_left_minus=16	max_min_left_plus=14	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=32	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.14	new_junction_read_count=51	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=51.00	pos_hash_score=39	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ECB_02836	side_2_gene_position=coding (319/1224 nt)	side_2_gene_product=hypothetical type II secretion protein GspF	side_2_gene_strand=<	side_2_locus_tag=ECB_02836	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=52
-JC	558	.	REL606	664688	1	REL606	3192747	-1	0	alignment_overlap=0	coverage_minus=21	coverage_plus=21	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.295e-01	frequency_upper=1.000e+00	junction_effective_depth=41.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__2775877__-1__REL606__3192747__-1__0____36__36__1__0	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=17	max_min_left_minus=13	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=17	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=31	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.83	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=33	prediction=consensus	read_count_offset=4	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=tdcG/tdcF	side_2_gene_position=intergenic (-64/+8)	side_2_gene_product=L-serine dehydratase 3/predicted L-PSP (mRNA) endoribonuclease	side_2_gene_strand=</<	side_2_locus_tag=ECB_02979/ECB_02980	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=42
-JC	559	.	REL606	664688	1	REL606	3268054	-1	0	alignment_overlap=0	coverage_minus=29	coverage_plus=26	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.407e-01	frequency_upper=1.000e+00	junction_effective_depth=49.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	key=REL606__2775877__-1__REL606__3268054__-1__0____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=32	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=1.03	new_junction_read_count=49	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=49.00	pos_hash_score=34	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=yhbE/rpmA	side_2_gene_position=intergenic (-85/+42)	side_2_gene_product=conserved inner membrane protein/50S ribosomal protein L27	side_2_gene_strand=</<	side_2_locus_tag=ECB_03049/ECB_03050	side_2_overlap=0	side_2_possible_overlap_registers=30	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=55
-JC	560	.	REL606	664688	1	REL606	3680782	-1	0	alignment_overlap=2	coverage_minus=31	coverage_plus=19	flanking_left=36	flanking_right=36	frequency=8.658e-01	frequency_lower=7.649e-01	frequency_upper=9.343e-01	junction_effective_depth=54.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=33	key=REL606__3651091__1__REL606__3680784__-1__2____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=32	max_min_left=15	max_min_left_minus=15	max_min_left_plus=14	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=30	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.04	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=35	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.16	side_2_gene_name=sgbE	side_2_gene_position=coding (241/696 nt)	side_2_gene_product=L-ribulose-5-phosphate 4-epimerase	side_2_gene_strand=>	side_2_locus_tag=ECB_03435	side_2_overlap=0	side_2_possible_overlap_registers=25	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=6	side_2_redundant=0	side_2_weighted_read_count=6.00	total_non_overlap_reads=50
-JC	561	.	REL606	664688	1	REL606	3697154	1	0	alignment_overlap=0	coverage_minus=29	coverage_plus=21	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	junction_effective_depth=48.00	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__3651091__1__REL606__3697154__1__0____36__36__1__1	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=16	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=16	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.97	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=36	prediction=unknown	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=rhsA	side_2_gene_position=coding (278/4134 nt)	side_2_gene_product=rhsA element core protein RshA	side_2_gene_strand=>	side_2_locus_tag=ECB_03448	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=50
-JC	562	.	REL606	664688	1	REL606	4110237	1	0	alignment_overlap=2	coverage_minus=19	coverage_plus=23	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.295e-01	frequency_upper=1.000e+00	junction_effective_depth=41.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__3893554__1__REL606__4110235__1__2____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=17	max_min_right_minus=12	max_min_right_plus=17	max_pos_hash_score=66	max_right=33	max_right_minus=31	max_right_plus=33	neg_log10_pos_hash_p_value=0.4	new_junction_coverage=0.92	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=30	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=metL	side_2_gene_position=coding (296/2433 nt)	side_2_gene_product=bifunctional aspartate kinase II/homoserine dehydrogenase II	side_2_gene_strand=>	side_2_locus_tag=ECB_03826	side_2_overlap=0	side_2_possible_overlap_registers=25	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=42
+JC	555	.	REL606	664688	1	REL606	1462320	1	0	alignment_overlap=2	coverage_minus=23	coverage_plus=21	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=15	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__664688__1__REL606__1462318__1__2____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=15	max_min_left_minus=15	max_min_left_plus=15	max_min_right=17	max_min_right_minus=17	max_min_right_plus=16	max_pos_hash_score=62	max_right=33	max_right_minus=33	max_right_plus=33	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.89	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=33	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=mokB/trg	side_2_gene_position=intergenic (-82/-259)	side_2_gene_product=regulatory peptide/methyl-accepting chemotaxis protein III, ribose and galactose sensor receptor	side_2_gene_strand=</>	side_2_locus_tag=ECB_01377/ECB_01378	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=44
+JC	556	.	REL606	664688	1	REL606	2899615	1	0	alignment_overlap=2	coverage_minus=20	coverage_plus=17	flanking_left=36	flanking_right=36	frequency=9.655e-01	frequency_lower=8.650e-01	frequency_upper=9.971e-01	junction_effective_depth=36.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=15	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__2775877__-1__REL606__2899613__1__2____36__36__1__0	max_left=28	max_left_minus=28	max_left_plus=28	max_min_left=16	max_min_left_minus=16	max_min_left_plus=15	max_min_right=15	max_min_right_minus=14	max_min_right_plus=15	max_pos_hash_score=62	max_right=33	max_right_minus=33	max_right_plus=32	neg_log10_pos_hash_p_value=0.4	new_junction_coverage=0.78	new_junction_read_count=35	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=35.00	pos_hash_score=28	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.03	side_2_gene_name=yqeB	side_2_gene_position=coding (380/1626 nt)	side_2_gene_product=conserved protein with NAD(P)-binding Rossman fold	side_2_gene_strand=<	side_2_locus_tag=ECB_02708	side_2_overlap=0	side_2_possible_overlap_registers=24	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=37
+JC	557	.	REL606	664688	1	REL606	3035123	1	0	alignment_overlap=2	coverage_minus=28	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.430e-01	frequency_upper=1.000e+00	junction_effective_depth=51.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__2775877__-1__REL606__3035121__1__2____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=16	max_min_left_minus=16	max_min_left_plus=14	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=64	max_right=33	max_right_minus=33	max_right_plus=32	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.14	new_junction_read_count=51	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=51.00	pos_hash_score=39	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ECB_02836	side_2_gene_position=coding (319/1224 nt)	side_2_gene_product=hypothetical type II secretion protein GspF	side_2_gene_strand=<	side_2_locus_tag=ECB_02836	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=52
+JC	558	.	REL606	664688	1	REL606	3192747	-1	0	alignment_overlap=0	coverage_minus=21	coverage_plus=21	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.295e-01	frequency_upper=1.000e+00	junction_effective_depth=41.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__2775877__-1__REL606__3192747__-1__0____36__36__1__0	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=17	max_min_left_minus=13	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=17	max_pos_hash_score=68	max_right=35	max_right_minus=35	max_right_plus=31	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.83	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=33	prediction=consensus	read_count_offset=4	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=tdcG/tdcF	side_2_gene_position=intergenic (-64/+8)	side_2_gene_product=L-serine dehydratase 3/predicted L-PSP (mRNA) endoribonuclease	side_2_gene_strand=</<	side_2_locus_tag=ECB_02979/ECB_02980	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=42
+JC	559	.	REL606	664688	1	REL606	3268054	-1	0	alignment_overlap=0	coverage_minus=29	coverage_plus=26	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.407e-01	frequency_upper=1.000e+00	junction_effective_depth=49.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__2775877__-1__REL606__3268054__-1__0____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=32	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=68	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.03	new_junction_read_count=49	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=49.00	pos_hash_score=34	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=yhbE/rpmA	side_2_gene_position=intergenic (-85/+42)	side_2_gene_product=conserved inner membrane protein/50S ribosomal protein L27	side_2_gene_strand=</<	side_2_locus_tag=ECB_03049/ECB_03050	side_2_overlap=0	side_2_possible_overlap_registers=30	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=55
+JC	560	.	REL606	664688	1	REL606	3680782	-1	0	alignment_overlap=2	coverage_minus=31	coverage_plus=19	flanking_left=36	flanking_right=36	frequency=8.658e-01	frequency_lower=7.649e-01	frequency_upper=9.343e-01	junction_effective_depth=54.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=13	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3651091__1__REL606__3680784__-1__2____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=32	max_min_left=15	max_min_left_minus=15	max_min_left_plus=14	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=64	max_right=33	max_right_minus=33	max_right_plus=30	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.04	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=35	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.16	side_2_gene_name=sgbE	side_2_gene_position=coding (241/696 nt)	side_2_gene_product=L-ribulose-5-phosphate 4-epimerase	side_2_gene_strand=>	side_2_locus_tag=ECB_03435	side_2_overlap=0	side_2_possible_overlap_registers=25	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=6	side_2_redundant=0	side_2_weighted_read_count=6.00	total_non_overlap_reads=50
+JC	561	.	REL606	664688	1	REL606	3697154	1	0	alignment_overlap=0	coverage_minus=29	coverage_plus=21	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	junction_effective_depth=48.00	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=13	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3651091__1__REL606__3697154__1__0____36__36__1__1	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=16	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=16	max_pos_hash_score=68	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.97	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=36	prediction=unknown	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=rhsA	side_2_gene_position=coding (278/4134 nt)	side_2_gene_product=rhsA element core protein RshA	side_2_gene_strand=>	side_2_locus_tag=ECB_03448	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=50
+JC	562	.	REL606	664688	1	REL606	4110237	1	0	alignment_overlap=2	coverage_minus=19	coverage_plus=23	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.295e-01	frequency_upper=1.000e+00	junction_effective_depth=41.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3893554__1__REL606__4110235__1__2____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=17	max_min_right_minus=12	max_min_right_plus=17	max_pos_hash_score=64	max_right=33	max_right_minus=31	max_right_plus=33	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.92	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=30	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=2	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=metL	side_2_gene_position=coding (296/2433 nt)	side_2_gene_product=bifunctional aspartate kinase II/homoserine dehydrogenase II	side_2_gene_strand=>	side_2_locus_tag=ECB_03826	side_2_overlap=0	side_2_possible_overlap_registers=25	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=42
 JC	563	.	REL606	664688	1	REL606	4289282	-1	-3	alignment_overlap=-3	coverage_minus=26	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=9.571e-01	frequency_lower=8.687e-01	frequency_upper=9.927e-01	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=27	junction_possible_overlap_registers_before_trimming=32	key=REL606__3893554__1__REL606__4289282__-1__-3__CTC__36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=31	max_min_left=16	max_min_left_minus=15	max_min_left_plus=16	max_min_right=16	max_min_right_minus=16	max_min_right_plus=16	max_pos_hash_score=64	max_right=31	max_right_minus=30	max_right_plus=31	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.07	new_junction_read_count=43	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=43.00	pos_hash_score=36	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.05	side_2_gene_name=alsA	side_2_gene_position=coding (521/1533 nt)	side_2_gene_product=fused D-allose transporter subunits of ABC superfamily: ATP-binding components	side_2_gene_strand=<	side_2_locus_tag=ECB_03959	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=2	side_2_redundant=0	side_2_weighted_read_count=2.00	total_non_overlap_reads=50	unique_read_sequence=CTC
-JC	564	.	REL606	664688	1	REL606	4415710	1	0	alignment_overlap=0	coverage_minus=29	coverage_plus=37	flanking_left=36	flanking_right=36	frequency=9.796e-01	frequency_lower=9.068e-01	frequency_upper=9.990e-01	junction_effective_depth=49.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=35	key=REL606__3893554__1__REL606__4415710__1__0____36__36__1__0	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=70	max_right=35	max_right_minus=34	max_right_plus=35	neg_log10_pos_hash_p_value=0.0	new_junction_coverage=1.15	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=45	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=cycA	side_2_gene_position=coding (848/1413 nt)	side_2_gene_product=D-alanine/D-serine/glycine transporter	side_2_gene_strand=>	side_2_locus_tag=ECB_04080	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=66
-JC	565	.	REL606	664688	1	REL606	4588158	-1	0	alignment_overlap=0	coverage_minus=19	coverage_plus=31	flanking_left=36	flanking_right=36	frequency=9.777e-01	frequency_lower=9.063e-01	frequency_upper=9.985e-01	junction_effective_depth=51.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__3893554__1__REL606__4588158__-1__0____36__36__1__0	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=70	max_right=34	max_right_minus=34	max_right_plus=31	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=1.01	new_junction_read_count=50	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=50.00	pos_hash_score=34	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=mdoB	side_2_gene_position=coding (518/2292 nt)	side_2_gene_product=phosphoglycerol transferase I	side_2_gene_strand=<	side_2_locus_tag=ECB_04236	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=50
-JC	566	.	REL606	666130	-1	REL606	1153894	1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=7	flanking_left=36	flanking_right=36	frequency=9.166e-01	frequency_lower=7.724e-01	frequency_upper=9.827e-01	junction_effective_depth=27.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__666130__-1__REL606__1153894__1__0____36__36__1__0	max_left=27	max_left_minus=27	max_left_plus=26	max_min_left=16	max_min_left_minus=11	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=13	max_pos_hash_score=70	max_right=34	max_right_minus=34	max_right_plus=33	neg_log10_pos_hash_p_value=2.0	new_junction_coverage=0.51	new_junction_read_count=25	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=25.00	pos_hash_score=16	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.05	side_2_gene_name=flgK	side_2_gene_position=coding (948/1644 nt)	side_2_gene_product=flagellar hook-associated protein K	side_2_gene_strand=>	side_2_locus_tag=ECB_01078	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=2	side_2_redundant=0	side_2_weighted_read_count=2.00	total_non_overlap_reads=25
+JC	564	.	REL606	664688	1	REL606	4415710	1	0	alignment_overlap=0	coverage_minus=29	coverage_plus=37	flanking_left=36	flanking_right=36	frequency=9.796e-01	frequency_lower=9.068e-01	frequency_upper=9.990e-01	junction_effective_depth=49.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3893554__1__REL606__4415710__1__0____36__36__1__0	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=68	max_right=35	max_right_minus=34	max_right_plus=35	neg_log10_pos_hash_p_value=0.0	new_junction_coverage=1.15	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=45	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=cycA	side_2_gene_position=coding (848/1413 nt)	side_2_gene_product=D-alanine/D-serine/glycine transporter	side_2_gene_strand=>	side_2_locus_tag=ECB_04080	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=66
+JC	565	.	REL606	664688	1	REL606	4588158	-1	0	alignment_overlap=0	coverage_minus=19	coverage_plus=31	flanking_left=36	flanking_right=36	frequency=9.777e-01	frequency_lower=9.063e-01	frequency_upper=9.985e-01	junction_effective_depth=51.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3893554__1__REL606__4588158__-1__0____36__36__1__0	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=68	max_right=34	max_right_minus=34	max_right_plus=31	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.01	new_junction_read_count=50	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=50.00	pos_hash_score=34	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=mdoB	side_2_gene_position=coding (518/2292 nt)	side_2_gene_product=phosphoglycerol transferase I	side_2_gene_strand=<	side_2_locus_tag=ECB_04236	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=50
+JC	566	.	REL606	666130	-1	REL606	1153894	1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=7	flanking_left=36	flanking_right=36	frequency=9.166e-01	frequency_lower=7.724e-01	frequency_upper=9.827e-01	junction_effective_depth=27.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__666130__-1__REL606__1153894__1__0____36__36__1__0	max_left=27	max_left_minus=27	max_left_plus=26	max_min_left=16	max_min_left_minus=11	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=13	max_pos_hash_score=68	max_right=34	max_right_minus=34	max_right_plus=33	neg_log10_pos_hash_p_value=1.9	new_junction_coverage=0.51	new_junction_read_count=25	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=25.00	pos_hash_score=16	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.05	side_2_gene_name=flgK	side_2_gene_position=coding (948/1644 nt)	side_2_gene_product=flagellar hook-associated protein K	side_2_gene_strand=>	side_2_locus_tag=ECB_01078	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=2	side_2_redundant=0	side_2_weighted_read_count=2.00	total_non_overlap_reads=25
 JC	567	.	REL606	666130	-1	REL606	1451972	-1	-3	alignment_overlap=-3	coverage_minus=19	coverage_plus=25	flanking_left=36	flanking_right=36	frequency=9.300e-01	frequency_lower=8.221e-01	frequency_upper=9.823e-01	junction_effective_depth=39.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=32	key=REL606__666130__-1__REL606__1451972__-1__-3__CTC__36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=32	max_min_left=15	max_min_left_minus=12	max_min_left_plus=15	max_min_right=13	max_min_right_minus=13	max_min_right_plus=13	max_pos_hash_score=64	max_right=32	max_right_minus=32	max_right_plus=32	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.86	new_junction_read_count=36	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=36.00	pos_hash_score=32	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.06	side_2_gene_name=acpD	side_2_gene_position=coding (220/606 nt)	side_2_gene_product=acyl carrier protein phosphodiesterase	side_2_gene_strand=<	side_2_locus_tag=ECB_01367	side_2_overlap=0	side_2_possible_overlap_registers=31	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=3	side_2_redundant=0	side_2_weighted_read_count=3.00	total_non_overlap_reads=44	unique_read_sequence=CTC
-JC	568	.	REL606	666130	-1	REL606	2086596	-1	0	alignment_overlap=0	coverage_minus=32	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	junction_effective_depth=54.00	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__666130__-1__REL606__2086596__-1__0____36__36__1__1	max_left=34	max_left_minus=32	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=31	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.10	new_junction_read_count=54	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=54.00	pos_hash_score=38	prediction=unknown	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=yegL/yegM	side_2_gene_position=intergenic (-1017/-528)	side_2_gene_product=hypothetical protein/multidrug efflux system, subunit A	side_2_gene_strand=</>	side_2_locus_tag=ECB_01978/ECB_01979	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=56
-JC	569	.	REL606	666130	-1	REL606	3192744	1	0	alignment_overlap=0	coverage_minus=40	coverage_plus=32	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.528e-01	frequency_upper=1.000e+00	junction_effective_depth=62.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	key=REL606__2774435__1__REL606__3192744__1__0____36__36__1__0	max_left=34	max_left_minus=33	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=17	max_min_right_minus=16	max_min_right_plus=17	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.34	new_junction_read_count=62	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=62.00	pos_hash_score=40	prediction=consensus	read_count_offset=4	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=tdcG/tdcF	side_2_gene_position=intergenic (-61/+11)	side_2_gene_product=L-serine dehydratase 3/predicted L-PSP (mRNA) endoribonuclease	side_2_gene_strand=</<	side_2_locus_tag=ECB_02979/ECB_02980	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=72
-JC	570	.	REL606	666130	-1	REL606	3697156	-1	0	alignment_overlap=0	coverage_minus=13	coverage_plus=22	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	junction_effective_depth=32.00	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	key=REL606__3652533__-1__REL606__3697156__-1__0____36__36__1__1	max_left=34	max_left_minus=25	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=17	max_min_right_minus=13	max_min_right_plus=17	max_pos_hash_score=70	max_right=35	max_right_minus=33	max_right_plus=35	neg_log10_pos_hash_p_value=1.0	new_junction_coverage=0.67	new_junction_read_count=32	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=32.00	pos_hash_score=24	prediction=unknown	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=rhsA	side_2_gene_position=coding (280/4134 nt)	side_2_gene_product=rhsA element core protein RshA	side_2_gene_strand=>	side_2_locus_tag=ECB_03448	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=35
-JC	571	.	REL606	666130	-1	REL606	3901457	1	0	alignment_overlap=1	coverage_minus=22	coverage_plus=19	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	key=REL606__3652533__-1__REL606__3901456__1__1____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=15	max_min_left_minus=15	max_min_left_plus=12	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=68	max_right=34	max_right_minus=34	max_right_plus=33	neg_log10_pos_hash_p_value=0.7	new_junction_coverage=0.84	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=27	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=1	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=yieO	side_2_gene_position=coding (963/1428 nt)	side_2_gene_product=predicted multidrug or homocysteine efflux system	side_2_gene_strand=<	side_2_locus_tag=ECB_03640	side_2_overlap=0	side_2_possible_overlap_registers=32	side_2_possible_overlap_registers_before_trimming=34	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=41
-JC	572	.	REL606	666130	-1	REL606	4110239	-1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=23	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.295e-01	frequency_upper=1.000e+00	junction_effective_depth=41.00	junction_mixture_iterations=4	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__3894996__-1__REL606__4110239__-1__0____36__36__1__0	max_left=34	max_left_minus=34	max_left_plus=33	max_min_left=16	max_min_left_minus=16	max_min_left_plus=14	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=70	max_right=34	max_right_minus=29	max_right_plus=34	neg_log10_pos_hash_p_value=0.8	new_junction_coverage=0.83	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=27	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=metL	side_2_gene_position=coding (298/2433 nt)	side_2_gene_product=bifunctional aspartate kinase II/homoserine dehydrogenase II	side_2_gene_strand=>	side_2_locus_tag=ECB_03826	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=41
-JC	573	.	REL606	666130	-1	REL606	4333228	1	0	alignment_overlap=0	coverage_minus=19	coverage_plus=15	flanking_left=36	flanking_right=36	frequency=8.463e-01	frequency_lower=7.189e-01	frequency_upper=9.309e-01	junction_effective_depth=39.00	junction_mixture_iterations=2	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	key=REL606__3894996__-1__REL606__4333228__1__0____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=22	max_min_left=14	max_min_left_minus=14	max_min_left_plus=11	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=33	neg_log10_pos_hash_p_value=1.2	new_junction_coverage=0.69	new_junction_read_count=33	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=33.00	pos_hash_score=23	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.13	side_2_gene_name=lysU	side_2_gene_position=coding (210/1518 nt)	side_2_gene_product=lysine tRNA synthetase, inducible	side_2_gene_strand=<	side_2_locus_tag=ECB_04000	side_2_overlap=0	side_2_possible_overlap_registers=32	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=6	side_2_redundant=0	side_2_weighted_read_count=6.00	total_non_overlap_reads=34
-JC	574	.	REL606	666130	-1	REL606	4415712	-1	0	alignment_overlap=1	coverage_minus=17	coverage_plus=21	flanking_left=36	flanking_right=36	frequency=9.726e-01	frequency_lower=8.814e-01	frequency_upper=9.983e-01	junction_effective_depth=39.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=34	key=REL606__3894996__-1__REL606__4415713__-1__1____36__36__1__0	max_left=31	max_left_minus=30	max_left_plus=31	max_min_left=17	max_min_left_minus=15	max_min_left_plus=17	max_min_right=15	max_min_right_minus=15	max_min_right_plus=13	max_pos_hash_score=68	max_right=32	max_right_minus=31	max_right_plus=32	neg_log10_pos_hash_p_value=0.8	new_junction_coverage=0.85	new_junction_read_count=38	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=38.00	pos_hash_score=26	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=1	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=cycA	side_2_gene_position=coding (850/1413 nt)	side_2_gene_product=D-alanine/D-serine/glycine transporter	side_2_gene_strand=>	side_2_locus_tag=ECB_04080	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=38
-JC	575	.	REL606	666130	-1	REL606	4588156	1	0	alignment_overlap=0	coverage_minus=23	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=9.730e-01	frequency_lower=8.871e-01	frequency_upper=9.981e-01	junction_effective_depth=42.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__3652533__-1__REL606__4588156__1__0____36__36__1__0	max_left=34	max_left_minus=33	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.4	new_junction_coverage=0.83	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=32	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=mdoB	side_2_gene_position=coding (520/2292 nt)	side_2_gene_product=phosphoglycerol transferase I	side_2_gene_strand=<	side_2_locus_tag=ECB_04236	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=43
-JC	576	.	REL606	666130	-1	REL606	4613020	1	0	alignment_overlap=1	coverage_minus=29	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.430e-01	frequency_upper=1.000e+00	junction_effective_depth=51.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	key=REL606__3894996__-1__REL606__4613019__1__1____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=31	max_min_left=16	max_min_left_minus=16	max_min_left_plus=13	max_min_right=16	max_min_right_minus=15	max_min_right_plus=16	max_pos_hash_score=68	max_right=34	max_right_minus=34	max_right_plus=34	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.07	new_junction_read_count=51	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=51.00	pos_hash_score=37	prediction=consensus	read_count_offset=0	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=1	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=smp/serB	side_2_gene_position=intergenic (-17/-89)	side_2_gene_product=hypothetical protein/3-phosphoserine phosphatase	side_2_gene_strand=</>	side_2_locus_tag=ECB_04263/ECB_04264	side_2_overlap=0	side_2_possible_overlap_registers=31	side_2_possible_overlap_registers_before_trimming=34	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=53
+JC	568	.	REL606	666130	-1	REL606	2086596	-1	0	alignment_overlap=0	coverage_minus=32	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	junction_effective_depth=54.00	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__666130__-1__REL606__2086596__-1__0____36__36__1__1	max_left=34	max_left_minus=32	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=68	max_right=35	max_right_minus=35	max_right_plus=31	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.10	new_junction_read_count=54	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=54.00	pos_hash_score=38	prediction=unknown	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=yegL/yegM	side_2_gene_position=intergenic (-1017/-528)	side_2_gene_product=hypothetical protein/multidrug efflux system, subunit A	side_2_gene_strand=</>	side_2_locus_tag=ECB_01978/ECB_01979	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=56
+JC	569	.	REL606	666130	-1	REL606	3192744	1	0	alignment_overlap=0	coverage_minus=40	coverage_plus=32	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.528e-01	frequency_upper=1.000e+00	junction_effective_depth=62.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=8	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__2774435__1__REL606__3192744__1__0____36__36__1__0	max_left=34	max_left_minus=33	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=17	max_min_right_minus=16	max_min_right_plus=17	max_pos_hash_score=68	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.34	new_junction_read_count=62	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=62.00	pos_hash_score=40	prediction=consensus	read_count_offset=4	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=tdcG/tdcF	side_2_gene_position=intergenic (-61/+11)	side_2_gene_product=L-serine dehydratase 3/predicted L-PSP (mRNA) endoribonuclease	side_2_gene_strand=</<	side_2_locus_tag=ECB_02979/ECB_02980	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=72
+JC	570	.	REL606	666130	-1	REL606	3697156	-1	0	alignment_overlap=0	coverage_minus=13	coverage_plus=22	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	junction_effective_depth=32.00	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=7	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3652533__-1__REL606__3697156__-1__0____36__36__1__1	max_left=34	max_left_minus=25	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=17	max_min_right_minus=13	max_min_right_plus=17	max_pos_hash_score=68	max_right=35	max_right_minus=33	max_right_plus=35	neg_log10_pos_hash_p_value=1.0	new_junction_coverage=0.67	new_junction_read_count=32	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=32.00	pos_hash_score=24	prediction=unknown	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=rhsA	side_2_gene_position=coding (280/4134 nt)	side_2_gene_product=rhsA element core protein RshA	side_2_gene_strand=>	side_2_locus_tag=ECB_03448	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=35
+JC	571	.	REL606	666130	-1	REL606	3901457	1	0	alignment_overlap=1	coverage_minus=22	coverage_plus=19	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=11	junction_tied_reads_resolved=0	junction_tied_registers=3	key=REL606__3652533__-1__REL606__3901456__1__1____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=15	max_min_left_minus=15	max_min_left_plus=12	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=62	max_right=34	max_right_minus=34	max_right_plus=33	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.89	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=27	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=1	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=yieO	side_2_gene_position=coding (963/1428 nt)	side_2_gene_product=predicted multidrug or homocysteine efflux system	side_2_gene_strand=<	side_2_locus_tag=ECB_03640	side_2_overlap=0	side_2_possible_overlap_registers=32	side_2_possible_overlap_registers_before_trimming=34	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=41
+JC	572	.	REL606	666130	-1	REL606	4110239	-1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=23	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.295e-01	frequency_upper=1.000e+00	junction_effective_depth=41.00	junction_mixture_iterations=4	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=3	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3894996__-1__REL606__4110239__-1__0____36__36__1__0	max_left=34	max_left_minus=34	max_left_plus=33	max_min_left=16	max_min_left_minus=16	max_min_left_plus=14	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=68	max_right=34	max_right_minus=29	max_right_plus=34	neg_log10_pos_hash_p_value=0.7	new_junction_coverage=0.83	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=27	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=metL	side_2_gene_position=coding (298/2433 nt)	side_2_gene_product=bifunctional aspartate kinase II/homoserine dehydrogenase II	side_2_gene_strand=>	side_2_locus_tag=ECB_03826	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=41
+JC	573	.	REL606	666130	-1	REL606	4333228	1	0	alignment_overlap=0	coverage_minus=19	coverage_plus=15	flanking_left=36	flanking_right=36	frequency=8.504e-01	frequency_lower=7.237e-01	frequency_upper=9.337e-01	junction_effective_depth=39.00	junction_mixture_iterations=2	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=20	junction_tied_reads_resolved=0	junction_tied_registers=3	key=REL606__3894996__-1__REL606__4333228__1__0____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=22	max_min_left=14	max_min_left_minus=14	max_min_left_plus=11	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=64	max_right=35	max_right_minus=35	max_right_plus=33	neg_log10_pos_hash_p_value=0.9	new_junction_coverage=0.71	new_junction_read_count=33	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=33.00	pos_hash_score=23	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.13	side_2_gene_name=lysU	side_2_gene_position=coding (210/1518 nt)	side_2_gene_product=lysine tRNA synthetase, inducible	side_2_gene_strand=<	side_2_locus_tag=ECB_04000	side_2_overlap=0	side_2_possible_overlap_registers=32	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=6	side_2_redundant=0	side_2_weighted_read_count=6.00	total_non_overlap_reads=34
+JC	574	.	REL606	666130	-1	REL606	4415712	-1	0	alignment_overlap=1	coverage_minus=17	coverage_plus=21	flanking_left=36	flanking_right=36	frequency=9.726e-01	frequency_lower=8.814e-01	frequency_upper=9.983e-01	junction_effective_depth=39.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=8	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3894996__-1__REL606__4415713__-1__1____36__36__1__0	max_left=31	max_left_minus=30	max_left_plus=31	max_min_left=17	max_min_left_minus=15	max_min_left_plus=17	max_min_right=15	max_min_right_minus=15	max_min_right_plus=13	max_pos_hash_score=66	max_right=32	max_right_minus=31	max_right_plus=32	neg_log10_pos_hash_p_value=0.7	new_junction_coverage=0.85	new_junction_read_count=38	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=38.00	pos_hash_score=26	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=1	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=cycA	side_2_gene_position=coding (850/1413 nt)	side_2_gene_product=D-alanine/D-serine/glycine transporter	side_2_gene_strand=>	side_2_locus_tag=ECB_04080	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=38
+JC	575	.	REL606	666130	-1	REL606	4588156	1	0	alignment_overlap=0	coverage_minus=23	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=9.730e-01	frequency_lower=8.871e-01	frequency_upper=9.981e-01	junction_effective_depth=42.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=7	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3652533__-1__REL606__4588156__1__0____36__36__1__0	max_left=34	max_left_minus=33	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=68	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.83	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=32	prediction=consensus	read_count_offset=3	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.02	side_2_gene_name=mdoB	side_2_gene_position=coding (520/2292 nt)	side_2_gene_product=phosphoglycerol transferase I	side_2_gene_strand=<	side_2_locus_tag=ECB_04236	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=43
+JC	576	.	REL606	666130	-1	REL606	4613020	1	0	alignment_overlap=1	coverage_minus=29	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.430e-01	frequency_upper=1.000e+00	junction_effective_depth=51.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3894996__-1__REL606__4613019__1__1____36__36__1__0	max_left=32	max_left_minus=32	max_left_plus=31	max_min_left=16	max_min_left_minus=16	max_min_left_plus=13	max_min_right=16	max_min_right_minus=15	max_min_right_plus=16	max_pos_hash_score=66	max_right=34	max_right_minus=34	max_right_plus=34	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.07	new_junction_read_count=51	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=51.00	pos_hash_score=37	prediction=consensus	read_count_offset=0	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS150	side_1_gene_position=noncoding (1443/1443 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=1	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=smp/serB	side_2_gene_position=intergenic (-17/-89)	side_2_gene_product=hypothetical protein/3-phosphoserine phosphatase	side_2_gene_strand=</>	side_2_locus_tag=ECB_04263/ECB_04264	side_2_overlap=0	side_2_possible_overlap_registers=31	side_2_possible_overlap_registers_before_trimming=34	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=53
 JC	577	.	REL606	842815	-1	REL606	1343626	1	0	alignment_overlap=2	coverage_minus=0	coverage_plus=8	flanking_left=36	flanking_right=36	frequency=1.669e-01	frequency_lower=8.593e-02	frequency_upper=2.810e-01	junction_effective_depth=47.99	junction_mixture_iterations=3	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__842815__-1__REL606__1343624__1__2____36__36__0__0	max_left=13	max_left_minus=0	max_left_plus=13	max_min_left=13	max_min_left_minus=0	max_min_left_plus=13	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=66	max_right=31	max_right_minus=0	max_right_plus=31	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.18	new_junction_read_count=8	new_junction_reference_weighted_read_count=0.10	new_junction_weighted_read_count=7.90	pos_hash_score=7	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.83	side_1_gene_name=ybiF/ompX	side_1_gene_position=intergenic (-93/-260)	side_1_gene_product=threonine and homoserine efflux system/outer membrane protein X	side_1_gene_strand=</>	side_1_locus_tag=ECB_00780/ECB_00781	side_1_overlap=2	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=37	side_1_redundant=0	side_1_weighted_read_count=37.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.93	side_2_gene_name=yciR	side_2_gene_position=coding (1487/1986 nt)	side_2_gene_product=modulator of Rnase II stability	side_2_gene_strand=<	side_2_locus_tag=ECB_01262	side_2_overlap=0	side_2_possible_overlap_registers=31	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=43	side_2_redundant=0	side_2_weighted_read_count=43.00	total_non_overlap_reads=8
 JC	578	.	REL606	851607	1	REL606	1205926	-1	0	alignment_overlap=3	coverage_minus=13	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=2.253e-01	frequency_lower=1.173e-01	frequency_upper=3.699e-01	junction_effective_depth=35.50	junction_mixture_iterations=1	junction_possible_overlap_registers=21	junction_possible_overlap_registers_before_trimming=32	key=REL606__851607__1__REL606__1205929__-1__3____36__36__0__0	low_quality_side_expected_read_count=0.2	low_quality_side_read_count=1	max_left=30	max_left_minus=30	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=13	max_min_right_minus=13	max_min_right_plus=0	max_pos_hash_score=64	max_right=13	max_right_minus=13	max_right_plus=0	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.22	new_junction_read_count=7	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=7.00	pos_hash_score=8	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.44	side_1_gene_name=ybiU	side_1_gene_position=coding (7/1266 nt)	side_1_gene_product=hypothetical protein	side_1_gene_strand=<	side_1_locus_tag=ECB_00788	side_1_overlap=3	side_1_possible_overlap_registers=32	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=21	side_1_redundant=0	side_1_weighted_read_count=21.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=1.10	side_2_gene_name=phoP/purB	side_2_gene_position=intergenic (-109/+59)	side_2_gene_product=DNA-binding response regulator in two-component regulatory system with PhoQ/adenylosuccinate lyase	side_2_gene_strand=</<	side_2_locus_tag=ECB_01128/ECB_01129	side_2_overlap=0	side_2_possible_overlap_registers=22	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=36	side_2_redundant=0	side_2_weighted_read_count=36.00	total_non_overlap_reads=13
 JC	579	.	REL606	1066555	-1	REL606	3882315	1	0	alignment_overlap=2	coverage_minus=9	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=2.726e-01	frequency_lower=1.609e-01	frequency_upper=4.108e-01	junction_effective_depth=40.25	junction_mixture_iterations=5	junction_possible_overlap_registers=22	junction_possible_overlap_registers_before_trimming=33	key=REL606__1066555__-1__REL606__3882313__1__2____36__36__0__0	low_quality_side_expected_read_count=0.1	low_quality_side_read_count=1	max_left=30	max_left_minus=30	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=14	max_min_right_minus=14	max_min_right_plus=0	max_pos_hash_score=66	max_right=14	max_right_minus=14	max_right_plus=0	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.24	new_junction_read_count=8	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=8.00	pos_hash_score=7	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.63	side_1_gene_name=ymcD	side_1_gene_position=coding (281/306 nt)	side_1_gene_product=hypothetical protein	side_1_gene_strand=<	side_1_locus_tag=ECB_00990	side_1_overlap=2	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=31	side_1_redundant=0	side_1_weighted_read_count=31.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.84	side_2_gene_name=atpB	side_2_gene_position=coding (103/816 nt)	side_2_gene_product=F0F1 ATP synthase subunit A	side_2_gene_strand=<	side_2_locus_tag=ECB_03622	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=34	side_2_redundant=0	side_2_weighted_read_count=32.09	total_non_overlap_reads=9
-JC	580	.	REL606	1153896	-1	REL606	664688	1	0	alignment_overlap=2	coverage_minus=28	coverage_plus=19	flanking_left=36	flanking_right=36	frequency=9.539e-01	frequency_lower=8.685e-01	frequency_upper=9.907e-01	junction_effective_depth=48.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__1153898__-1__REL606__2775877__-1__2____36__36__0__1	max_left=33	max_left_minus=33	max_left_plus=32	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=16	max_pos_hash_score=66	max_right=30	max_right_minus=30	max_right_plus=30	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=1.03	new_junction_read_count=46	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=46.00	pos_hash_score=32	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.05	side_1_gene_name=flgK	side_1_gene_position=coding (950/1644 nt)	side_1_gene_product=flagellar hook-associated protein K	side_1_gene_strand=>	side_1_locus_tag=ECB_01078	side_1_overlap=0	side_1_possible_overlap_registers=27	side_1_possible_overlap_registers_before_trimming=30	side_1_read_count=2	side_1_redundant=0	side_1_weighted_read_count=2.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=47
-JC	581	.	REL606	1193615	1	REL606	550351	1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=27	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.356e-01	frequency_upper=1.000e+00	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	key=REL606__547699__-1__REL606__550351__1__0____36__36__1__0	max_left=33	max_left_minus=32	max_left_plus=33	max_min_left=16	max_min_left_minus=15	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=70	max_right=31	max_right_minus=29	max_right_plus=31	neg_log10_pos_hash_p_value=0.7	new_junction_coverage=0.94	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=28	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS1	side_1_gene_position=noncoding (1/768 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ybcU	side_2_gene_position=coding (12/294 nt)	side_2_gene_product=predicted lipoprotein	side_2_gene_strand=<	side_2_locus_tag=ECB_00509	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=45
-JC	582	.	REL606	1193615	1	REL606	3742143	1	0	alignment_overlap=0	coverage_minus=16	coverage_plus=34	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.356e-01	frequency_upper=1.000e+00	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=35	key=REL606__3741965__-1__REL606__3742143__1__0____36__36__1__0	max_left=32	max_left_minus=31	max_left_plus=32	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=15	max_min_right_minus=15	max_min_right_plus=14	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=1.00	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS1	side_1_gene_position=noncoding (1/768 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=waaT	side_2_gene_position=pseudogene (223/405 nt)	side_2_gene_product=UDP-galactose:(Glucosyl) LPS alpha1,2-galactosyltransferase WaaT	side_2_gene_strand=<	side_2_locus_tag=ECB_03483	side_2_overlap=0	side_2_possible_overlap_registers=31	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=50
-JC	583	.	REL606	1193615	1	REL606	3798623	1	0	alignment_overlap=0	coverage_minus=3	coverage_plus=1	flanking_left=36	flanking_right=36	frequency=6.154e-02	frequency_lower=2.129e-02	frequency_upper=1.353e-01	junction_effective_depth=65.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	key=REL606__3741965__-1__REL606__3798623__1__0____36__36__1__0	max_left=25	max_left_minus=25	max_left_plus=19	max_min_left=16	max_min_left_minus=16	max_min_left_plus=0	max_min_right=17	max_min_right_minus=11	max_min_right_plus=17	max_pos_hash_score=70	max_right=28	max_right_minus=28	max_right_plus=17	neg_log10_pos_hash_p_value=2.6	new_junction_coverage=0.08	new_junction_read_count=4	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=4.00	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=1.28	side_2_overlap=0	side_2_possible_overlap_registers=32	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=61	side_2_redundant=0	side_2_weighted_read_count=61.00	total_non_overlap_reads=4
-JC	584	.	REL606	1193615	1	REL606	4561283	1	0	alignment_overlap=0	coverage_minus=31	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=9.318e-01	frequency_lower=8.491e-01	frequency_upper=9.768e-01	junction_effective_depth=57.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	key=REL606__4550679__1__REL606__4561283__1__0____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=17	max_min_left_minus=15	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=16	max_pos_hash_score=70	max_right=34	max_right_minus=33	max_right_plus=34	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.11	new_junction_read_count=53	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=53.00	pos_hash_score=36	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS1	side_1_gene_position=noncoding (1/768 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.08	side_2_gene_name=hsdR	side_2_gene_position=coding (3454/3513 nt)	side_2_gene_product=endonuclease R	side_2_gene_strand=<	side_2_locus_tag=ECB_04216	side_2_overlap=0	side_2_possible_overlap_registers=33	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=4	side_2_redundant=0	side_2_weighted_read_count=4.00	total_non_overlap_reads=55
-JC	585	.	REL606	1194382	-1	REL606	1428800	-1	0	alignment_overlap=0	coverage_minus=21	coverage_plus=32	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.356e-01	frequency_upper=1.000e+00	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	key=REL606__1323488__-1__REL606__1428800__-1__0____36__36__1__0	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=70	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.97	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=35	prediction=consensus	read_count_offset=9	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS1	side_1_gene_position=noncoding (768/768 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ompN/ydbK	side_2_gene_position=intergenic (-301/+66)	side_2_gene_product=outer membrane pore protein N, non-specific/fused predicted pyruvate-flavodoxin oxidoreductase: conserved protein/conserved protein/FeS binding protein	side_2_gene_strand=</<	side_2_locus_tag=ECB_01348/ECB_01349	side_2_overlap=0	side_2_possible_overlap_registers=21	side_2_possible_overlap_registers_before_trimming=26	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=53
+JC	580	.	REL606	1153896	-1	REL606	664688	1	0	alignment_overlap=2	coverage_minus=28	coverage_plus=19	flanking_left=36	flanking_right=36	frequency=9.539e-01	frequency_lower=8.685e-01	frequency_upper=9.907e-01	junction_effective_depth=48.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=15	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__1153898__-1__REL606__2775877__-1__2____36__36__0__1	max_left=33	max_left_minus=33	max_left_plus=32	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=16	max_pos_hash_score=62	max_right=30	max_right_minus=30	max_right_plus=30	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.03	new_junction_read_count=46	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=46.00	pos_hash_score=32	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.05	side_1_gene_name=flgK	side_1_gene_position=coding (950/1644 nt)	side_1_gene_product=flagellar hook-associated protein K	side_1_gene_strand=>	side_1_locus_tag=ECB_01078	side_1_overlap=0	side_1_possible_overlap_registers=27	side_1_possible_overlap_registers_before_trimming=30	side_1_read_count=2	side_1_redundant=0	side_1_weighted_read_count=2.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=47
+JC	581	.	REL606	1193615	1	REL606	550351	1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=27	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.356e-01	frequency_upper=1.000e+00	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=11	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__547699__-1__REL606__550351__1__0____36__36__1__0	max_left=33	max_left_minus=32	max_left_plus=33	max_min_left=16	max_min_left_minus=15	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=66	max_right=31	max_right_minus=29	max_right_plus=31	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.97	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=28	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS1	side_1_gene_position=noncoding (1/768 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ybcU	side_2_gene_position=coding (12/294 nt)	side_2_gene_product=predicted lipoprotein	side_2_gene_strand=<	side_2_locus_tag=ECB_00509	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=45
+JC	582	.	REL606	1193615	1	REL606	3742143	1	0	alignment_overlap=0	coverage_minus=16	coverage_plus=34	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.356e-01	frequency_upper=1.000e+00	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=11	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__3741965__-1__REL606__3742143__1__0____36__36__1__0	max_left=32	max_left_minus=31	max_left_plus=32	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=15	max_min_right_minus=15	max_min_right_plus=14	max_pos_hash_score=66	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=1.00	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS1	side_1_gene_position=noncoding (1/768 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=waaT	side_2_gene_position=pseudogene (223/405 nt)	side_2_gene_product=UDP-galactose:(Glucosyl) LPS alpha1,2-galactosyltransferase WaaT	side_2_gene_strand=<	side_2_locus_tag=ECB_03483	side_2_overlap=0	side_2_possible_overlap_registers=31	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=50
+JC	583	.	REL606	1193615	1	REL606	3798623	1	0	alignment_overlap=0	coverage_minus=3	coverage_plus=1	flanking_left=36	flanking_right=36	frequency=6.154e-02	frequency_lower=2.129e-02	frequency_upper=1.353e-01	junction_effective_depth=65.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=4	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3741965__-1__REL606__3798623__1__0____36__36__1__0	max_left=25	max_left_minus=25	max_left_plus=19	max_min_left=16	max_min_left_minus=16	max_min_left_plus=0	max_min_right=17	max_min_right_minus=11	max_min_right_plus=17	max_pos_hash_score=68	max_right=28	max_right_minus=28	max_right_plus=17	neg_log10_pos_hash_p_value=2.6	new_junction_coverage=0.08	new_junction_read_count=4	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=4.00	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=1.28	side_2_overlap=0	side_2_possible_overlap_registers=32	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=61	side_2_redundant=0	side_2_weighted_read_count=61.00	total_non_overlap_reads=4
+JC	584	.	REL606	1193615	1	REL606	4561283	1	0	alignment_overlap=0	coverage_minus=31	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=9.378e-01	frequency_lower=8.569e-01	frequency_upper=9.803e-01	junction_effective_depth=57.00	junction_mixture_iterations=1	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=24	junction_tied_reads_resolved=0	junction_tied_registers=4	key=REL606__4550679__1__REL606__4561283__1__0____36__36__1__0	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=17	max_min_left_minus=15	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=16	max_pos_hash_score=62	max_right=34	max_right_minus=33	max_right_plus=34	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.22	new_junction_read_count=53	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=53.00	pos_hash_score=36	prediction=consensus	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS1	side_1_gene_position=noncoding (1/768 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.08	side_2_gene_name=hsdR	side_2_gene_position=coding (3454/3513 nt)	side_2_gene_product=endonuclease R	side_2_gene_strand=<	side_2_locus_tag=ECB_04216	side_2_overlap=0	side_2_possible_overlap_registers=33	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=4	side_2_redundant=0	side_2_weighted_read_count=4.00	total_non_overlap_reads=55
+JC	585	.	REL606	1194382	-1	REL606	1428800	-1	0	alignment_overlap=0	coverage_minus=21	coverage_plus=32	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.356e-01	frequency_upper=1.000e+00	junction_effective_depth=45.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=14	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__1323488__-1__REL606__1428800__-1__0____36__36__1__0	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=68	max_right=35	max_right_minus=35	max_right_plus=35	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.97	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=35	prediction=consensus	read_count_offset=9	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=IS1	side_1_gene_position=noncoding (768/768 nt)	side_1_gene_product=repeat region	side_1_gene_strand=>	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.00	side_2_gene_name=ompN/ydbK	side_2_gene_position=intergenic (-301/+66)	side_2_gene_product=outer membrane pore protein N, non-specific/fused predicted pyruvate-flavodoxin oxidoreductase: conserved protein/conserved protein/FeS binding protein	side_2_gene_strand=</<	side_2_locus_tag=ECB_01348/ECB_01349	side_2_overlap=0	side_2_possible_overlap_registers=21	side_2_possible_overlap_registers_before_trimming=26	side_2_read_count=0	side_2_redundant=0	side_2_weighted_read_count=0.00	total_non_overlap_reads=53
 JC	586	.	REL606	1286705	1	REL606	2173876	-1	0	alignment_overlap=7	coverage_minus=0	coverage_plus=13	flanking_left=36	flanking_right=36	frequency=2.529e-01	frequency_lower=1.557e-01	frequency_upper=3.729e-01	junction_effective_depth=50.50	junction_mixture_iterations=2	junction_possible_overlap_registers=25	junction_possible_overlap_registers_before_trimming=28	key=REL606__1286705__1__REL606__2173883__-1__7____36__36__0__0	low_quality_side_expected_read_count=0.1	low_quality_side_read_count=1	max_left=11	max_left_minus=0	max_left_plus=11	max_min_left=11	max_min_left_minus=0	max_min_left_plus=11	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=56	max_right=28	max_right_minus=0	max_right_plus=28	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.29	new_junction_read_count=11	new_junction_reference_weighted_read_count=0.01	new_junction_weighted_read_count=10.99	pos_hash_score=7	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=1.10	side_1_gene_name=narI/ECB_01206	side_1_gene_position=intergenic (+29/-154)	side_1_gene_product=nitrate reductase 1, gamma (cytochrome b(NR)) subunit/hypothetical protein	side_1_gene_strand=>/>	side_1_locus_tag=ECB_01205/ECB_01206	side_1_overlap=7	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=54	side_1_redundant=0	side_1_weighted_read_count=54.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.64	side_2_gene_name=dld	side_2_gene_position=coding (454/1716 nt)	side_2_gene_product=D-lactate dehydrogenase, FAD-binding, NADH independent	side_2_gene_strand=>	side_2_locus_tag=ECB_02063	side_2_overlap=0	side_2_possible_overlap_registers=26	side_2_possible_overlap_registers_before_trimming=28	side_2_read_count=25	side_2_redundant=0	side_2_weighted_read_count=25.00	total_non_overlap_reads=13
 JC	587	.	REL606	1286706	1	REL606	1535839	-1	0	alignment_overlap=6	coverage_minus=0	coverage_plus=6	flanking_left=36	flanking_right=36	frequency=1.377e-01	frequency_lower=5.688e-02	frequency_upper=2.653e-01	junction_effective_depth=37.50	junction_mixture_iterations=2	junction_possible_overlap_registers=26	junction_possible_overlap_registers_before_trimming=29	key=REL606__1286706__1__REL606__1535845__-1__6____36__36__0__0	low_quality_side_expected_read_count=0.1	low_quality_side_read_count=1	max_left=13	max_left_minus=0	max_left_plus=13	max_min_left=13	max_min_left_minus=0	max_min_left_plus=13	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=58	max_right=23	max_right_minus=0	max_right_plus=23	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.13	new_junction_read_count=5	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=5.00	no_show=1	pos_hash_score=4	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.99	side_1_overlap=6	side_1_possible_overlap_registers=27	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=40	side_1_redundant=0	side_1_weighted_read_count=40.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.62	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=29	side_2_read_count=25	side_2_redundant=0	side_2_weighted_read_count=25.00	total_non_overlap_reads=6
 JC	588	.	REL606	1286706	1	REL606	3695480	1	0	alignment_overlap=6	coverage_minus=0	coverage_plus=8	flanking_left=36	flanking_right=36	frequency=1.335e-01	frequency_lower=5.602e-02	frequency_upper=2.555e-01	junction_effective_depth=39.84	junction_mixture_iterations=5	junction_possible_overlap_registers=23	junction_possible_overlap_registers_before_trimming=29	key=REL606__1286706__1__REL606__3695474__1__6____36__36__0__0	max_left=9	max_left_minus=0	max_left_plus=9	max_min_left=9	max_min_left_minus=0	max_min_left_plus=9	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=58	max_right=29	max_right_minus=0	max_right_plus=29	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.17	new_junction_read_count=6	new_junction_reference_weighted_read_count=1.19	new_junction_weighted_read_count=4.81	pos_hash_score=5	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.99	side_1_gene_name=narI/ECB_01206	side_1_gene_position=intergenic (+30/-153)	side_1_gene_product=nitrate reductase 1, gamma (cytochrome b(NR)) subunit/hypothetical protein	side_1_gene_strand=>/>	side_1_locus_tag=ECB_01205/ECB_01206	side_1_overlap=6	side_1_possible_overlap_registers=27	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=40	side_1_redundant=0	side_1_weighted_read_count=40.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.91	side_2_gene_name=selA	side_2_gene_position=coding (463/1392 nt)	side_2_gene_product=selenocysteine synthase	side_2_gene_strand=<	side_2_locus_tag=ECB_03446	side_2_overlap=0	side_2_possible_overlap_registers=22	side_2_possible_overlap_registers_before_trimming=29	side_2_read_count=30	side_2_redundant=0	side_2_weighted_read_count=29.32	total_non_overlap_reads=8
 JC	589	.	REL606	1419111	-1	REL606	2574503	-1	0	alignment_overlap=8	coverage_minus=5	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=0.000e+00	frequency_lower=0.000e+00	frequency_upper=1.616e-01	junction_effective_depth=17.00	junction_mixture_iterations=1	junction_possible_overlap_registers=15	junction_possible_overlap_registers_before_trimming=27	key=REL606__1419111__-1__REL606__2574511__-1__8____36__36__0__0	max_left=21	max_left_minus=21	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=13	max_min_right_minus=13	max_min_right_plus=0	max_pos_hash_score=54	max_right=13	max_right_minus=13	max_right_plus=0	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.00	new_junction_read_count=0	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=0.00	pos_hash_score=5	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.63	side_1_gene_name=trkG	side_1_gene_position=coding (450/1458 nt)	side_1_gene_product=potassium transporter subunit	side_1_gene_strand=>	side_1_locus_tag=ECB_01339	side_1_overlap=8	side_1_possible_overlap_registers=32	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=30	side_1_redundant=0	side_1_weighted_read_count=30.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.21	side_2_gene_name=sseA/sseB	side_2_gene_position=intergenic (+345/+473)	side_2_gene_product=3-mercaptopyruvate sulfurtransferase/rhodanase-like enzyme, sulfur transfer from thiosulfate	side_2_gene_strand=>/<	side_2_locus_tag=ECB_02413/ECB_02414	side_2_overlap=0	side_2_possible_overlap_registers=13	side_2_possible_overlap_registers_before_trimming=27	side_2_read_count=4	side_2_redundant=0	side_2_weighted_read_count=4.00	total_non_overlap_reads=5
-JC	590	.	REL606	1420709	1	REL606	1110530	1	0	alignment_overlap=2	coverage_minus=26	coverage_plus=12	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.157e-01	frequency_upper=1.000e+00	junction_effective_depth=34.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__1420707__1__REL606__1443893__-1__2____36__36__0__1	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=16	max_min_left_minus=16	max_min_left_plus=15	max_min_right=17	max_min_right_minus=17	max_min_right_plus=6	max_pos_hash_score=66	max_right=32	max_right_minus=30	max_right_plus=32	neg_log10_pos_hash_p_value=0.8	new_junction_coverage=0.76	new_junction_read_count=34	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=34.00	pos_hash_score=25	prediction=consensus	read_count_offset=4	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ynaK/ECB_01341	side_1_gene_position=intergenic (+21/-12)	side_1_gene_product=conserved protein/hypothetical protein	side_1_gene_strand=>/>	side_1_locus_tag=ECB_01340/ECB_01341	side_1_overlap=0	side_1_possible_overlap_registers=24	side_1_possible_overlap_registers_before_trimming=29	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS3	side_2_gene_position=noncoding (1255/1255 nt)	side_2_gene_product=repeat region	side_2_gene_strand=<	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=38
-JC	591	.	REL606	1420712	-1	REL606	1111786	-1	0	alignment_overlap=1	coverage_minus=26	coverage_plus=25	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.395e-01	frequency_upper=1.000e+00	junction_effective_depth=48.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	key=REL606__1420712__-1__REL606__1607917__1__1____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=14	max_min_right=17	max_min_right_minus=17	max_min_right_plus=14	max_pos_hash_score=68	max_right=33	max_right_minus=33	max_right_plus=31	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.00	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=35	prediction=consensus	read_count_offset=4	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ynaK/ECB_01341	side_1_gene_position=intergenic (+24/-9)	side_1_gene_product=conserved protein/hypothetical protein	side_1_gene_strand=>/>	side_1_locus_tag=ECB_01340/ECB_01341	side_1_overlap=1	side_1_possible_overlap_registers=24	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=insE-1/serX	side_2_gene_position=intergenic (-55/+347)	side_2_gene_product=putative transposase-related protein/tRNA-Ser	side_2_gene_strand=</<	side_2_locus_tag=ECB_01029/ECB_t00024	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=51
-JC	592	.	REL606	1428792	1	REL606	1193615	1	0	alignment_overlap=2	coverage_minus=20	coverage_plus=14	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.132e-01	frequency_upper=1.000e+00	junction_effective_depth=33.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	key=REL606__1428790__1__REL606__1460160__1__2____36__36__0__1	max_left=33	max_left_minus=32	max_left_plus=33	max_min_left=16	max_min_left_minus=14	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=66	max_right=31	max_right_minus=31	max_right_plus=31	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.74	new_junction_read_count=33	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=33.00	pos_hash_score=31	prediction=consensus	read_count_offset=9	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ompN/ydbK	side_1_gene_position=intergenic (-293/+74)	side_1_gene_product=outer membrane pore protein N, non-specific/fused predicted pyruvate-flavodoxin oxidoreductase: conserved protein/conserved protein/FeS binding protein	side_1_gene_strand=</<	side_1_locus_tag=ECB_01348/ECB_01349	side_1_overlap=0	side_1_possible_overlap_registers=17	side_1_possible_overlap_registers_before_trimming=24	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS1	side_2_gene_position=noncoding (1/768 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=34
+JC	590	.	REL606	1420709	1	REL606	1110530	1	0	alignment_overlap=2	coverage_minus=26	coverage_plus=12	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.157e-01	frequency_upper=1.000e+00	junction_effective_depth=34.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=3	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__1420707__1__REL606__1443893__-1__2____36__36__0__1	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=16	max_min_left_minus=16	max_min_left_plus=15	max_min_right=17	max_min_right_minus=17	max_min_right_plus=6	max_pos_hash_score=64	max_right=32	max_right_minus=30	max_right_plus=32	neg_log10_pos_hash_p_value=0.7	new_junction_coverage=0.76	new_junction_read_count=34	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=34.00	pos_hash_score=25	prediction=consensus	read_count_offset=4	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ynaK/ECB_01341	side_1_gene_position=intergenic (+21/-12)	side_1_gene_product=conserved protein/hypothetical protein	side_1_gene_strand=>/>	side_1_locus_tag=ECB_01340/ECB_01341	side_1_overlap=0	side_1_possible_overlap_registers=24	side_1_possible_overlap_registers_before_trimming=29	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS3	side_2_gene_position=noncoding (1255/1255 nt)	side_2_gene_product=repeat region	side_2_gene_strand=<	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=38
+JC	591	.	REL606	1420712	-1	REL606	1111786	-1	0	alignment_overlap=1	coverage_minus=26	coverage_plus=25	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.395e-01	frequency_upper=1.000e+00	junction_effective_depth=48.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=2	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__1420712__-1__REL606__1607917__1__1____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=14	max_min_right=17	max_min_right_minus=17	max_min_right_plus=14	max_pos_hash_score=66	max_right=33	max_right_minus=33	max_right_plus=31	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.00	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=35	prediction=consensus	read_count_offset=4	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ynaK/ECB_01341	side_1_gene_position=intergenic (+24/-9)	side_1_gene_product=conserved protein/hypothetical protein	side_1_gene_strand=>/>	side_1_locus_tag=ECB_01340/ECB_01341	side_1_overlap=1	side_1_possible_overlap_registers=24	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=insE-1/serX	side_2_gene_position=intergenic (-55/+347)	side_2_gene_product=putative transposase-related protein/tRNA-Ser	side_2_gene_strand=</<	side_2_locus_tag=ECB_01029/ECB_t00024	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=51
+JC	592	.	REL606	1428792	1	REL606	1193615	1	0	alignment_overlap=2	coverage_minus=20	coverage_plus=14	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.132e-01	frequency_upper=1.000e+00	junction_effective_depth=33.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__1428790__1__REL606__1460160__1__2____36__36__0__1	max_left=33	max_left_minus=32	max_left_plus=33	max_min_left=16	max_min_left_minus=14	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=62	max_right=31	max_right_minus=31	max_right_plus=31	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.74	new_junction_read_count=33	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=33.00	pos_hash_score=31	prediction=consensus	read_count_offset=9	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ompN/ydbK	side_1_gene_position=intergenic (-293/+74)	side_1_gene_product=outer membrane pore protein N, non-specific/fused predicted pyruvate-flavodoxin oxidoreductase: conserved protein/conserved protein/FeS binding protein	side_1_gene_strand=</<	side_1_locus_tag=ECB_01348/ECB_01349	side_1_overlap=0	side_1_possible_overlap_registers=17	side_1_possible_overlap_registers_before_trimming=24	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS1	side_2_gene_position=noncoding (1/768 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=34
 JC	593	.	REL606	1617933	1	REL606	3715058	1	0	alignment_overlap=0	coverage_minus=0	coverage_plus=14	flanking_left=36	flanking_right=36	frequency=1.607e-01	frequency_lower=8.303e-02	frequency_upper=2.703e-01	junction_effective_depth=50.50	junction_mixture_iterations=2	junction_possible_overlap_registers=27	junction_possible_overlap_registers_before_trimming=35	key=REL606__1617933__1__REL606__3715058__1__0____36__36__0__0	low_quality_side_expected_read_count=0.1	low_quality_side_read_count=4	max_left=18	max_left_minus=0	max_left_plus=18	max_min_left=14	max_min_left_minus=0	max_min_left_plus=14	max_min_right=18	max_min_right_minus=0	max_min_right_plus=18	max_pos_hash_score=70	max_right=34	max_right_minus=0	max_right_plus=34	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.20	new_junction_read_count=8	new_junction_reference_weighted_read_count=0.01	new_junction_weighted_read_count=7.99	pos_hash_score=10	prediction=polymorphism	reject=LOW_QUALITY_SIDE,FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=1.03	side_1_gene_name=ECB_01528	side_1_gene_position=coding (196/381 nt)	side_1_gene_product=antitermination protein Q homolog from lambdoid prophage DLP12	side_1_gene_strand=<	side_1_locus_tag=ECB_01528	side_1_overlap=0	side_1_possible_overlap_registers=28	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=43	side_1_redundant=0	side_1_weighted_read_count=43.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=1.04	side_2_gene_name=ECB_03460	side_2_gene_position=coding (2068/4851 nt)	side_2_gene_product=putative adhesin	side_2_gene_strand=>	side_2_locus_tag=ECB_03460	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=42	side_2_redundant=0	side_2_weighted_read_count=42.00	total_non_overlap_reads=14
 JC	594	.	REL606	1619529	-1	REL606	1946064	1	0	alignment_overlap=5	coverage_minus=0	coverage_plus=10	flanking_left=36	flanking_right=36	frequency=2.882e-01	frequency_lower=1.434e-01	frequency_upper=4.745e-01	junction_effective_depth=24.13	junction_mixture_iterations=5	junction_possible_overlap_registers=11	junction_possible_overlap_registers_before_trimming=30	key=REL606__1619529__-1__REL606__1946059__1__5____36__36__0__0	max_left=18	max_left_minus=0	max_left_plus=18	max_min_left=13	max_min_left_minus=0	max_min_left_plus=13	max_min_right=16	max_min_right_minus=0	max_min_right_plus=16	max_pos_hash_score=60	max_right=30	max_right_minus=0	max_right_plus=30	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.30	new_junction_read_count=5	new_junction_reference_weighted_read_count=1.06	new_junction_weighted_read_count=3.94	pos_hash_score=9	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.58	side_1_gene_name=rem/hokD	side_1_gene_position=intergenic (-138/+79)	side_1_gene_product=predicted protein/small toxic polypeptide	side_1_gene_strand=</<	side_1_locus_tag=ECB_01531/ECB_01532	side_1_overlap=5	side_1_possible_overlap_registers=29	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=25	side_1_redundant=0	side_1_weighted_read_count=25.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.48	side_2_gene_name=cheY	side_2_gene_position=coding (144/390 nt)	side_2_gene_product=chemotaxis regulator transmitting signal to flagellar motor component	side_2_gene_strand=<	side_2_locus_tag=ECB_01853	side_2_overlap=0	side_2_possible_overlap_registers=21	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=15	side_2_redundant=0	side_2_weighted_read_count=15.00	total_non_overlap_reads=10
-JC	595	.	REL606	1729054	-1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=31	flanking_left=36	flanking_right=36	frequency=9.599e-01	frequency_lower=8.755e-01	frequency_upper=9.934e-01	junction_effective_depth=47.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	key=REL606__1729054__-1__REL606__2774435__1__0____36__36__0__1	max_left=35	max_left_minus=33	max_left_plus=35	max_min_left=17	max_min_left_minus=16	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=16	max_pos_hash_score=70	max_right=34	max_right_minus=34	max_right_plus=32	neg_log10_pos_hash_p_value=0.4	new_junction_coverage=0.97	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=32	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.04	side_1_gene_name=ydhV	side_1_gene_position=coding (2044/2103 nt)	side_1_gene_product=predicted oxidoreductase	side_1_gene_strand=<	side_1_locus_tag=ECB_01642	side_1_overlap=0	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=2	side_1_redundant=0	side_1_weighted_read_count=2.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=49
-JC	596	.	REL606	1731497	1	REL606	664688	1	0	alignment_overlap=2	coverage_minus=26	coverage_plus=17	flanking_left=36	flanking_right=36	frequency=9.762e-01	frequency_lower=8.920e-01	frequency_upper=9.988e-01	junction_effective_depth=42.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=33	key=REL606__1731495__1__REL606__2775877__-1__2____36__36__0__1	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=16	max_min_left_minus=16	max_min_left_plus=12	max_min_right=15	max_min_right_minus=15	max_min_right_plus=15	max_pos_hash_score=66	max_right=32	max_right_minus=30	max_right_plus=32	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.89	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.02	side_1_gene_name=ydhY	side_1_gene_position=coding (248/627 nt)	side_1_gene_product=predicted 4Fe-4S ferridoxin-type protein	side_1_gene_strand=<	side_1_locus_tag=ECB_01643	side_1_overlap=0	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=33	side_1_read_count=1	side_1_redundant=0	side_1_weighted_read_count=1.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=43
-JC	597	.	REL606	1776434	1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=17	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__1776434__1__REL606__2775877__-1__0____36__36__0__1	max_left=35	max_left_minus=35	max_left_plus=33	max_min_left=16	max_min_left_minus=13	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=70	max_right=32	max_right_minus=32	max_right_plus=32	neg_log10_pos_hash_p_value=0.4	new_junction_coverage=0.81	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=32	prediction=consensus	read_count_offset=4	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=pheS/pheM	side_1_gene_position=intergenic (-225/+59)	side_1_gene_product=phenylalanyl-tRNA synthetase alpha subunit/phenylalanyl-tRNA synthetase operon leader peptide	side_1_gene_strand=</<	side_1_locus_tag=ECB_01683/ECB_01684	side_1_overlap=0	side_1_possible_overlap_registers=27	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=41
-JC	598	.	REL606	1776437	-1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=15	coverage_plus=12	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=8.950e-01	frequency_upper=1.000e+00	junction_effective_depth=27.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=35	key=REL606__1776437__-1__REL606__2774435__1__0____36__36__0__1	max_left=32	max_left_minus=30	max_left_plus=32	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=17	max_pos_hash_score=70	max_right=32	max_right_minus=32	max_right_plus=24	neg_log10_pos_hash_p_value=1.2	new_junction_coverage=0.60	new_junction_read_count=27	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=27.00	pos_hash_score=23	prediction=consensus	read_count_offset=4	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=pheS/pheM	side_1_gene_position=intergenic (-228/+56)	side_1_gene_product=phenylalanyl-tRNA synthetase alpha subunit/phenylalanyl-tRNA synthetase operon leader peptide	side_1_gene_strand=</<	side_1_locus_tag=ECB_01683/ECB_01684	side_1_overlap=0	side_1_possible_overlap_registers=27	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=27
+JC	595	.	REL606	1729054	-1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=18	coverage_plus=31	flanking_left=36	flanking_right=36	frequency=9.599e-01	frequency_lower=8.755e-01	frequency_upper=9.934e-01	junction_effective_depth=47.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=8	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__1729054__-1__REL606__2774435__1__0____36__36__0__1	max_left=35	max_left_minus=33	max_left_plus=35	max_min_left=17	max_min_left_minus=16	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=16	max_pos_hash_score=68	max_right=34	max_right_minus=34	max_right_plus=32	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.97	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=32	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.04	side_1_gene_name=ydhV	side_1_gene_position=coding (2044/2103 nt)	side_1_gene_product=predicted oxidoreductase	side_1_gene_strand=<	side_1_locus_tag=ECB_01642	side_1_overlap=0	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=2	side_1_redundant=0	side_1_weighted_read_count=2.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=49
+JC	596	.	REL606	1731497	1	REL606	664688	1	0	alignment_overlap=2	coverage_minus=26	coverage_plus=17	flanking_left=36	flanking_right=36	frequency=9.762e-01	frequency_lower=8.920e-01	frequency_upper=9.988e-01	junction_effective_depth=42.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__1731495__1__REL606__2775877__-1__2____36__36__0__1	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=16	max_min_left_minus=16	max_min_left_plus=12	max_min_right=15	max_min_right_minus=15	max_min_right_plus=15	max_pos_hash_score=64	max_right=32	max_right_minus=30	max_right_plus=32	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.89	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.02	side_1_gene_name=ydhY	side_1_gene_position=coding (248/627 nt)	side_1_gene_product=predicted 4Fe-4S ferridoxin-type protein	side_1_gene_strand=<	side_1_locus_tag=ECB_01643	side_1_overlap=0	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=33	side_1_read_count=1	side_1_redundant=0	side_1_weighted_read_count=1.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=43
+JC	597	.	REL606	1776434	1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=17	coverage_plus=24	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.278e-01	frequency_upper=1.000e+00	junction_effective_depth=40.00	junction_mixture_iterations=1	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=3	key=REL606__1776434__1__REL606__2775877__-1__0____36__36__0__1	max_left=35	max_left_minus=35	max_left_plus=33	max_min_left=16	max_min_left_minus=13	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=64	max_right=32	max_right_minus=32	max_right_plus=32	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.81	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=32	prediction=consensus	read_count_offset=4	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=pheS/pheM	side_1_gene_position=intergenic (-225/+59)	side_1_gene_product=phenylalanyl-tRNA synthetase alpha subunit/phenylalanyl-tRNA synthetase operon leader peptide	side_1_gene_strand=</<	side_1_locus_tag=ECB_01683/ECB_01684	side_1_overlap=0	side_1_possible_overlap_registers=27	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=41
+JC	598	.	REL606	1776437	-1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=15	coverage_plus=12	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=8.950e-01	frequency_upper=1.000e+00	junction_effective_depth=27.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__1776437__-1__REL606__2774435__1__0____36__36__0__1	max_left=32	max_left_minus=30	max_left_plus=32	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=17	max_pos_hash_score=68	max_right=32	max_right_minus=32	max_right_plus=24	neg_log10_pos_hash_p_value=1.1	new_junction_coverage=0.60	new_junction_read_count=27	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=27.00	pos_hash_score=23	prediction=consensus	read_count_offset=4	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=pheS/pheM	side_1_gene_position=intergenic (-228/+56)	side_1_gene_product=phenylalanyl-tRNA synthetase alpha subunit/phenylalanyl-tRNA synthetase operon leader peptide	side_1_gene_strand=</<	side_1_locus_tag=ECB_01683/ECB_01684	side_1_overlap=0	side_1_possible_overlap_registers=27	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=27
 JC	599	.	REL606	1830088	1	REL606	2973692	-1	0	alignment_overlap=8	coverage_minus=10	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=2.646e-01	frequency_lower=1.276e-01	frequency_upper=4.466e-01	junction_effective_depth=24.85	junction_mixture_iterations=4	junction_possible_overlap_registers=22	junction_possible_overlap_registers_before_trimming=27	key=REL606__1830088__1__REL606__2973700__-1__8____36__36__0__0	max_left=26	max_left_minus=26	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=10	max_min_right_minus=10	max_min_right_plus=0	max_pos_hash_score=54	max_right=10	max_right_minus=10	max_right_plus=0	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.18	new_junction_read_count=6	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=6.00	pos_hash_score=6	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.50	side_1_gene_name=ydjE	side_1_gene_position=coding (1120/1359 nt)	side_1_gene_product=predicted transporter	side_1_gene_strand=<	side_1_locus_tag=ECB_01738	side_1_overlap=8	side_1_possible_overlap_registers=28	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=21	side_1_redundant=0	side_1_weighted_read_count=20.37	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.57	side_2_gene_name=metK/galP	side_2_gene_position=intergenic (+81/-343)	side_2_gene_product=S-adenosylmethionine synthetase/D-galactose transporter	side_2_gene_strand=>/>	side_2_locus_tag=ECB_02772/ECB_02773	side_2_overlap=0	side_2_possible_overlap_registers=20	side_2_possible_overlap_registers_before_trimming=27	side_2_read_count=17	side_2_redundant=0	side_2_weighted_read_count=17.00	total_non_overlap_reads=10
 JC	600	.	REL606	2075269	-1	REL606	3912263	1	-9	alignment_overlap=-9	coverage_minus=5	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=1.747e-01	frequency_lower=9.133e-02	frequency_upper=2.906e-01	junction_effective_depth=47.50	junction_mixture_iterations=2	junction_possible_overlap_registers=18	junction_possible_overlap_registers_before_trimming=26	key=REL606__2075269__-1__REL606__3912263__1__-9__CCGATACGG__36__36__0__0	max_left=14	max_left_minus=14	max_left_plus=0	max_min_left=13	max_min_left_minus=13	max_min_left_plus=0	max_min_right=13	max_min_right_minus=13	max_min_right_plus=0	max_pos_hash_score=52	max_right=20	max_right_minus=20	max_right_plus=0	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.19	new_junction_read_count=5	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=5.00	pos_hash_score=4	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=1.09	side_1_gene_name=dcd	side_1_gene_position=coding (153/582 nt)	side_1_gene_product=deoxycytidine triphosphate deaminase	side_1_gene_strand=<	side_1_locus_tag=ECB_01971	side_1_overlap=0	side_1_possible_overlap_registers=32	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=52	side_1_redundant=0	side_1_weighted_read_count=52.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.67	side_2_gene_name=ilvL/ilvG	side_2_gene_position=intergenic (+43/-97)	side_2_gene_product=ilvG operon leader peptide/acetolactate synthase II, valine insensitive, large subunit	side_2_gene_strand=>/>	side_2_locus_tag=ECB_03645/ECB_03646	side_2_overlap=0	side_2_possible_overlap_registers=33	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=33	side_2_redundant=0	side_2_weighted_read_count=33.00	total_non_overlap_reads=5	unique_read_sequence=CCGATACGG
-JC	601	.	REL606	2122426	1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=22	coverage_plus=15	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.180e-01	frequency_upper=1.000e+00	junction_effective_depth=35.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	key=REL606__2122426__1__REL606__2775877__-1__0____36__36__0__1	max_left=35	max_left_minus=32	max_left_plus=35	max_min_left=17	max_min_left_minus=17	max_min_left_plus=14	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=70	max_right=32	max_right_minus=32	max_right_plus=32	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.76	new_junction_read_count=35	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=35.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ECB_02013	side_1_gene_position=coding (200/216 nt)	side_1_gene_product=conserved hypothetical protein; putative exported protein	side_1_gene_strand=<	side_1_locus_tag=ECB_02013	side_1_overlap=0	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=37
+JC	601	.	REL606	2122426	1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=22	coverage_plus=15	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.180e-01	frequency_upper=1.000e+00	junction_effective_depth=35.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=18	junction_tied_reads_resolved=0	junction_tied_registers=3	key=REL606__2122426__1__REL606__2775877__-1__0____36__36__0__1	max_left=35	max_left_minus=32	max_left_plus=35	max_min_left=17	max_min_left_minus=17	max_min_left_plus=14	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=64	max_right=32	max_right_minus=32	max_right_plus=32	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=0.76	new_junction_read_count=35	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=35.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=ECB_02013	side_1_gene_position=coding (200/216 nt)	side_1_gene_product=conserved hypothetical protein; putative exported protein	side_1_gene_strand=<	side_1_locus_tag=ECB_02013	side_1_overlap=0	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=37
 JC	602	.	REL606	2318056	-1	REL606	2574503	-1	0	alignment_overlap=8	coverage_minus=6	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=0.000e+00	frequency_lower=0.000e+00	frequency_upper=2.384e-01	junction_effective_depth=11.00	junction_mixture_iterations=1	junction_possible_overlap_registers=9	junction_possible_overlap_registers_before_trimming=27	key=REL606__2318056__-1__REL606__2574511__-1__8____36__36__0__0	low_quality_side_expected_read_count=0.1	low_quality_side_read_count=1	max_left=27	max_left_minus=27	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=11	max_min_right_minus=11	max_min_right_plus=0	max_pos_hash_score=54	max_right=11	max_right_minus=11	max_right_plus=0	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.00	new_junction_read_count=0	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=0.00	pos_hash_score=6	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.38	side_1_gene_name=arnT	side_1_gene_position=coding (636/1653 nt)	side_1_gene_product=4-amino-4-deoxy-L-arabinose transferase	side_1_gene_strand=>	side_1_locus_tag=ECB_02183	side_1_overlap=8	side_1_possible_overlap_registers=32	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=18	side_1_redundant=0	side_1_weighted_read_count=18.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.21	side_2_gene_name=sseA/sseB	side_2_gene_position=intergenic (+345/+473)	side_2_gene_product=3-mercaptopyruvate sulfurtransferase/rhodanase-like enzyme, sulfur transfer from thiosulfate	side_2_gene_strand=>/<	side_2_locus_tag=ECB_02413/ECB_02414	side_2_overlap=0	side_2_possible_overlap_registers=13	side_2_possible_overlap_registers_before_trimming=27	side_2_read_count=4	side_2_redundant=0	side_2_weighted_read_count=4.00	total_non_overlap_reads=6
-JC	603	.	REL606	2322340	1	REL606	15386	1	0	alignment_overlap=3	coverage_minus=18	coverage_plus=16	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.079e-01	frequency_upper=1.000e+00	junction_effective_depth=31.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=32	key=REL606__2322337__1__REL606__2772854__1__3____36__36__0__1	max_left=32	max_left_minus=32	max_left_plus=32	max_min_left=16	max_min_left_minus=16	max_min_left_plus=14	max_min_right=15	max_min_right_minus=15	max_min_right_plus=15	max_pos_hash_score=64	max_right=22	max_right_minus=22	max_right_plus=22	neg_log10_pos_hash_p_value=1.0	new_junction_coverage=0.74	new_junction_read_count=31	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=31.00	pos_hash_score=22	prediction=consensus	read_count_offset=6	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=menC	side_1_gene_position=coding (136/963 nt)	side_1_gene_product=O-succinylbenzoate synthase	side_1_gene_strand=<	side_1_locus_tag=ECB_02188	side_1_overlap=0	side_1_possible_overlap_registers=19	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=34
-JC	604	.	REL606	2322345	-1	REL606	15386	1	0	alignment_overlap=3	coverage_minus=19	coverage_plus=36	flanking_left=36	flanking_right=36	frequency=9.045e-01	frequency_lower=8.150e-01	frequency_upper=9.596e-01	junction_effective_depth=57.28	junction_mixture_iterations=7	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=32	key=REL606__2322348__-1__REL606__2772854__1__3____36__36__0__1	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=15	max_min_right_minus=14	max_min_right_plus=15	max_pos_hash_score=64	max_right=30	max_right_minus=28	max_right_plus=30	neg_log10_pos_hash_p_value=0.3	new_junction_coverage=1.22	new_junction_read_count=51	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=51.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.31	side_1_gene_name=menC	side_1_gene_position=coding (131/963 nt)	side_1_gene_product=O-succinylbenzoate synthase	side_1_gene_strand=<	side_1_locus_tag=ECB_02188	side_1_overlap=0	side_1_possible_overlap_registers=26	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=12	side_1_redundant=0	side_1_weighted_read_count=5.67	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=55
-JC	605	.	REL606	2322345	-1	REL606	16728	-1	0	alignment_overlap=3	coverage_minus=5	coverage_plus=1	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=4.729e-01	frequency_upper=1.000e+00	junction_effective_depth=4.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=32	key=REL606__2322348__-1__REL606__2774196__-1__3____36__36__0__1	max_left=9	max_left_minus=9	max_left_plus=8	max_min_left=9	max_min_left_minus=9	max_min_left_plus=8	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=64	max_right=30	max_right_minus=30	max_right_plus=25	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.10	new_junction_read_count=4	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=4.00	pos_hash_score=5	prediction=consensus	read_count_offset=6	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=menC	side_1_gene_position=coding (131/963 nt)	side_1_gene_product=O-succinylbenzoate synthase	side_1_gene_strand=<	side_1_locus_tag=ECB_02188	side_1_overlap=0	side_1_possible_overlap_registers=19	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1343/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=6
+JC	603	.	REL606	2322340	1	REL606	15386	1	0	alignment_overlap=3	coverage_minus=18	coverage_plus=16	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.079e-01	frequency_upper=1.000e+00	junction_effective_depth=31.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=32	junction_tied_reads_ambiguous=17	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__2322337__1__REL606__2772854__1__3____36__36__0__1	max_left=32	max_left_minus=32	max_left_plus=32	max_min_left=16	max_min_left_minus=16	max_min_left_plus=14	max_min_right=15	max_min_right_minus=15	max_min_right_plus=15	max_pos_hash_score=60	max_right=22	max_right_minus=22	max_right_plus=22	neg_log10_pos_hash_p_value=0.8	new_junction_coverage=0.74	new_junction_read_count=31	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=31.00	pos_hash_score=22	prediction=consensus	read_count_offset=6	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=menC	side_1_gene_position=coding (136/963 nt)	side_1_gene_product=O-succinylbenzoate synthase	side_1_gene_strand=<	side_1_locus_tag=ECB_02188	side_1_overlap=0	side_1_possible_overlap_registers=19	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=34
+JC	604	.	REL606	2322345	-1	REL606	15386	1	0	alignment_overlap=3	coverage_minus=19	coverage_plus=36	flanking_left=36	flanking_right=36	frequency=9.045e-01	frequency_lower=8.150e-01	frequency_upper=9.596e-01	junction_effective_depth=57.28	junction_mixture_iterations=7	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=32	junction_tied_reads_ambiguous=17	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__2322348__-1__REL606__2772854__1__3____36__36__0__1	max_left=31	max_left_minus=31	max_left_plus=31	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=15	max_min_right_minus=14	max_min_right_plus=15	max_pos_hash_score=60	max_right=30	max_right_minus=28	max_right_plus=30	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.22	new_junction_read_count=51	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=51.00	pos_hash_score=31	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.31	side_1_gene_name=menC	side_1_gene_position=coding (131/963 nt)	side_1_gene_product=O-succinylbenzoate synthase	side_1_gene_strand=<	side_1_locus_tag=ECB_02188	side_1_overlap=0	side_1_possible_overlap_registers=26	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=12	side_1_redundant=0	side_1_weighted_read_count=5.67	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=55
+JC	605	.	REL606	2322345	-1	REL606	16728	-1	0	alignment_overlap=3	coverage_minus=5	coverage_plus=1	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=4.729e-01	frequency_upper=1.000e+00	junction_effective_depth=4.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=32	junction_tied_reads_ambiguous=7	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__2322348__-1__REL606__2774196__-1__3____36__36__0__1	max_left=9	max_left_minus=9	max_left_plus=8	max_min_left=9	max_min_left_minus=9	max_min_left_plus=8	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=60	max_right=30	max_right_minus=30	max_right_plus=25	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.10	new_junction_read_count=4	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=4.00	pos_hash_score=5	prediction=consensus	read_count_offset=6	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=menC	side_1_gene_position=coding (131/963 nt)	side_1_gene_product=O-succinylbenzoate synthase	side_1_gene_strand=<	side_1_locus_tag=ECB_02188	side_1_overlap=0	side_1_possible_overlap_registers=19	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1343/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=6
 JC	606	.	REL606	2348965	-1	REL606	4486157	-1	0	alignment_overlap=2	coverage_minus=0	coverage_plus=10	flanking_left=36	flanking_right=36	frequency=2.272e-01	frequency_lower=1.136e-01	frequency_upper=3.815e-01	junction_effective_depth=31.91	junction_mixture_iterations=4	junction_possible_overlap_registers=24	junction_possible_overlap_registers_before_trimming=33	key=REL606__2348965__-1__REL606__4486159__-1__2____36__36__0__0	max_left=12	max_left_minus=0	max_left_plus=12	max_min_left=12	max_min_left_minus=0	max_min_left_plus=12	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=66	max_right=33	max_right_minus=0	max_right_plus=33	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.17	new_junction_read_count=6	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=6.00	pos_hash_score=6	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.81	side_1_gene_name=nuoA/lrhA	side_1_gene_position=intergenic (-302/+329)	side_1_gene_product=NADH dehydrogenase subunit A/DNA-binding transcriptional repressor of flagellar, motility and chemotaxis genes	side_1_gene_strand=</<	side_1_locus_tag=ECB_02213/ECB_02214	side_1_overlap=2	side_1_possible_overlap_registers=28	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=34	side_1_redundant=0	side_1_weighted_read_count=34.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.49	side_2_gene_name=yjhB	side_2_gene_position=coding (208/1218 nt)	side_2_gene_product=predicted transporter	side_2_gene_strand=>	side_2_locus_tag=ECB_04141	side_2_overlap=0	side_2_possible_overlap_registers=26	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=19	side_2_redundant=0	side_2_weighted_read_count=17.56	total_non_overlap_reads=10
-JC	607	.	REL606	2448493	1	REL606	16728	-1	0	alignment_overlap=3	coverage_minus=10	coverage_plus=16	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=8.912e-01	frequency_upper=1.000e+00	junction_effective_depth=26.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=32	key=REL606__2448490__1__REL606__2774196__-1__3____36__36__0__1	max_left=30	max_left_minus=30	max_left_plus=29	max_min_left=15	max_min_left_minus=12	max_min_left_plus=15	max_min_right=16	max_min_right_minus=16	max_min_right_plus=15	max_pos_hash_score=64	max_right=30	max_right_minus=30	max_right_plus=28	neg_log10_pos_hash_p_value=1.3	new_junction_coverage=0.58	new_junction_read_count=26	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=26.00	pos_hash_score=20	prediction=consensus	read_count_offset=6	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=nupC/yfeA	side_1_gene_position=intergenic (+24/+26)	side_1_gene_product=nucleoside (except guanosine) transporter/predicted diguanylate cyclase	side_1_gene_strand=>/<	side_1_locus_tag=ECB_02302/ECB_02303	side_1_overlap=0	side_1_possible_overlap_registers=21	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1343/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=26
-JC	608	.	REL606	2448498	-1	REL606	15386	1	0	alignment_overlap=3	coverage_minus=20	coverage_plus=23	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.261e-01	frequency_upper=1.000e+00	junction_effective_depth=39.00	junction_mixture_iterations=1	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=32	key=REL606__2448501__-1__REL606__2772854__1__3____36__36__0__1	max_left=32	max_left_minus=27	max_left_plus=32	max_min_left=15	max_min_left_minus=15	max_min_left_plus=13	max_min_right=16	max_min_right_minus=16	max_min_right_plus=16	max_pos_hash_score=64	max_right=31	max_right_minus=28	max_right_plus=31	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.90	new_junction_read_count=39	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=39.00	pos_hash_score=27	prediction=consensus	read_count_offset=6	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=nupC/yfeA	side_1_gene_position=intergenic (+29/+21)	side_1_gene_product=nucleoside (except guanosine) transporter/predicted diguanylate cyclase	side_1_gene_strand=>/<	side_1_locus_tag=ECB_02302/ECB_02303	side_1_overlap=0	side_1_possible_overlap_registers=21	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=43
+JC	607	.	REL606	2448493	1	REL606	16728	-1	0	alignment_overlap=3	coverage_minus=10	coverage_plus=16	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=8.912e-01	frequency_upper=1.000e+00	junction_effective_depth=26.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=32	junction_tied_reads_ambiguous=11	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__2448490__1__REL606__2774196__-1__3____36__36__0__1	max_left=30	max_left_minus=30	max_left_plus=29	max_min_left=15	max_min_left_minus=12	max_min_left_plus=15	max_min_right=16	max_min_right_minus=16	max_min_right_plus=15	max_pos_hash_score=60	max_right=30	max_right_minus=30	max_right_plus=28	neg_log10_pos_hash_p_value=1.1	new_junction_coverage=0.58	new_junction_read_count=26	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=26.00	pos_hash_score=20	prediction=consensus	read_count_offset=6	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=nupC/yfeA	side_1_gene_position=intergenic (+24/+26)	side_1_gene_product=nucleoside (except guanosine) transporter/predicted diguanylate cyclase	side_1_gene_strand=>/<	side_1_locus_tag=ECB_02302/ECB_02303	side_1_overlap=0	side_1_possible_overlap_registers=21	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1343/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=26
+JC	608	.	REL606	2448498	-1	REL606	15386	1	0	alignment_overlap=3	coverage_minus=20	coverage_plus=23	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.261e-01	frequency_upper=1.000e+00	junction_effective_depth=39.00	junction_mixture_iterations=1	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=32	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__2448501__-1__REL606__2772854__1__3____36__36__0__1	max_left=32	max_left_minus=27	max_left_plus=32	max_min_left=15	max_min_left_minus=15	max_min_left_plus=13	max_min_right=16	max_min_right_minus=16	max_min_right_plus=16	max_pos_hash_score=62	max_right=31	max_right_minus=28	max_right_plus=31	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.90	new_junction_read_count=39	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=39.00	pos_hash_score=27	prediction=consensus	read_count_offset=6	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=nupC/yfeA	side_1_gene_position=intergenic (+29/+21)	side_1_gene_product=nucleoside (except guanosine) transporter/predicted diguanylate cyclase	side_1_gene_strand=>/<	side_1_locus_tag=ECB_02302/ECB_02303	side_1_overlap=0	side_1_possible_overlap_registers=21	side_1_possible_overlap_registers_before_trimming=26	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS186	side_2_gene_position=noncoding (1/1343 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=3	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=43
 JC	609	.	REL606	2563507	-1	REL606	3313739	1	0	alignment_overlap=2	coverage_minus=5	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=1.087e-01	frequency_lower=3.466e-02	frequency_upper=2.422e-01	junction_effective_depth=32.50	junction_mixture_iterations=2	junction_possible_overlap_registers=25	junction_possible_overlap_registers_before_trimming=33	key=REL606__2563507__-1__REL606__3313737__1__2____36__36__0__0	max_left=32	max_left_minus=32	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=12	max_min_right_minus=12	max_min_right_plus=0	max_pos_hash_score=66	max_right=12	max_right_minus=12	max_right_plus=0	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.08	new_junction_read_count=3	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=3.00	pos_hash_score=5	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.65	side_1_gene_name=yfgA	side_1_gene_position=coding (157/1014 nt)	side_1_gene_product=hypothetical protein	side_1_gene_strand=<	side_1_locus_tag=ECB_02408	side_1_overlap=2	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=30	side_1_redundant=0	side_1_weighted_read_count=30.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.67	side_2_gene_name=yhcN/yhcO	side_2_gene_position=intergenic (+41/+15)	side_2_gene_product=hypothetical protein/predicted barnase inhibitor	side_2_gene_strand=>/<	side_2_locus_tag=ECB_03098/ECB_03099	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=29	side_2_redundant=0	side_2_weighted_read_count=29.00	total_non_overlap_reads=5
 JC	610	.	REL606	2598457	1	REL606	4085859	1	0	alignment_overlap=2	coverage_minus=17	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=2.969e-01	frequency_lower=1.851e-01	frequency_upper=4.306e-01	junction_effective_depth=43.50	junction_mixture_iterations=3	junction_possible_overlap_registers=29	junction_possible_overlap_registers_before_trimming=33	key=REL606__2598457__1__REL606__4085857__1__2____36__36__0__0	low_quality_side_expected_read_count=0.2	low_quality_side_read_count=1	max_left=33	max_left_minus=33	max_left_plus=0	max_min_left=16	max_min_left_minus=16	max_min_left_plus=0	max_min_right=16	max_min_right_minus=16	max_min_right_plus=0	max_pos_hash_score=66	max_right=20	max_right_minus=20	max_right_plus=0	neg_log10_pos_hash_p_value=2.3	new_junction_coverage=0.30	new_junction_read_count=13	new_junction_reference_weighted_read_count=0.09	new_junction_weighted_read_count=12.91	pos_hash_score=11	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.57	side_1_gene_name=yphE	side_1_gene_position=coding (604/1512 nt)	side_1_gene_product=fused predicted sugar transporter subunits of ABC superfamily: ATP-binding components	side_1_gene_strand=<	side_1_locus_tag=ECB_02439	side_1_overlap=2	side_1_possible_overlap_registers=32	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=27	side_1_redundant=0	side_1_weighted_read_count=27.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.84	side_2_gene_name=cpxP/fieF	side_2_gene_position=intergenic (+57/-92)	side_2_gene_product=periplasmic protein combats stress/ferrous iron efflux protein F	side_2_gene_strand=>/>	side_2_locus_tag=ECB_03799/ECB_03800	side_2_overlap=0	side_2_possible_overlap_registers=27	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=34	side_2_redundant=0	side_2_weighted_read_count=34.00	total_non_overlap_reads=17
-JC	611	.	REL606	2655781	1	REL606	664688	1	0	alignment_overlap=2	coverage_minus=28	coverage_plus=16	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.327e-01	frequency_upper=1.000e+00	junction_effective_depth=43.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=33	key=REL606__2655779__1__REL606__2775877__-1__2____36__36__0__1	max_left=32	max_left_minus=32	max_left_plus=31	max_min_left=15	max_min_left_minus=14	max_min_left_plus=15	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=66	max_right=30	max_right_minus=30	max_right_plus=29	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=1.03	new_junction_read_count=43	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=43.00	pos_hash_score=28	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=yfiH	side_1_gene_position=coding (662/732 nt)	side_1_gene_product=hypothetical protein	side_1_gene_strand=<	side_1_locus_tag=ECB_02483	side_1_overlap=0	side_1_possible_overlap_registers=26	side_1_possible_overlap_registers_before_trimming=30	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=44
-JC	612	.	REL606	2655783	-1	REL606	666130	-1	0	alignment_overlap=1	coverage_minus=17	coverage_plus=17	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.157e-01	frequency_upper=1.000e+00	junction_effective_depth=34.00	junction_mixture_iterations=4	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=34	key=REL606__2655784__-1__REL606__3894996__-1__1____36__36__0__1	max_left=33	max_left_minus=31	max_left_plus=33	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=12	max_pos_hash_score=68	max_right=31	max_right_minus=31	max_right_plus=31	neg_log10_pos_hash_p_value=0.6	new_junction_coverage=0.76	new_junction_read_count=34	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=34.00	pos_hash_score=28	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.02	side_1_gene_name=yfiH	side_1_gene_position=coding (660/732 nt)	side_1_gene_product=hypothetical protein	side_1_gene_strand=<	side_1_locus_tag=ECB_02483	side_1_overlap=0	side_1_possible_overlap_registers=28	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=1	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=34
+JC	611	.	REL606	2655781	1	REL606	664688	1	0	alignment_overlap=2	coverage_minus=28	coverage_plus=16	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.327e-01	frequency_upper=1.000e+00	junction_effective_depth=43.00	junction_mixture_iterations=1	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=33	junction_tied_reads_ambiguous=10	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__2655779__1__REL606__2775877__-1__2____36__36__0__1	max_left=32	max_left_minus=32	max_left_plus=31	max_min_left=15	max_min_left_minus=14	max_min_left_plus=15	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=64	max_right=30	max_right_minus=30	max_right_plus=29	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=1.03	new_junction_read_count=43	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=43.00	pos_hash_score=28	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=yfiH	side_1_gene_position=coding (662/732 nt)	side_1_gene_product=hypothetical protein	side_1_gene_strand=<	side_1_locus_tag=ECB_02483	side_1_overlap=0	side_1_possible_overlap_registers=26	side_1_possible_overlap_registers_before_trimming=30	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=2	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=44
+JC	612	.	REL606	2655783	-1	REL606	666130	-1	0	alignment_overlap=1	coverage_minus=17	coverage_plus=17	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.157e-01	frequency_upper=1.000e+00	junction_effective_depth=34.00	junction_mixture_iterations=4	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=18	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__2655784__-1__REL606__3894996__-1__1____36__36__0__1	max_left=33	max_left_minus=31	max_left_plus=33	max_min_left=16	max_min_left_minus=16	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=12	max_pos_hash_score=64	max_right=31	max_right_minus=31	max_right_plus=31	neg_log10_pos_hash_p_value=0.5	new_junction_coverage=0.76	new_junction_read_count=34	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=34.00	pos_hash_score=28	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.02	side_1_gene_name=yfiH	side_1_gene_position=coding (660/732 nt)	side_1_gene_product=hypothetical protein	side_1_gene_strand=<	side_1_locus_tag=ECB_02483	side_1_overlap=0	side_1_possible_overlap_registers=28	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=1	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=34
 JC	613	.	REL606	2815127	1	REL606	2852393	1	-8	alignment_overlap=-8	coverage_minus=0	coverage_plus=13	flanking_left=36	flanking_right=36	frequency=2.128e-01	frequency_lower=1.110e-01	frequency_upper=3.505e-01	junction_effective_depth=37.99	junction_mixture_iterations=3	junction_possible_overlap_registers=19	junction_possible_overlap_registers_before_trimming=27	key=REL606__2815127__1__REL606__2852393__1__-8__AAAAAAAC__36__36__0__0	low_quality_side_expected_read_count=0.2	low_quality_side_read_count=1	max_left=14	max_left_minus=0	max_left_plus=14	max_min_left=13	max_min_left_minus=0	max_min_left_plus=13	max_min_right=14	max_min_right_minus=0	max_min_right_plus=14	max_pos_hash_score=54	max_right=27	max_right_minus=0	max_right_plus=27	neg_log10_pos_hash_p_value=2.3	new_junction_coverage=0.21	new_junction_read_count=6	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=6.00	pos_hash_score=9	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.98	side_1_gene_name=yqcD/ygdH	side_1_gene_position=intergenic (+2/-110)	side_1_gene_product=hypothetical protein/hypothetical protein	side_1_gene_strand=>/>	side_1_locus_tag=ECB_02639/ECB_02640	side_1_overlap=0	side_1_possible_overlap_registers=26	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=38	side_1_redundant=0	side_1_weighted_read_count=38.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.60	side_2_gene_name=ptr	side_2_gene_position=coding (1111/2889 nt)	side_2_gene_product=protease III	side_2_gene_strand=<	side_2_locus_tag=ECB_02669	side_2_overlap=0	side_2_possible_overlap_registers=29	side_2_possible_overlap_registers_before_trimming=35	side_2_read_count=26	side_2_redundant=0	side_2_weighted_read_count=25.87	total_non_overlap_reads=13	unique_read_sequence=AAAAAAAC
 JC	614	.	REL606	2842320	1	REL606	3995533	1	0	alignment_overlap=3	coverage_minus=0	coverage_plus=12	flanking_left=36	flanking_right=36	frequency=2.802e-01	frequency_lower=1.638e-01	frequency_upper=4.238e-01	junction_effective_depth=37.87	junction_mixture_iterations=4	junction_possible_overlap_registers=26	junction_possible_overlap_registers_before_trimming=32	key=REL606__2842320__1__REL606__3995530__1__3____36__36__0__0	low_quality_side_expected_read_count=0.1	low_quality_side_read_count=1	max_left=15	max_left_minus=0	max_left_plus=15	max_min_left=15	max_min_left_minus=0	max_min_left_plus=15	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=64	max_right=30	max_right_minus=0	max_right_plus=30	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.26	new_junction_read_count=10	new_junction_reference_weighted_read_count=0.40	new_junction_weighted_read_count=9.60	pos_hash_score=10	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.63	side_1_gene_name=metV/amiC	side_1_gene_position=intergenic (+18/+56)	side_1_gene_product=tRNA-Met/N-acetylmuramoyl-L-alanine amidase	side_1_gene_strand=>/<	side_1_locus_tag=ECB_t00053/ECB_02665	side_1_overlap=3	side_1_possible_overlap_registers=32	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=30	side_1_redundant=0	side_1_weighted_read_count=30.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.62	side_2_gene_name=ECB_03724	side_2_gene_position=coding (55/768 nt)	side_2_gene_product=putative transcriptional regulator	side_2_gene_strand=<	side_2_locus_tag=ECB_03724	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=32	side_2_read_count=26	side_2_redundant=0	side_2_weighted_read_count=26.00	total_non_overlap_reads=12
-JC	615	.	REL606	2877313	1	REL606	666130	-1	0	alignment_overlap=1	coverage_minus=21	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=9.477e-01	frequency_lower=8.512e-01	frequency_upper=9.895e-01	junction_effective_depth=42.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	key=REL606__2877312__1__REL606__3894996__-1__1____36__36__0__1	max_left=34	max_left_minus=30	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=68	max_right=31	max_right_minus=31	max_right_plus=30	neg_log10_pos_hash_p_value=0.4	new_junction_coverage=0.84	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=31	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.05	side_1_gene_name=kduD	side_1_gene_position=coding (567/762 nt)	side_1_gene_product=2-deoxy-D-gluconate 3-dehydrogenase	side_1_gene_strand=<	side_1_locus_tag=ECB_02690	side_1_overlap=0	side_1_possible_overlap_registers=29	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=2	side_1_redundant=0	side_1_weighted_read_count=2.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=41
-JC	616	.	REL606	2877315	-1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=22	coverage_plus=17	flanking_left=36	flanking_right=36	frequency=9.481e-01	frequency_lower=8.501e-01	frequency_upper=9.900e-01	junction_effective_depth=41.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	key=REL606__2877315__-1__REL606__3651091__1__0____36__36__0__1	max_left=34	max_left_minus=32	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=70	max_right=30	max_right_minus=30	max_right_plus=23	neg_log10_pos_hash_p_value=0.8	new_junction_coverage=0.82	new_junction_read_count=39	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=39.00	pos_hash_score=26	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.04	side_1_gene_name=kduD	side_1_gene_position=coding (565/762 nt)	side_1_gene_product=2-deoxy-D-gluconate 3-dehydrogenase	side_1_gene_strand=<	side_1_locus_tag=ECB_02690	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=2	side_1_redundant=0	side_1_weighted_read_count=2.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=39
-JC	617	.	REL606	2899617	-1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=19	coverage_plus=22	flanking_left=36	flanking_right=36	frequency=9.730e-01	frequency_lower=8.874e-01	frequency_upper=9.981e-01	junction_effective_depth=42.16	junction_mixture_iterations=6	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__2899617__-1__REL606__3894996__-1__0____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=16	max_min_right_minus=16	max_min_right_plus=16	max_pos_hash_score=70	max_right=29	max_right_minus=29	max_right_plus=29	neg_log10_pos_hash_p_value=0.8	new_junction_coverage=0.83	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=27	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.09	side_1_gene_name=yqeB	side_1_gene_position=coding (378/1626 nt)	side_1_gene_product=conserved protein with NAD(P)-binding Rossman fold	side_1_gene_strand=<	side_1_locus_tag=ECB_02708	side_1_overlap=0	side_1_possible_overlap_registers=29	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=4	side_1_redundant=0	side_1_weighted_read_count=1.08	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=41
+JC	615	.	REL606	2877313	1	REL606	666130	-1	0	alignment_overlap=1	coverage_minus=21	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=9.477e-01	frequency_lower=8.512e-01	frequency_upper=9.895e-01	junction_effective_depth=42.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=17	junction_tied_reads_resolved=0	junction_tied_registers=3	key=REL606__2877312__1__REL606__3894996__-1__1____36__36__0__1	max_left=34	max_left_minus=30	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=17	max_min_right_minus=17	max_min_right_plus=17	max_pos_hash_score=62	max_right=31	max_right_minus=31	max_right_plus=30	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.84	new_junction_read_count=40	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=40.00	pos_hash_score=31	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.05	side_1_gene_name=kduD	side_1_gene_position=coding (567/762 nt)	side_1_gene_product=2-deoxy-D-gluconate 3-dehydrogenase	side_1_gene_strand=<	side_1_locus_tag=ECB_02690	side_1_overlap=0	side_1_possible_overlap_registers=29	side_1_possible_overlap_registers_before_trimming=31	side_1_read_count=2	side_1_redundant=0	side_1_weighted_read_count=2.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=41
+JC	616	.	REL606	2877315	-1	REL606	664688	1	0	alignment_overlap=0	coverage_minus=22	coverage_plus=17	flanking_left=36	flanking_right=36	frequency=9.481e-01	frequency_lower=8.501e-01	frequency_upper=9.900e-01	junction_effective_depth=41.00	junction_mixture_iterations=1	junction_possible_overlap_registers=32	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=22	junction_tied_reads_resolved=0	junction_tied_registers=4	key=REL606__2877315__-1__REL606__3651091__1__0____36__36__0__1	max_left=34	max_left_minus=32	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=15	max_min_right=18	max_min_right_minus=18	max_min_right_plus=18	max_pos_hash_score=62	max_right=30	max_right_minus=30	max_right_plus=23	neg_log10_pos_hash_p_value=0.6	new_junction_coverage=0.82	new_junction_read_count=39	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=39.00	pos_hash_score=26	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.04	side_1_gene_name=kduD	side_1_gene_position=coding (565/762 nt)	side_1_gene_product=2-deoxy-D-gluconate 3-dehydrogenase	side_1_gene_strand=<	side_1_locus_tag=ECB_02690	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=2	side_1_redundant=0	side_1_weighted_read_count=2.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=39
+JC	617	.	REL606	2899617	-1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=19	coverage_plus=22	flanking_left=36	flanking_right=36	frequency=9.730e-01	frequency_lower=8.874e-01	frequency_upper=9.981e-01	junction_effective_depth=42.16	junction_mixture_iterations=6	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__2899617__-1__REL606__3894996__-1__0____36__36__0__1	max_left=34	max_left_minus=34	max_left_plus=34	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=16	max_min_right_minus=16	max_min_right_plus=16	max_pos_hash_score=68	max_right=29	max_right_minus=29	max_right_plus=29	neg_log10_pos_hash_p_value=0.7	new_junction_coverage=0.83	new_junction_read_count=41	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=41.00	pos_hash_score=27	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.09	side_1_gene_name=yqeB	side_1_gene_position=coding (378/1626 nt)	side_1_gene_product=conserved protein with NAD(P)-binding Rossman fold	side_1_gene_strand=<	side_1_locus_tag=ECB_02708	side_1_overlap=0	side_1_possible_overlap_registers=29	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=4	side_1_redundant=0	side_1_weighted_read_count=1.08	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=41
 JC	618	.	REL606	2909943	-1	REL606	3077173	1	0	alignment_overlap=4	coverage_minus=0	coverage_plus=11	flanking_left=36	flanking_right=36	frequency=2.195e-01	frequency_lower=1.056e-01	frequency_upper=3.772e-01	junction_effective_depth=30.49	junction_mixture_iterations=3	junction_possible_overlap_registers=26	junction_possible_overlap_registers_before_trimming=31	key=REL606__2909943__-1__REL606__3077169__1__4____36__36__0__0	max_left=14	max_left_minus=0	max_left_plus=14	max_min_left=14	max_min_left_minus=0	max_min_left_plus=14	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=62	max_right=31	max_right_minus=0	max_right_plus=31	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.18	new_junction_read_count=7	new_junction_reference_weighted_read_count=0.08	new_junction_weighted_read_count=6.92	pos_hash_score=9	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.70	side_1_gene_name=xdhD/ygfO	side_1_gene_position=intergenic (+3/-162)	side_1_gene_product=fused predicted xanthine/hypoxanthine oxidase: molybdopterin-binding subunit/Fe-S binding subunit/predicted transporter	side_1_gene_strand=>/>	side_1_locus_tag=ECB_02714/ECB_02715	side_1_overlap=4	side_1_possible_overlap_registers=24	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=25	side_1_redundant=0	side_1_weighted_read_count=25.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.57	side_2_gene_name=hybB	side_2_gene_position=coding (1079/1179 nt)	side_2_gene_product=predicted hydrogenase 2 cytochrome b type component	side_2_gene_strand=<	side_2_locus_tag=ECB_02871	side_2_overlap=0	side_2_possible_overlap_registers=26	side_2_possible_overlap_registers_before_trimming=31	side_2_read_count=22	side_2_redundant=0	side_2_weighted_read_count=22.00	total_non_overlap_reads=11
 JC	619	.	REL606	2943920	1	REL606	4388199	1	0	alignment_overlap=2	coverage_minus=14	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=3.262e-01	frequency_lower=2.044e-01	frequency_upper=4.685e-01	junction_effective_depth=39.49	junction_mixture_iterations=3	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=33	key=REL606__2943920__1__REL606__4388197__1__2____36__36__0__0	low_quality_side_expected_read_count=0.2	low_quality_side_read_count=2	max_left=32	max_left_minus=32	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=17	max_min_right_minus=17	max_min_right_plus=0	max_pos_hash_score=66	max_right=17	max_right_minus=17	max_right_plus=0	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.28	new_junction_read_count=13	new_junction_reference_weighted_read_count=0.12	new_junction_weighted_read_count=12.88	pos_hash_score=9	prediction=polymorphism	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.67	side_1_gene_name=serA	side_1_gene_position=coding (242/1233 nt)	side_1_gene_product=D-3-phosphoglycerate dehydrogenase	side_1_gene_strand=<	side_1_locus_tag=ECB_02744	side_1_overlap=2	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=31	side_1_redundant=0	side_1_weighted_read_count=31.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.48	side_2_gene_name=yjfH/yjfI	side_2_gene_position=intergenic (+38/-89)	side_2_gene_product=23S rRNA (Gm2251)-methyltransferase/hypothetical protein	side_2_gene_strand=>/>	side_2_locus_tag=ECB_04047/ECB_04048	side_2_overlap=0	side_2_possible_overlap_registers=31	side_2_possible_overlap_registers_before_trimming=33	side_2_read_count=22	side_2_redundant=0	side_2_weighted_read_count=22.00	total_non_overlap_reads=14
-JC	620	.	REL606	3015773	-1	REL606	666130	-1	0	alignment_overlap=1	coverage_minus=18	coverage_plus=29	flanking_left=36	flanking_right=36	frequency=9.783e-01	frequency_lower=9.010e-01	frequency_upper=9.989e-01	junction_effective_depth=46.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=34	key=REL606__3015774__-1__REL606__3894996__-1__1____36__36__0__1	max_left=34	max_left_minus=32	max_left_plus=34	max_min_left=16	max_min_left_minus=13	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=16	max_pos_hash_score=68	max_right=32	max_right_minus=32	max_right_plus=32	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=0.97	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=36	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.02	side_1_gene_name=ECB_02816	side_1_gene_position=coding (1194/1677 nt)	side_1_gene_product=KpsD protein	side_1_gene_strand=>	side_1_locus_tag=ECB_02816	side_1_overlap=0	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=34	side_1_read_count=1	side_1_redundant=0	side_1_weighted_read_count=1.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=47
+JC	620	.	REL606	3015773	-1	REL606	666130	-1	0	alignment_overlap=1	coverage_minus=18	coverage_plus=29	flanking_left=36	flanking_right=36	frequency=9.783e-01	frequency_lower=9.010e-01	frequency_upper=9.989e-01	junction_effective_depth=46.00	junction_mixture_iterations=1	junction_possible_overlap_registers=31	junction_possible_overlap_registers_before_trimming=34	junction_tied_reads_ambiguous=17	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__3015774__-1__REL606__3894996__-1__1____36__36__0__1	max_left=34	max_left_minus=32	max_left_plus=34	max_min_left=16	max_min_left_minus=13	max_min_left_plus=16	max_min_right=17	max_min_right_minus=17	max_min_right_plus=16	max_pos_hash_score=64	max_right=32	max_right_minus=32	max_right_plus=32	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=0.97	new_junction_read_count=45	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=45.00	pos_hash_score=36	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.02	side_1_gene_name=ECB_02816	side_1_gene_position=coding (1194/1677 nt)	side_1_gene_product=KpsD protein	side_1_gene_strand=>	side_1_locus_tag=ECB_02816	side_1_overlap=0	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=34	side_1_read_count=1	side_1_redundant=0	side_1_weighted_read_count=1.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=1	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=47
 JC	621	.	REL606	3260571	1	REL606	3260564	-1	0	alignment_overlap=7	coverage_minus=25	coverage_plus=20	flanking_left=36	flanking_right=36	frequency=9.723e-01	frequency_lower=8.654e-01	frequency_upper=9.990e-01	junction_effective_depth=32.00	junction_mixture_iterations=1	junction_possible_overlap_registers=19	junction_possible_overlap_registers_before_trimming=28	key=REL606__3260571__1__REL606__3260571__-1__7____36__36__0__0	max_left=28	max_left_minus=28	max_left_plus=28	max_min_left=14	max_min_left_minus=14	max_min_left_plus=14	max_min_right=14	max_min_right_minus=14	max_min_right_plus=13	max_pos_hash_score=56	max_right=27	max_right_minus=27	max_right_plus=26	neg_log10_pos_hash_p_value=0.2	new_junction_coverage=1.09	new_junction_read_count=31	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=31.00	pos_hash_score=29	prediction=consensus	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.03	side_1_gene_name=hflB	side_1_gene_position=coding (1599/1935 nt)	side_1_gene_product=protease, ATP-dependent zinc-metallo	side_1_gene_strand=<	side_1_locus_tag=ECB_03043	side_1_overlap=7	side_1_possible_overlap_registers=22	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=1	side_1_redundant=0	side_1_weighted_read_count=1.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.03	side_2_gene_name=hflB	side_2_gene_position=coding (1606/1935 nt)	side_2_gene_product=protease, ATP-dependent zinc-metallo	side_2_gene_strand=<	side_2_locus_tag=ECB_03043	side_2_overlap=0	side_2_possible_overlap_registers=21	side_2_possible_overlap_registers_before_trimming=28	side_2_read_count=1	side_2_redundant=0	side_2_weighted_read_count=1.00	total_non_overlap_reads=45
-JC	622	.	REL606	3268052	1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=25	coverage_plus=38	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.505e-01	frequency_upper=1.000e+00	junction_effective_depth=59.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=35	key=REL606__3268052__1__REL606__3652533__-1__0____36__36__0__1	max_left=33	max_left_minus=29	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=70	max_right=34	max_right_minus=33	max_right_plus=34	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.32	new_junction_read_count=59	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=59.00	pos_hash_score=38	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=yhbE/rpmA	side_1_gene_position=intergenic (-83/+44)	side_1_gene_product=conserved inner membrane protein/50S ribosomal protein L27	side_1_gene_strand=</<	side_1_locus_tag=ECB_03049/ECB_03050	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=63
+JC	622	.	REL606	3268052	1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=25	coverage_plus=38	flanking_left=36	flanking_right=36	frequency=1.000e+00	frequency_lower=9.505e-01	frequency_upper=1.000e+00	junction_effective_depth=59.00	junction_mixture_iterations=1	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=8	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3268052__1__REL606__3652533__-1__0____36__36__0__1	max_left=33	max_left_minus=29	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=17	max_min_right_plus=18	max_pos_hash_score=68	max_right=34	max_right_minus=33	max_right_plus=34	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=1.32	new_junction_read_count=59	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=59.00	pos_hash_score=38	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.00	side_1_gene_name=yhbE/rpmA	side_1_gene_position=intergenic (-83/+44)	side_1_gene_product=conserved inner membrane protein/50S ribosomal protein L27	side_1_gene_strand=</<	side_1_locus_tag=ECB_03049/ECB_03050	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=0	side_1_redundant=0	side_1_weighted_read_count=0.00	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=63
 JC	623	.	REL606	3560695	-1	REL606	4210385	1	0	alignment_overlap=5	coverage_minus=17	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=1.448e-01	frequency_lower=7.709e-02	frequency_upper=2.402e-01	junction_effective_depth=60.95	junction_mixture_iterations=4	junction_possible_overlap_registers=25	junction_possible_overlap_registers_before_trimming=30	key=REL606__3560695__-1__REL606__4210380__1__5____36__36__0__0	max_left=30	max_left_minus=30	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=13	max_min_right_minus=13	max_min_right_plus=0	max_pos_hash_score=60	max_right=13	max_right_minus=13	max_right_plus=0	neg_log10_pos_hash_p_value=2.4	new_junction_coverage=0.21	new_junction_read_count=8	new_junction_reference_weighted_read_count=0.17	new_junction_weighted_read_count=7.83	pos_hash_score=9	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=1.65	side_1_gene_name=yhiI	side_1_gene_position=coding (596/1068 nt)	side_1_gene_product=predicted HlyD family secretion protein	side_1_gene_strand=<	side_1_locus_tag=ECB_03337	side_1_overlap=5	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=74	side_1_redundant=0	side_1_weighted_read_count=73.74	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.86	side_2_gene_name=yjbD	side_2_gene_position=coding (178/273 nt)	side_2_gene_product=hypothetical protein	side_2_gene_strand=<	side_2_locus_tag=ECB_03895	side_2_overlap=0	side_2_possible_overlap_registers=25	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=32	side_2_redundant=0	side_2_weighted_read_count=32.00	total_non_overlap_reads=17
-JC	624	.	REL606	3630716	-1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=19	coverage_plus=19	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	junction_effective_depth=32.00	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=35	key=REL606__3630716__-1__REL606__3652533__-1__0____36__36__1__1	max_left=35	max_left_minus=33	max_left_plus=35	max_min_left=16	max_min_left_minus=16	max_min_left_plus=15	max_min_right=18	max_min_right_minus=16	max_min_right_plus=18	max_pos_hash_score=70	max_right=32	max_right_minus=32	max_right_plus=31	neg_log10_pos_hash_p_value=0.9	new_junction_coverage=0.71	new_junction_read_count=32	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=32.00	pos_hash_score=25	prediction=unknown	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=ldrD/yhjV	side_1_gene_position=intergenic (-171/-305)	side_1_gene_product=toxic polypeptide, small/predicted transporter	side_1_gene_strand=</>	side_1_locus_tag=ECB_03389/ECB_03390	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=38
-JC	625	.	REL606	3680780	1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=26	coverage_plus=22	flanking_left=36	flanking_right=36	frequency=8.618e-01	frequency_lower=7.624e-01	frequency_upper=9.303e-01	junction_effective_depth=56.03	junction_mixture_iterations=5	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	key=REL606__3680780__1__REL606__3894996__-1__0____36__36__0__1	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=17	max_pos_hash_score=70	max_right=33	max_right_minus=32	max_right_plus=33	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=0.97	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=38	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.25	side_1_gene_name=sgbE	side_1_gene_position=coding (239/696 nt)	side_1_gene_product=L-ribulose-5-phosphate 4-epimerase	side_1_gene_strand=>	side_1_locus_tag=ECB_03435	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=11	side_1_redundant=0	side_1_weighted_read_count=7.55	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=48
+JC	624	.	REL606	3630716	-1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=19	coverage_plus=19	flanking_left=36	flanking_right=36	frequency=NA	frequency_lower=NA	frequency_upper=NA	junction_effective_depth=32.00	junction_possible_overlap_registers=30	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=8	junction_tied_reads_resolved=0	junction_tied_registers=2	key=REL606__3630716__-1__REL606__3652533__-1__0____36__36__1__1	max_left=35	max_left_minus=33	max_left_plus=35	max_min_left=16	max_min_left_minus=16	max_min_left_plus=15	max_min_right=18	max_min_right_minus=16	max_min_right_plus=18	max_pos_hash_score=66	max_right=32	max_right_minus=32	max_right_plus=31	neg_log10_pos_hash_p_value=0.8	new_junction_coverage=0.71	new_junction_read_count=32	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=32.00	pos_hash_score=25	prediction=unknown	side_1_annotate_key=repeat	side_1_continuation=0	side_1_coverage=NA	side_1_gene_name=ldrD/yhjV	side_1_gene_position=intergenic (-171/-305)	side_1_gene_product=toxic polypeptide, small/predicted transporter	side_1_gene_strand=</>	side_1_locus_tag=ECB_03389/ECB_03390	side_1_overlap=0	side_1_possible_overlap_registers=NA	side_1_possible_overlap_registers_before_trimming=NA	side_1_read_count=NA	side_1_redundant=1	side_1_weighted_read_count=NA	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=38
+JC	625	.	REL606	3680780	1	REL606	666130	-1	0	alignment_overlap=0	coverage_minus=26	coverage_plus=22	flanking_left=36	flanking_right=36	frequency=8.618e-01	frequency_lower=7.624e-01	frequency_upper=9.303e-01	junction_effective_depth=56.03	junction_mixture_iterations=5	junction_possible_overlap_registers=33	junction_possible_overlap_registers_before_trimming=35	junction_tied_reads_ambiguous=9	junction_tied_reads_resolved=0	junction_tied_registers=1	key=REL606__3680780__1__REL606__3894996__-1__0____36__36__0__1	max_left=33	max_left_minus=33	max_left_plus=33	max_min_left=17	max_min_left_minus=17	max_min_left_plus=17	max_min_right=18	max_min_right_minus=18	max_min_right_plus=17	max_pos_hash_score=68	max_right=33	max_right_minus=32	max_right_plus=33	neg_log10_pos_hash_p_value=0.1	new_junction_coverage=0.97	new_junction_read_count=48	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=48.00	pos_hash_score=38	prediction=consensus	read_count_offset=3	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.25	side_1_gene_name=sgbE	side_1_gene_position=coding (239/696 nt)	side_1_gene_product=L-ribulose-5-phosphate 4-epimerase	side_1_gene_strand=>	side_1_locus_tag=ECB_03435	side_1_overlap=0	side_1_possible_overlap_registers=30	side_1_possible_overlap_registers_before_trimming=32	side_1_read_count=11	side_1_redundant=0	side_1_weighted_read_count=7.55	side_2_annotate_key=repeat	side_2_continuation=0	side_2_coverage=NA	side_2_gene_name=IS150	side_2_gene_position=noncoding (1443/1443 nt)	side_2_gene_product=repeat region	side_2_gene_strand=>	side_2_overlap=0	side_2_possible_overlap_registers=NA	side_2_possible_overlap_registers_before_trimming=NA	side_2_read_count=NA	side_2_redundant=1	side_2_weighted_read_count=NA	total_non_overlap_reads=48
 JC	626	.	REL606	3798826	-1	REL606	4038529	1	0	alignment_overlap=5	coverage_minus=7	coverage_plus=0	flanking_left=36	flanking_right=36	frequency=1.312e-01	frequency_lower=5.127e-02	frequency_upper=2.611e-01	junction_effective_depth=35.90	junction_mixture_iterations=5	junction_possible_overlap_registers=28	junction_possible_overlap_registers_before_trimming=30	key=REL606__3798826__-1__REL606__4038524__1__5____36__36__0__0	max_left=29	max_left_minus=29	max_left_plus=0	max_min_left=0	max_min_left_minus=0	max_min_left_plus=0	max_min_right=10	max_min_right_minus=10	max_min_right_plus=0	max_pos_hash_score=60	max_right=10	max_right_minus=10	max_right_plus=0	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.12	new_junction_read_count=5	new_junction_reference_weighted_read_count=0.42	new_junction_weighted_read_count=4.58	pos_hash_score=5	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.48	side_1_gene_name=yicL	side_1_gene_position=coding (647/924 nt)	side_1_gene_product=predicted inner membrane protein	side_1_gene_strand=>	side_1_locus_tag=ECB_03543	side_1_overlap=5	side_1_possible_overlap_registers=31	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=22	side_1_redundant=0	side_1_weighted_read_count=22.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.96	side_2_gene_name=bipA/yihL	side_2_gene_position=intergenic (+41/-176)	side_2_gene_product=GTP-binding protein/predicted DNA-binding transcriptional regulator	side_2_gene_strand=>/>	side_2_locus_tag=ECB_03756/ECB_03757	side_2_overlap=0	side_2_possible_overlap_registers=28	side_2_possible_overlap_registers_before_trimming=30	side_2_read_count=40	side_2_redundant=0	side_2_weighted_read_count=40.00	total_non_overlap_reads=7
 JC	627	.	REL606	3882308	1	REL606	4113980	1	0	alignment_overlap=7	coverage_minus=0	coverage_plus=5	flanking_left=36	flanking_right=36	frequency=8.333e-02	frequency_lower=2.006e-02	frequency_upper=2.143e-01	junction_effective_depth=31.00	junction_mixture_iterations=1	junction_possible_overlap_registers=22	junction_possible_overlap_registers_before_trimming=28	key=REL606__3882308__1__REL606__4113973__1__7____36__36__0__0	max_left=11	max_left_minus=0	max_left_plus=11	max_min_left=11	max_min_left_minus=0	max_min_left_plus=11	max_min_right=0	max_min_right_minus=0	max_min_right_plus=0	max_pos_hash_score=56	max_right=28	max_right_minus=0	max_right_plus=28	neg_log10_pos_hash_p_value=2.5	new_junction_coverage=0.06	new_junction_read_count=2	new_junction_reference_weighted_read_count=0.00	new_junction_weighted_read_count=2.00	pos_hash_score=5	prediction=polymorphism	reject=FREQUENCY_CUTOFF	side_1_annotate_key=gene	side_1_continuation=0	side_1_coverage=0.85	side_1_gene_name=atpB	side_1_gene_position=coding (110/816 nt)	side_1_gene_product=F0F1 ATP synthase subunit A	side_1_gene_strand=<	side_1_locus_tag=ECB_03622	side_1_overlap=7	side_1_possible_overlap_registers=33	side_1_possible_overlap_registers_before_trimming=35	side_1_read_count=42	side_1_redundant=0	side_1_weighted_read_count=42.00	side_2_annotate_key=gene	side_2_continuation=0	side_2_coverage=0.49	side_2_gene_name=katG	side_2_gene_position=coding (39/2181 nt)	side_2_gene_product=catalase/hydroperoxidase HPI(I)	side_2_gene_strand=>	side_2_locus_tag=ECB_03828	side_2_overlap=0	side_2_possible_overlap_registers=22	side_2_possible_overlap_registers_before_trimming=28	side_2_read_count=16	side_2_redundant=0	side_2_weighted_read_count=16.00	total_non_overlap_reads=5
 CN	628	.	REL606	547701	550300	0	gene_name=[nmpC]–[ybcU]	gene_product=[nmpC],ybcR,ybcS,ybcT,[ybcU]	locus_tag=[ECB_00503]–[ECB_00509]	redundant_before=800	relative_coverage=0	tile_size=100
@@ -650,7 +650,7 @@ CN	637	.	REL606	3517301	3625400	2	gene_name=[ggt]–[yhjQ]	gene_product=[ggt],yh
 CN	638	.	REL606	3895001	3901500	0	gene_name=rbsD–[yieO]	gene_product=rbsD,rbsA,rbsC,rbsB,rbsK,rbsR,[yieO]	locus_tag=[ECB_03634]–[ECB_03640]	redundant_before=1500	relative_coverage=0	tile_size=100
 CN	639	.	REL606	4289301	4333200	0	gene_name=[alsA]–[lysU]	gene_product=[alsA],alsB,rpiR,rpiB,yjdP,phnP,phnO,phnN,phnM,phnL,phnK,phnJ,phnI,phnH,phnG,phnF,phnE,phnD,phnC,phnB,phnA,yjdA,yjcZ,proP,basS,basR,yjdB,yjdE,adiY,adiA,melR,melA,melB,yjdF,fumB,dcuB,dcuR,dcuS,dcuS,yjdI,yjdJ,yjdK,[lysU]	locus_tag=[ECB_03959]–[ECB_04000]	relative_coverage=0	tile_size=100
 CN	640	.	REL606	4522401	4561300	0	gene_name=[fimB]–[hsdR]	gene_product=[fimB],fimE,fimA,fimI,fimC,fimD,fimF,fimG,fimH,gntP,uxuA,uxuB,uxuR,yjiC,yjiD,yjiE,iadA,yjiG,yjiH,kptA,yjiJ,yjiK,yjiL,yjiM,yjiN,yjiO,yjiPQ,insA-28,insB-28,yjiV,mcrC,mcrB,yjiW,hsdS,hsdM,[hsdR]	locus_tag=[ECB_04179]–[ECB_04216]	redundant_before=900	relative_coverage=0	tile_size=100
-UN	641	.	REL606	15419	16699
+UN	641	.	REL606	15413	16699
 UN	642	.	REL606	23317	24031
 UN	643	.	REL606	69442	69458
 UN	644	.	REL606	69460	69460
@@ -756,11 +756,11 @@ UN	743	.	REL606	587933	587933
 UN	744	.	REL606	587935	587936
 UN	745	.	REL606	587939	589523
 UN	746	.	REL606	589582	590296
-UN	747	.	REL606	590349	590437
-UN	748	.	REL606	590745	592025
+UN	747	.	REL606	590349	590445
+UN	748	.	REL606	590745	592027
 UN	749	.	REL606	619144	619858
 UN	750	.	REL606	634002	634715
-UN	751	.	REL606	664720	666100
+UN	751	.	REL606	664715	666102
 UN	752	.	REL606	678552	678552
 UN	753	.	REL606	678554	678569
 UN	754	.	REL606	678669	678682
@@ -850,7 +850,7 @@ UN	837	.	REL606	1425499	1425542
 UN	838	.	REL606	1425620	1425855
 UN	839	.	REL606	1425918	1425995
 UN	840	.	REL606	1426086	1426256
-UN	841	.	REL606	1442666	1443866
+UN	841	.	REL606	1442661	1443866
 UN	842	.	REL606	1451973	1451985
 UN	843	.	REL606	1451987	1452441
 UN	844	.	REL606	1452443	1452443
@@ -925,779 +925,780 @@ UN	912	.	REL606	1459381	1459501
 UN	913	.	REL606	1459505	1459505
 UN	914	.	REL606	1459518	1460136
 UN	915	.	REL606	1460139	1460156
-UN	916	.	REL606	1460165	1461377
-UN	917	.	REL606	1461379	1461379
-UN	918	.	REL606	1461381	1461390
-UN	919	.	REL606	1461393	1461394
-UN	920	.	REL606	1461411	1461411
-UN	921	.	REL606	1461413	1461413
-UN	922	.	REL606	1461417	1461418
-UN	923	.	REL606	1461420	1461420
-UN	924	.	REL606	1461423	1461425
-UN	925	.	REL606	1461430	1461431
-UN	926	.	REL606	1461435	1461435
-UN	927	.	REL606	1461437	1462123
-UN	928	.	REL606	1462125	1462319
-UN	929	.	REL606	1498104	1498395
-UN	930	.	REL606	1498397	1498440
-UN	931	.	REL606	1498447	1498540
-UN	932	.	REL606	1498598	1498779
-UN	933	.	REL606	1498838	1498864
-UN	934	.	REL606	1499032	1499284
-UN	935	.	REL606	1500305	1503143
-UN	936	.	REL606	1503203	1503709
-UN	937	.	REL606	1506267	1506360
-UN	938	.	REL606	1506528	1506528
-UN	939	.	REL606	1506530	1506530
-UN	940	.	REL606	1506532	1506793
-UN	941	.	REL606	1506840	1507007
-UN	942	.	REL606	1507110	1507110
-UN	943	.	REL606	1507113	1507113
-UN	944	.	REL606	1507116	1507116
-UN	945	.	REL606	1522164	1522174
-UN	946	.	REL606	1544698	1544785
-UN	947	.	REL606	1544852	1545053
-UN	948	.	REL606	1545117	1545264
-UN	949	.	REL606	1545388	1545671
-UN	950	.	REL606	1600412	1600580
-UN	951	.	REL606	1600673	1600750
-UN	952	.	REL606	1600808	1601052
-UN	953	.	REL606	1601125	1601174
-UN	954	.	REL606	1601226	1601302
-UN	955	.	REL606	1601304	1601304
-UN	956	.	REL606	1601308	1601308
-UN	957	.	REL606	1601352	1601352
-UN	958	.	REL606	1601355	1601355
-UN	959	.	REL606	1601357	1601357
-UN	960	.	REL606	1601360	1601365
-UN	961	.	REL606	1601427	1601482
-UN	962	.	REL606	1601542	1601774
-UN	963	.	REL606	1601836	1601844
-UN	964	.	REL606	1601904	1602103
-UN	965	.	REL606	1602105	1602105
-UN	966	.	REL606	1602612	1602682
-UN	967	.	REL606	1602739	1602739
-UN	968	.	REL606	1602741	1602803
-UN	969	.	REL606	1603249	1603262
-UN	970	.	REL606	1603391	1603414
-UN	971	.	REL606	1604663	1604687
-UN	972	.	REL606	1604749	1604759
-UN	973	.	REL606	1605109	1605131
-UN	974	.	REL606	1605499	1605862
-UN	975	.	REL606	1606631	1607888
-UN	976	.	REL606	1607938	1616696
-UN	977	.	REL606	1618038	1618056
-UN	978	.	REL606	1625859	1625860
-UN	979	.	REL606	1685887	1686065
-UN	980	.	REL606	1729055	1729448
-UN	981	.	REL606	1729450	1729809
-UN	982	.	REL606	1729818	1731496
-UN	983	.	REL606	1857089	1858377
-UN	984	.	REL606	1970065	1970081
-UN	985	.	REL606	1973298	1974012
-UN	986	.	REL606	1982556	1982598
-UN	987	.	REL606	1996052	1996078
-UN	988	.	REL606	1997875	1997899
-UN	989	.	REL606	2000268	2000310
-UN	990	.	REL606	2031769	2031774
-UN	991	.	REL606	2031838	2031861
-UN	992	.	REL606	2032304	2032338
-UN	993	.	REL606	2032508	2032515
-UN	994	.	REL606	2032619	2055975
-UN	995	.	REL606	2086104	2086115
-UN	996	.	REL606	2086538	2088425
-UN	997	.	REL606	2088458	2088458
-UN	998	.	REL606	2088460	2088872
-UN	999	.	REL606	2088883	2089077
-UN	1000	.	REL606	2089083	2089085
-UN	1001	.	REL606	2089087	2089293
-UN	1002	.	REL606	2089305	2089306
-UN	1003	.	REL606	2089312	2089312
-UN	1004	.	REL606	2089314	2089314
-UN	1005	.	REL606	2089317	2089373
-UN	1006	.	REL606	2089375	2089375
-UN	1007	.	REL606	2089377	2089377
-UN	1008	.	REL606	2089379	2089433
-UN	1009	.	REL606	2089435	2089436
-UN	1010	.	REL606	2089439	2089439
-UN	1011	.	REL606	2089442	2089449
-UN	1012	.	REL606	2089451	2089456
-UN	1013	.	REL606	2089461	2089461
-UN	1014	.	REL606	2089468	2089507
-UN	1015	.	REL606	2089539	2089796
-UN	1016	.	REL606	2089802	2089802
-UN	1017	.	REL606	2089808	2089893
-UN	1018	.	REL606	2089901	2089901
-UN	1019	.	REL606	2089906	2090218
-UN	1020	.	REL606	2090240	2091099
-UN	1021	.	REL606	2091102	2091149
-UN	1022	.	REL606	2091164	2091164
-UN	1023	.	REL606	2091167	2091168
-UN	1024	.	REL606	2091171	2091171
-UN	1025	.	REL606	2091179	2091181
-UN	1026	.	REL606	2091183	2091183
-UN	1027	.	REL606	2091187	2092111
-UN	1028	.	REL606	2092113	2092114
-UN	1029	.	REL606	2092119	2093727
-UN	1030	.	REL606	2093729	2093729
-UN	1031	.	REL606	2093731	2093733
-UN	1032	.	REL606	2093745	2093746
-UN	1033	.	REL606	2093748	2095141
-UN	1034	.	REL606	2095143	2095143
-UN	1035	.	REL606	2095145	2096351
-UN	1036	.	REL606	2096354	2096355
-UN	1037	.	REL606	2096358	2096358
-UN	1038	.	REL606	2096363	2096371
-UN	1039	.	REL606	2096376	2099081
-UN	1040	.	REL606	2099083	2099283
-UN	1041	.	REL606	2099285	2099286
-UN	1042	.	REL606	2099291	2099292
-UN	1043	.	REL606	2099294	2099760
-UN	1044	.	REL606	2099771	2100435
-UN	1045	.	REL606	2100446	2100446
-UN	1046	.	REL606	2100448	2100596
-UN	1047	.	REL606	2100598	2100605
-UN	1048	.	REL606	2100608	2100608
-UN	1049	.	REL606	2100614	2101479
-UN	1050	.	REL606	2101482	2101483
-UN	1051	.	REL606	2101487	2101488
-UN	1052	.	REL606	2101492	2101733
-UN	1053	.	REL606	2101737	2101741
-UN	1054	.	REL606	2101762	2102628
-UN	1055	.	REL606	2102634	2102634
-UN	1056	.	REL606	2102639	2102639
-UN	1057	.	REL606	2102658	2105303
-UN	1058	.	REL606	2105307	2105308
-UN	1059	.	REL606	2105312	2105527
-UN	1060	.	REL606	2105529	2105529
-UN	1061	.	REL606	2105531	2105531
-UN	1062	.	REL606	2105536	2105536
-UN	1063	.	REL606	2105539	2105540
-UN	1064	.	REL606	2105543	2105884
-UN	1065	.	REL606	2105886	2106572
-UN	1066	.	REL606	2106581	2106581
-UN	1067	.	REL606	2106583	2108255
-UN	1068	.	REL606	2108259	2108259
-UN	1069	.	REL606	2108269	2110080
-UN	1070	.	REL606	2110082	2110302
-UN	1071	.	REL606	2110304	2110304
-UN	1072	.	REL606	2110306	2110306
-UN	1073	.	REL606	2110308	2113189
-UN	1074	.	REL606	2113196	2113213
-UN	1075	.	REL606	2113216	2113316
-UN	1076	.	REL606	2113321	2114185
-UN	1077	.	REL606	2114189	2116987
-UN	1078	.	REL606	2116990	2118055
-UN	1079	.	REL606	2118058	2118062
-UN	1080	.	REL606	2118065	2118319
-UN	1081	.	REL606	2118321	2120165
-UN	1082	.	REL606	2120167	2120167
-UN	1083	.	REL606	2120173	2120186
-UN	1084	.	REL606	2120191	2120194
-UN	1085	.	REL606	2120196	2120207
-UN	1086	.	REL606	2120210	2120210
-UN	1087	.	REL606	2120216	2122425
-UN	1088	.	REL606	2128630	2129340
-UN	1089	.	REL606	2143095	2143801
-UN	1090	.	REL606	2180425	2180425
-UN	1091	.	REL606	2180427	2180469
-UN	1092	.	REL606	2180505	2180569
-UN	1093	.	REL606	2254477	2254638
-UN	1094	.	REL606	2254707	2255049
-UN	1095	.	REL606	2262767	2263481
-UN	1096	.	REL606	2407469	2408179
-UN	1097	.	REL606	2450942	2450963
-UN	1098	.	REL606	2451057	2451078
-UN	1099	.	REL606	2453835	2453853
-UN	1100	.	REL606	2453857	2453857
-UN	1101	.	REL606	2453953	2453979
-UN	1102	.	REL606	2454068	2454095
-UN	1103	.	REL606	2454156	2454214
-UN	1104	.	REL606	2488899	2488913
-UN	1105	.	REL606	2488995	2489013
-UN	1106	.	REL606	2583077	2583254
-UN	1107	.	REL606	2618055	2618752
-UN	1108	.	REL606	2647578	2652685
-UN	1109	.	REL606	2652746	2652806
-UN	1110	.	REL606	2652856	2652861
-UN	1111	.	REL606	2682634	2682701
-UN	1112	.	REL606	2682767	2683351
-UN	1113	.	REL606	2712662	2712698
-UN	1114	.	REL606	2712805	2712823
-UN	1115	.	REL606	2712939	2712973
-UN	1116	.	REL606	2713087	2713113
-UN	1117	.	REL606	2713222	2713236
-UN	1118	.	REL606	2713358	2713378
-UN	1119	.	REL606	2772877	2774166
-UN	1120	.	REL606	2774465	2775845
-UN	1121	.	REL606	2822214	2822928
-UN	1122	.	REL606	2842030	2842059
-UN	1123	.	REL606	2842126	2842168
-UN	1124	.	REL606	2842234	2842278
-UN	1125	.	REL606	2842281	2842281
-UN	1126	.	REL606	2882741	2883935
-UN	1127	.	REL606	2957049	2957086
-UN	1128	.	REL606	2989490	2989490
-UN	1129	.	REL606	2996033	2996077
-UN	1130	.	REL606	3010096	3010159
-UN	1131	.	REL606	3010161	3010162
-UN	1132	.	REL606	3010165	3010165
-UN	1133	.	REL606	3010221	3010227
-UN	1134	.	REL606	3011663	3011666
-UN	1135	.	REL606	3015774	3016300
-UN	1136	.	REL606	3016303	3016304
-UN	1137	.	REL606	3016307	3016506
-UN	1138	.	REL606	3016510	3016510
-UN	1139	.	REL606	3016516	3016516
-UN	1140	.	REL606	3016536	3018169
-UN	1141	.	REL606	3018171	3018176
-UN	1142	.	REL606	3018183	3018183
-UN	1143	.	REL606	3018187	3019749
-UN	1144	.	REL606	3019756	3019758
-UN	1145	.	REL606	3019760	3019760
-UN	1146	.	REL606	3019762	3021650
-UN	1147	.	REL606	3021652	3021652
-UN	1148	.	REL606	3021655	3028162
-UN	1149	.	REL606	3028165	3028391
-UN	1150	.	REL606	3028393	3028393
-UN	1151	.	REL606	3028412	3029908
-UN	1152	.	REL606	3029910	3029914
-UN	1153	.	REL606	3029917	3029918
-UN	1154	.	REL606	3029920	3029928
-UN	1155	.	REL606	3029931	3030074
-UN	1156	.	REL606	3030077	3030431
-UN	1157	.	REL606	3030434	3030616
-UN	1158	.	REL606	3030620	3032279
-UN	1159	.	REL606	3032281	3032281
-UN	1160	.	REL606	3032283	3032624
-UN	1161	.	REL606	3032627	3032627
-UN	1162	.	REL606	3032642	3032642
-UN	1163	.	REL606	3032647	3032647
-UN	1164	.	REL606	3032655	3035095
-UN	1165	.	REL606	3035097	3035121
-UN	1166	.	REL606	3080180	3080205
-UN	1167	.	REL606	3080269	3080286
-UN	1168	.	REL606	3164276	3164285
-UN	1169	.	REL606	3172662	3172663
-UN	1170	.	REL606	3253473	3253473
-UN	1171	.	REL606	3253476	3253495
-UN	1172	.	REL606	3260565	3260570
-UN	1173	.	REL606	3265703	3265704
-UN	1174	.	REL606	3320082	3320130
-UN	1175	.	REL606	3320181	3320227
-UN	1176	.	REL606	3351176	3351206
-UN	1177	.	REL606	3351348	3351391
-UN	1178	.	REL606	3351577	3351577
-UN	1179	.	REL606	3351579	3351635
-UN	1180	.	REL606	3351699	3354258
-UN	1181	.	REL606	3354319	3356870
-UN	1182	.	REL606	3398098	3398250
-UN	1183	.	REL606	3398315	3398718
-UN	1184	.	REL606	3398785	3398920
-UN	1185	.	REL606	3398983	3398993
-UN	1186	.	REL606	3399059	3399068
-UN	1187	.	REL606	3399070	3399071
-UN	1188	.	REL606	3433489	3434203
-UN	1189	.	REL606	3546377	3546377
-UN	1190	.	REL606	3549938	3553517
-UN	1191	.	REL606	3554591	3554601
-UN	1192	.	REL606	3554851	3554855
-UN	1193	.	REL606	3554986	3555017
-UN	1194	.	REL606	3555075	3555087
-UN	1195	.	REL606	3555153	3555168
-UN	1196	.	REL606	3555216	3555496
-UN	1197	.	REL606	3555530	3555625
-UN	1198	.	REL606	3555688	3555705
-UN	1199	.	REL606	3555774	3555806
-UN	1200	.	REL606	3555870	3555909
-UN	1201	.	REL606	3556000	3556049
-UN	1202	.	REL606	3556071	3556071
-UN	1203	.	REL606	3556130	3556133
-UN	1204	.	REL606	3570568	3570568
-UN	1205	.	REL606	3595771	3595859
-UN	1206	.	REL606	3595927	3596126
-UN	1207	.	REL606	3596192	3596340
-UN	1208	.	REL606	3596463	3596745
-UN	1209	.	REL606	3629439	3629456
-UN	1210	.	REL606	3629458	3629458
-UN	1211	.	REL606	3629460	3629460
-UN	1212	.	REL606	3629517	3629533
-UN	1213	.	REL606	3629676	3629748
-UN	1214	.	REL606	3629837	3629878
-UN	1215	.	REL606	3630028	3630046
-UN	1216	.	REL606	3630157	3630181
-UN	1217	.	REL606	3630320	3630363
-UN	1218	.	REL606	3630406	3630422
-UN	1219	.	REL606	3630477	3630528
-UN	1220	.	REL606	3630649	3630716
-UN	1221	.	REL606	3638846	3638899
-UN	1222	.	REL606	3639014	3639060
-UN	1223	.	REL606	3651125	3652503
-UN	1224	.	REL606	3697110	3698259
-UN	1225	.	REL606	3698428	3699231
-UN	1226	.	REL606	3699311	3699312
-UN	1227	.	REL606	3699314	3699315
-UN	1228	.	REL606	3699317	3699343
-UN	1229	.	REL606	3699467	3699501
-UN	1230	.	REL606	3699563	3699730
-UN	1231	.	REL606	3699931	3700071
-UN	1232	.	REL606	3700111	3700559
-UN	1233	.	REL606	3701038	3701057
-UN	1234	.	REL606	3701302	3701311
-UN	1235	.	REL606	3701943	3701988
-UN	1236	.	REL606	3702046	3702132
-UN	1237	.	REL606	3702242	3702245
-UN	1238	.	REL606	3741225	3742142
-UN	1239	.	REL606	3794898	3794959
-UN	1240	.	REL606	3795023	3795029
-UN	1241	.	REL606	3893583	3894962
-UN	1242	.	REL606	3894997	3901456
-UN	1243	.	REL606	3903318	3903438
-UN	1244	.	REL606	3903490	3908723
-UN	1245	.	REL606	3944436	3944470
-UN	1246	.	REL606	3949731	3949769
-UN	1247	.	REL606	3965062	3965077
-UN	1248	.	REL606	3966766	3966766
-UN	1249	.	REL606	3966768	3966783
-UN	1250	.	REL606	4013566	4013613
-UN	1251	.	REL606	4013662	4015569
-UN	1252	.	REL606	4015629	4017330
-UN	1253	.	REL606	4017399	4017582
-UN	1254	.	REL606	4017654	4017990
-UN	1255	.	REL606	4018137	4018137
-UN	1256	.	REL606	4018139	4019111
-UN	1257	.	REL606	4063346	4063354
-UN	1258	.	REL606	4146189	4146257
-UN	1259	.	REL606	4146283	4148075
-UN	1260	.	REL606	4148135	4148216
-UN	1261	.	REL606	4148277	4148318
-UN	1262	.	REL606	4148424	4148771
-UN	1263	.	REL606	4148803	4150108
-UN	1264	.	REL606	4150110	4150110
-UN	1265	.	REL606	4150173	4151553
-UN	1266	.	REL606	4155721	4155731
-UN	1267	.	REL606	4155796	4155806
-UN	1268	.	REL606	4155869	4156004
-UN	1269	.	REL606	4156063	4156476
-UN	1270	.	REL606	4156541	4156691
-UN	1271	.	REL606	4187455	4192813
-UN	1272	.	REL606	4192937	4192976
-UN	1273	.	REL606	4193052	4193058
-UN	1274	.	REL606	4197910	4197936
-UN	1275	.	REL606	4198008	4198031
-UN	1276	.	REL606	4198033	4198033
-UN	1277	.	REL606	4274797	4274960
-UN	1278	.	REL606	4275023	4275186
-UN	1279	.	REL606	4289283	4289382
-UN	1280	.	REL606	4289384	4289384
-UN	1281	.	REL606	4289386	4289469
-UN	1282	.	REL606	4289474	4289474
-UN	1283	.	REL606	4289482	4291305
-UN	1284	.	REL606	4291308	4291456
-UN	1285	.	REL606	4291464	4291517
-UN	1286	.	REL606	4291521	4291758
-UN	1287	.	REL606	4291769	4292280
-UN	1288	.	REL606	4292283	4292283
-UN	1289	.	REL606	4292285	4292295
-UN	1290	.	REL606	4292303	4292303
-UN	1291	.	REL606	4292305	4292435
-UN	1292	.	REL606	4292439	4292561
-UN	1293	.	REL606	4292566	4292575
-UN	1294	.	REL606	4292596	4292811
-UN	1295	.	REL606	4292841	4293830
-UN	1296	.	REL606	4293838	4293838
-UN	1297	.	REL606	4293840	4293840
-UN	1298	.	REL606	4293843	4293859
-UN	1299	.	REL606	4293861	4294141
-UN	1300	.	REL606	4294145	4294375
-UN	1301	.	REL606	4294377	4294378
-UN	1302	.	REL606	4294408	4294408
-UN	1303	.	REL606	4294410	4295190
-UN	1304	.	REL606	4295202	4295203
-UN	1305	.	REL606	4295207	4295214
-UN	1306	.	REL606	4295220	4295221
-UN	1307	.	REL606	4295223	4295224
-UN	1308	.	REL606	4295228	4295228
-UN	1309	.	REL606	4295234	4295234
-UN	1310	.	REL606	4295236	4295236
-UN	1311	.	REL606	4295238	4295239
-UN	1312	.	REL606	4295241	4295241
-UN	1313	.	REL606	4295244	4295653
-UN	1314	.	REL606	4295655	4296149
-UN	1315	.	REL606	4296152	4296155
-UN	1316	.	REL606	4296160	4296160
-UN	1317	.	REL606	4296162	4296162
-UN	1318	.	REL606	4296165	4296350
-UN	1319	.	REL606	4296358	4296358
-UN	1320	.	REL606	4296366	4296366
-UN	1321	.	REL606	4296371	4296378
-UN	1322	.	REL606	4296382	4296468
-UN	1323	.	REL606	4296472	4296477
-UN	1324	.	REL606	4296511	4296615
-UN	1325	.	REL606	4296617	4296622
-UN	1326	.	REL606	4296626	4296626
-UN	1327	.	REL606	4296633	4296704
-UN	1328	.	REL606	4296707	4296707
-UN	1329	.	REL606	4296709	4296895
-UN	1330	.	REL606	4296898	4296898
-UN	1331	.	REL606	4296929	4297015
-UN	1332	.	REL606	4297018	4297028
-UN	1333	.	REL606	4297030	4297030
-UN	1334	.	REL606	4297035	4297228
-UN	1335	.	REL606	4297232	4297711
-UN	1336	.	REL606	4297713	4297713
-UN	1337	.	REL606	4297716	4297716
-UN	1338	.	REL606	4297718	4297718
-UN	1339	.	REL606	4297720	4298063
-UN	1340	.	REL606	4298068	4298118
-UN	1341	.	REL606	4298121	4298121
-UN	1342	.	REL606	4298125	4298126
-UN	1343	.	REL606	4298128	4298129
-UN	1344	.	REL606	4298138	4298139
-UN	1345	.	REL606	4298141	4298141
-UN	1346	.	REL606	4298144	4298659
-UN	1347	.	REL606	4298668	4298668
-UN	1348	.	REL606	4298672	4298678
-UN	1349	.	REL606	4298681	4298835
-UN	1350	.	REL606	4298851	4298851
-UN	1351	.	REL606	4298863	4298900
-UN	1352	.	REL606	4298904	4298904
-UN	1353	.	REL606	4298908	4298908
-UN	1354	.	REL606	4298910	4298910
-UN	1355	.	REL606	4298914	4298914
-UN	1356	.	REL606	4298925	4298945
-UN	1357	.	REL606	4298948	4299105
-UN	1358	.	REL606	4299108	4299109
-UN	1359	.	REL606	4299116	4299116
-UN	1360	.	REL606	4299118	4299119
-UN	1361	.	REL606	4299121	4299122
-UN	1362	.	REL606	4299125	4299310
-UN	1363	.	REL606	4299313	4299319
-UN	1364	.	REL606	4299326	4299326
-UN	1365	.	REL606	4299333	4299588
-UN	1366	.	REL606	4299590	4299831
-UN	1367	.	REL606	4299833	4300160
-UN	1368	.	REL606	4300166	4300169
-UN	1369	.	REL606	4300174	4300360
-UN	1370	.	REL606	4300382	4300802
-UN	1371	.	REL606	4300808	4300808
-UN	1372	.	REL606	4300811	4301228
-UN	1373	.	REL606	4301232	4301232
-UN	1374	.	REL606	4301235	4301236
-UN	1375	.	REL606	4301240	4301240
-UN	1376	.	REL606	4301244	4301250
-UN	1377	.	REL606	4301252	4301253
-UN	1378	.	REL606	4301256	4301758
-UN	1379	.	REL606	4301760	4302102
-UN	1380	.	REL606	4302105	4302239
-UN	1381	.	REL606	4302245	4302307
-UN	1382	.	REL606	4302313	4302634
-UN	1383	.	REL606	4302643	4302803
-UN	1384	.	REL606	4302816	4302816
-UN	1385	.	REL606	4302821	4302822
-UN	1386	.	REL606	4302826	4302826
-UN	1387	.	REL606	4302841	4302883
-UN	1388	.	REL606	4302889	4302889
-UN	1389	.	REL606	4302895	4302913
-UN	1390	.	REL606	4302937	4302941
-UN	1391	.	REL606	4302943	4302943
-UN	1392	.	REL606	4302948	4303206
-UN	1393	.	REL606	4303208	4303213
-UN	1394	.	REL606	4303236	4303345
-UN	1395	.	REL606	4303355	4303355
-UN	1396	.	REL606	4303359	4303360
-UN	1397	.	REL606	4303391	4303420
-UN	1398	.	REL606	4303422	4303487
-UN	1399	.	REL606	4303513	4303601
-UN	1400	.	REL606	4303604	4303645
-UN	1401	.	REL606	4303651	4303651
-UN	1402	.	REL606	4303653	4303654
-UN	1403	.	REL606	4303696	4303697
-UN	1404	.	REL606	4303705	4303706
-UN	1405	.	REL606	4303708	4303946
-UN	1406	.	REL606	4303954	4304138
-UN	1407	.	REL606	4304140	4304141
-UN	1408	.	REL606	4304143	4304290
-UN	1409	.	REL606	4304303	4304342
-UN	1410	.	REL606	4304348	4304422
-UN	1411	.	REL606	4304427	4305060
-UN	1412	.	REL606	4305062	4307291
-UN	1413	.	REL606	4307293	4307293
-UN	1414	.	REL606	4307295	4307295
-UN	1415	.	REL606	4307301	4307301
-UN	1416	.	REL606	4307307	4307308
-UN	1417	.	REL606	4307319	4309098
-UN	1418	.	REL606	4309109	4309730
-UN	1419	.	REL606	4309733	4309805
-UN	1420	.	REL606	4309818	4309826
-UN	1421	.	REL606	4309832	4309832
-UN	1422	.	REL606	4309840	4309841
-UN	1423	.	REL606	4309843	4309844
-UN	1424	.	REL606	4309850	4309851
-UN	1425	.	REL606	4309853	4309853
-UN	1426	.	REL606	4309855	4310281
-UN	1427	.	REL606	4310284	4311297
-UN	1428	.	REL606	4311311	4311311
-UN	1429	.	REL606	4311313	4311313
-UN	1430	.	REL606	4311316	4311316
-UN	1431	.	REL606	4311318	4311370
-UN	1432	.	REL606	4311372	4311745
-UN	1433	.	REL606	4311749	4311749
-UN	1434	.	REL606	4311760	4311760
-UN	1435	.	REL606	4311762	4311766
-UN	1436	.	REL606	4311769	4312028
-UN	1437	.	REL606	4312044	4313172
-UN	1438	.	REL606	4313174	4313176
-UN	1439	.	REL606	4313178	4313210
-UN	1440	.	REL606	4313234	4313312
-UN	1441	.	REL606	4313314	4313903
-UN	1442	.	REL606	4313919	4314938
-UN	1443	.	REL606	4314943	4314943
-UN	1444	.	REL606	4314948	4314948
-UN	1445	.	REL606	4314954	4314954
-UN	1446	.	REL606	4314991	4315051
-UN	1447	.	REL606	4315053	4315053
-UN	1448	.	REL606	4315055	4315057
-UN	1449	.	REL606	4315059	4315276
-UN	1450	.	REL606	4315283	4315283
-UN	1451	.	REL606	4315306	4315557
-UN	1452	.	REL606	4315559	4315561
-UN	1453	.	REL606	4315567	4315567
-UN	1454	.	REL606	4315570	4315648
-UN	1455	.	REL606	4315654	4315970
-UN	1456	.	REL606	4315972	4315972
-UN	1457	.	REL606	4315983	4315983
-UN	1458	.	REL606	4315995	4315995
-UN	1459	.	REL606	4316001	4316050
-UN	1460	.	REL606	4316058	4316058
-UN	1461	.	REL606	4316061	4316063
-UN	1462	.	REL606	4316066	4316066
-UN	1463	.	REL606	4316074	4316074
-UN	1464	.	REL606	4316076	4316077
-UN	1465	.	REL606	4316079	4316079
-UN	1466	.	REL606	4316084	4316349
-UN	1467	.	REL606	4316379	4316379
-UN	1468	.	REL606	4316381	4316381
-UN	1469	.	REL606	4316383	4317145
-UN	1470	.	REL606	4317147	4317147
-UN	1471	.	REL606	4317152	4317169
-UN	1472	.	REL606	4317178	4317188
-UN	1473	.	REL606	4317192	4317192
-UN	1474	.	REL606	4317196	4317196
-UN	1475	.	REL606	4317202	4317202
-UN	1476	.	REL606	4317205	4317366
-UN	1477	.	REL606	4317368	4317742
-UN	1478	.	REL606	4317753	4317753
-UN	1479	.	REL606	4317756	4317765
-UN	1480	.	REL606	4317771	4317840
-UN	1481	.	REL606	4317842	4317842
-UN	1482	.	REL606	4317848	4318014
-UN	1483	.	REL606	4318016	4318017
-UN	1484	.	REL606	4318020	4318020
-UN	1485	.	REL606	4318041	4318171
-UN	1486	.	REL606	4318174	4318175
-UN	1487	.	REL606	4318181	4318193
-UN	1488	.	REL606	4318198	4318198
-UN	1489	.	REL606	4318202	4318904
-UN	1490	.	REL606	4318916	4318916
-UN	1491	.	REL606	4318935	4318980
-UN	1492	.	REL606	4318982	4319135
-UN	1493	.	REL606	4319141	4319986
-UN	1494	.	REL606	4319990	4319990
-UN	1495	.	REL606	4319992	4319992
-UN	1496	.	REL606	4319996	4319996
-UN	1497	.	REL606	4320010	4320010
-UN	1498	.	REL606	4320013	4320015
-UN	1499	.	REL606	4320018	4320059
-UN	1500	.	REL606	4320063	4320064
-UN	1501	.	REL606	4320089	4321079
-UN	1502	.	REL606	4321100	4321103
-UN	1503	.	REL606	4321108	4321184
-UN	1504	.	REL606	4321186	4321196
-UN	1505	.	REL606	4321201	4321627
-UN	1506	.	REL606	4321635	4321635
-UN	1507	.	REL606	4321640	4321640
-UN	1508	.	REL606	4321668	4321809
-UN	1509	.	REL606	4321820	4321820
-UN	1510	.	REL606	4321841	4321910
-UN	1511	.	REL606	4321912	4321913
-UN	1512	.	REL606	4321915	4321915
-UN	1513	.	REL606	4321917	4321917
-UN	1514	.	REL606	4321925	4321925
-UN	1515	.	REL606	4321927	4321935
-UN	1516	.	REL606	4321937	4322497
-UN	1517	.	REL606	4322499	4323021
-UN	1518	.	REL606	4323024	4323024
-UN	1519	.	REL606	4323028	4323028
-UN	1520	.	REL606	4323031	4323031
-UN	1521	.	REL606	4323033	4323535
-UN	1522	.	REL606	4323537	4323542
-UN	1523	.	REL606	4323568	4323568
-UN	1524	.	REL606	4323572	4323669
-UN	1525	.	REL606	4323671	4323671
-UN	1526	.	REL606	4323674	4323702
-UN	1527	.	REL606	4323704	4323706
-UN	1528	.	REL606	4323714	4323716
-UN	1529	.	REL606	4323719	4323723
-UN	1530	.	REL606	4323734	4324017
-UN	1531	.	REL606	4324034	4324965
-UN	1532	.	REL606	4324994	4325005
-UN	1533	.	REL606	4325039	4325042
-UN	1534	.	REL606	4325051	4325057
-UN	1535	.	REL606	4325060	4325063
-UN	1536	.	REL606	4325070	4325075
-UN	1537	.	REL606	4325077	4325152
-UN	1538	.	REL606	4325160	4325162
-UN	1539	.	REL606	4325164	4325164
-UN	1540	.	REL606	4325169	4325231
-UN	1541	.	REL606	4325233	4325233
-UN	1542	.	REL606	4325244	4325247
-UN	1543	.	REL606	4325265	4325316
-UN	1544	.	REL606	4325318	4325362
-UN	1545	.	REL606	4325364	4325372
-UN	1546	.	REL606	4325376	4325376
-UN	1547	.	REL606	4325378	4325379
-UN	1548	.	REL606	4325381	4325722
-UN	1549	.	REL606	4325725	4325725
-UN	1550	.	REL606	4325727	4325727
-UN	1551	.	REL606	4325730	4325784
-UN	1552	.	REL606	4325789	4325789
-UN	1553	.	REL606	4325797	4325797
-UN	1554	.	REL606	4325808	4325875
-UN	1555	.	REL606	4325877	4325947
-UN	1556	.	REL606	4325949	4326046
-UN	1557	.	REL606	4326050	4326050
-UN	1558	.	REL606	4326053	4326154
-UN	1559	.	REL606	4326165	4326242
-UN	1560	.	REL606	4326254	4326258
-UN	1561	.	REL606	4326260	4326260
-UN	1562	.	REL606	4326266	4326530
-UN	1563	.	REL606	4326557	4326557
-UN	1564	.	REL606	4326563	4327199
-UN	1565	.	REL606	4327201	4327201
-UN	1566	.	REL606	4327229	4328149
-UN	1567	.	REL606	4328153	4328154
-UN	1568	.	REL606	4328156	4328165
-UN	1569	.	REL606	4328168	4328546
-UN	1570	.	REL606	4328548	4328553
-UN	1571	.	REL606	4328555	4328740
-UN	1572	.	REL606	4328742	4328742
-UN	1573	.	REL606	4328745	4328751
-UN	1574	.	REL606	4328754	4328754
-UN	1575	.	REL606	4328756	4328763
-UN	1576	.	REL606	4328769	4329368
-UN	1577	.	REL606	4329374	4329374
-UN	1578	.	REL606	4329377	4329377
-UN	1579	.	REL606	4329379	4329723
-UN	1580	.	REL606	4329729	4329924
-UN	1581	.	REL606	4329926	4329926
-UN	1582	.	REL606	4329928	4330349
-UN	1583	.	REL606	4330352	4330627
-UN	1584	.	REL606	4330653	4330654
-UN	1585	.	REL606	4330656	4331491
-UN	1586	.	REL606	4331495	4331558
-UN	1587	.	REL606	4331570	4332344
-UN	1588	.	REL606	4332346	4332346
-UN	1589	.	REL606	4332352	4332353
-UN	1590	.	REL606	4332355	4332355
-UN	1591	.	REL606	4332366	4332367
-UN	1592	.	REL606	4332369	4332371
-UN	1593	.	REL606	4332373	4332824
-UN	1594	.	REL606	4332833	4333226
-UN	1595	.	REL606	4341295	4341334
-UN	1596	.	REL606	4370546	4370546
-UN	1597	.	REL606	4370548	4370569
-UN	1598	.	REL606	4370646	4370683
-UN	1599	.	REL606	4370753	4370785
-UN	1600	.	REL606	4370787	4370787
-UN	1601	.	REL606	4489490	4489850
-UN	1602	.	REL606	4494060	4494420
-UN	1603	.	REL606	4504374	4504378
-UN	1604	.	REL606	4505369	4506079
-UN	1605	.	REL606	4521604	4526346
-UN	1606	.	REL606	4526348	4526355
-UN	1607	.	REL606	4526357	4527353
-UN	1608	.	REL606	4527357	4529524
-UN	1609	.	REL606	4529533	4529533
-UN	1610	.	REL606	4529539	4530279
-UN	1611	.	REL606	4530289	4530289
-UN	1612	.	REL606	4530293	4532394
-UN	1613	.	REL606	4532397	4532397
-UN	1614	.	REL606	4532402	4532404
-UN	1615	.	REL606	4532414	4532414
-UN	1616	.	REL606	4532416	4532417
-UN	1617	.	REL606	4532421	4533032
-UN	1618	.	REL606	4533034	4533224
-UN	1619	.	REL606	4533226	4533226
-UN	1620	.	REL606	4533232	4533232
-UN	1621	.	REL606	4533236	4533241
-UN	1622	.	REL606	4533244	4533326
-UN	1623	.	REL606	4533332	4533353
-UN	1624	.	REL606	4533355	4534409
-UN	1625	.	REL606	4534414	4534887
-UN	1626	.	REL606	4534900	4534900
-UN	1627	.	REL606	4534902	4535071
-UN	1628	.	REL606	4535074	4535074
-UN	1629	.	REL606	4535076	4535076
-UN	1630	.	REL606	4535079	4536038
-UN	1631	.	REL606	4536043	4536043
-UN	1632	.	REL606	4536045	4536045
-UN	1633	.	REL606	4536049	4536049
-UN	1634	.	REL606	4536053	4536492
-UN	1635	.	REL606	4536498	4538128
-UN	1636	.	REL606	4538131	4538131
-UN	1637	.	REL606	4538133	4538671
-UN	1638	.	REL606	4538676	4538676
-UN	1639	.	REL606	4538685	4538690
-UN	1640	.	REL606	4538694	4538967
-UN	1641	.	REL606	4538971	4538971
-UN	1642	.	REL606	4538977	4538980
-UN	1643	.	REL606	4538984	4538984
-UN	1644	.	REL606	4538986	4539356
-UN	1645	.	REL606	4539358	4539366
-UN	1646	.	REL606	4539368	4539371
-UN	1647	.	REL606	4539374	4539375
-UN	1648	.	REL606	4539377	4539379
-UN	1649	.	REL606	4539382	4539382
-UN	1650	.	REL606	4539385	4539385
-UN	1651	.	REL606	4539389	4539486
-UN	1652	.	REL606	4539507	4542206
-UN	1653	.	REL606	4542211	4542211
-UN	1654	.	REL606	4542228	4542907
-UN	1655	.	REL606	4542912	4542912
-UN	1656	.	REL606	4542915	4542915
-UN	1657	.	REL606	4542918	4544713
-UN	1658	.	REL606	4544719	4544728
-UN	1659	.	REL606	4544730	4547208
-UN	1660	.	REL606	4547210	4547211
-UN	1661	.	REL606	4547215	4547215
-UN	1662	.	REL606	4547217	4547217
-UN	1663	.	REL606	4547228	4547230
-UN	1664	.	REL606	4547232	4547232
-UN	1665	.	REL606	4547237	4547237
-UN	1666	.	REL606	4547239	4548180
-UN	1667	.	REL606	4548191	4549537
-UN	1668	.	REL606	4549543	4549548
-UN	1669	.	REL606	4549550	4549556
-UN	1670	.	REL606	4549559	4549559
-UN	1671	.	REL606	4549561	4549561
-UN	1672	.	REL606	4549563	4549563
-UN	1673	.	REL606	4549565	4553560
-UN	1674	.	REL606	4553568	4553577
-UN	1675	.	REL606	4553588	4553625
-UN	1676	.	REL606	4553627	4553627
-UN	1677	.	REL606	4553631	4553633
-UN	1678	.	REL606	4553635	4554082
-UN	1679	.	REL606	4554085	4554085
-UN	1680	.	REL606	4554088	4557676
-UN	1681	.	REL606	4557678	4558342
-UN	1682	.	REL606	4558355	4560484
-UN	1683	.	REL606	4560493	4560493
-UN	1684	.	REL606	4560496	4560496
-UN	1685	.	REL606	4560503	4561147
-UN	1686	.	REL606	4561162	4561171
-UN	1687	.	REL606	4561178	4561282
-UN	1688	.	REL606	4595344	4595369
-UN	1689	.	REL606	4595570	4595607
-UN	1690	.	REL606	4603522	4603523
-UN	1691	.	REL606	4603612	4603624
+UN	916	.	REL606	1460162	1460162
+UN	917	.	REL606	1460165	1461377
+UN	918	.	REL606	1461379	1461379
+UN	919	.	REL606	1461381	1461390
+UN	920	.	REL606	1461393	1461394
+UN	921	.	REL606	1461411	1461411
+UN	922	.	REL606	1461413	1461413
+UN	923	.	REL606	1461417	1461418
+UN	924	.	REL606	1461420	1461420
+UN	925	.	REL606	1461423	1461425
+UN	926	.	REL606	1461430	1461431
+UN	927	.	REL606	1461435	1461435
+UN	928	.	REL606	1461437	1462123
+UN	929	.	REL606	1462125	1462319
+UN	930	.	REL606	1498104	1498395
+UN	931	.	REL606	1498397	1498440
+UN	932	.	REL606	1498447	1498540
+UN	933	.	REL606	1498598	1498779
+UN	934	.	REL606	1498838	1498864
+UN	935	.	REL606	1499032	1499284
+UN	936	.	REL606	1500305	1503143
+UN	937	.	REL606	1503203	1503709
+UN	938	.	REL606	1506267	1506360
+UN	939	.	REL606	1506528	1506528
+UN	940	.	REL606	1506530	1506530
+UN	941	.	REL606	1506532	1506793
+UN	942	.	REL606	1506840	1507007
+UN	943	.	REL606	1507110	1507110
+UN	944	.	REL606	1507113	1507113
+UN	945	.	REL606	1507116	1507116
+UN	946	.	REL606	1522164	1522174
+UN	947	.	REL606	1544698	1544785
+UN	948	.	REL606	1544852	1545053
+UN	949	.	REL606	1545117	1545264
+UN	950	.	REL606	1545388	1545671
+UN	951	.	REL606	1600412	1600580
+UN	952	.	REL606	1600673	1600750
+UN	953	.	REL606	1600808	1601052
+UN	954	.	REL606	1601125	1601174
+UN	955	.	REL606	1601226	1601302
+UN	956	.	REL606	1601304	1601304
+UN	957	.	REL606	1601308	1601308
+UN	958	.	REL606	1601352	1601352
+UN	959	.	REL606	1601355	1601355
+UN	960	.	REL606	1601357	1601357
+UN	961	.	REL606	1601360	1601365
+UN	962	.	REL606	1601427	1601482
+UN	963	.	REL606	1601542	1601774
+UN	964	.	REL606	1601836	1601844
+UN	965	.	REL606	1601904	1602103
+UN	966	.	REL606	1602105	1602105
+UN	967	.	REL606	1602612	1602682
+UN	968	.	REL606	1602739	1602739
+UN	969	.	REL606	1602741	1602803
+UN	970	.	REL606	1603249	1603262
+UN	971	.	REL606	1603391	1603414
+UN	972	.	REL606	1604663	1604687
+UN	973	.	REL606	1604749	1604759
+UN	974	.	REL606	1605109	1605131
+UN	975	.	REL606	1605499	1605862
+UN	976	.	REL606	1606631	1607888
+UN	977	.	REL606	1607938	1616696
+UN	978	.	REL606	1618038	1618056
+UN	979	.	REL606	1625859	1625860
+UN	980	.	REL606	1685887	1686065
+UN	981	.	REL606	1729055	1729448
+UN	982	.	REL606	1729450	1729809
+UN	983	.	REL606	1729818	1731496
+UN	984	.	REL606	1857089	1858377
+UN	985	.	REL606	1970065	1970081
+UN	986	.	REL606	1973298	1974012
+UN	987	.	REL606	1982556	1982598
+UN	988	.	REL606	1996052	1996078
+UN	989	.	REL606	1997875	1997899
+UN	990	.	REL606	2000268	2000310
+UN	991	.	REL606	2031769	2031774
+UN	992	.	REL606	2031838	2031861
+UN	993	.	REL606	2032304	2032338
+UN	994	.	REL606	2032508	2032515
+UN	995	.	REL606	2032619	2055975
+UN	996	.	REL606	2086104	2086115
+UN	997	.	REL606	2086538	2088425
+UN	998	.	REL606	2088458	2088458
+UN	999	.	REL606	2088460	2088872
+UN	1000	.	REL606	2088883	2089077
+UN	1001	.	REL606	2089083	2089085
+UN	1002	.	REL606	2089087	2089293
+UN	1003	.	REL606	2089305	2089306
+UN	1004	.	REL606	2089312	2089312
+UN	1005	.	REL606	2089314	2089314
+UN	1006	.	REL606	2089317	2089373
+UN	1007	.	REL606	2089375	2089375
+UN	1008	.	REL606	2089377	2089377
+UN	1009	.	REL606	2089379	2089433
+UN	1010	.	REL606	2089435	2089436
+UN	1011	.	REL606	2089439	2089439
+UN	1012	.	REL606	2089442	2089449
+UN	1013	.	REL606	2089451	2089456
+UN	1014	.	REL606	2089461	2089461
+UN	1015	.	REL606	2089468	2089507
+UN	1016	.	REL606	2089539	2089796
+UN	1017	.	REL606	2089802	2089802
+UN	1018	.	REL606	2089808	2089893
+UN	1019	.	REL606	2089901	2089901
+UN	1020	.	REL606	2089906	2090218
+UN	1021	.	REL606	2090240	2091099
+UN	1022	.	REL606	2091102	2091149
+UN	1023	.	REL606	2091164	2091164
+UN	1024	.	REL606	2091167	2091168
+UN	1025	.	REL606	2091171	2091171
+UN	1026	.	REL606	2091179	2091181
+UN	1027	.	REL606	2091183	2091183
+UN	1028	.	REL606	2091187	2092111
+UN	1029	.	REL606	2092113	2092114
+UN	1030	.	REL606	2092119	2093727
+UN	1031	.	REL606	2093729	2093729
+UN	1032	.	REL606	2093731	2093733
+UN	1033	.	REL606	2093745	2093746
+UN	1034	.	REL606	2093748	2095141
+UN	1035	.	REL606	2095143	2095143
+UN	1036	.	REL606	2095145	2096351
+UN	1037	.	REL606	2096354	2096355
+UN	1038	.	REL606	2096358	2096358
+UN	1039	.	REL606	2096363	2096371
+UN	1040	.	REL606	2096376	2099081
+UN	1041	.	REL606	2099083	2099283
+UN	1042	.	REL606	2099285	2099286
+UN	1043	.	REL606	2099291	2099292
+UN	1044	.	REL606	2099294	2099760
+UN	1045	.	REL606	2099771	2100435
+UN	1046	.	REL606	2100446	2100446
+UN	1047	.	REL606	2100448	2100596
+UN	1048	.	REL606	2100598	2100605
+UN	1049	.	REL606	2100608	2100608
+UN	1050	.	REL606	2100614	2101479
+UN	1051	.	REL606	2101482	2101483
+UN	1052	.	REL606	2101487	2101488
+UN	1053	.	REL606	2101492	2101733
+UN	1054	.	REL606	2101737	2101741
+UN	1055	.	REL606	2101762	2102628
+UN	1056	.	REL606	2102634	2102634
+UN	1057	.	REL606	2102639	2102639
+UN	1058	.	REL606	2102658	2105303
+UN	1059	.	REL606	2105307	2105308
+UN	1060	.	REL606	2105312	2105527
+UN	1061	.	REL606	2105529	2105529
+UN	1062	.	REL606	2105531	2105531
+UN	1063	.	REL606	2105536	2105536
+UN	1064	.	REL606	2105539	2105540
+UN	1065	.	REL606	2105543	2105884
+UN	1066	.	REL606	2105886	2106572
+UN	1067	.	REL606	2106581	2106581
+UN	1068	.	REL606	2106583	2108255
+UN	1069	.	REL606	2108259	2108259
+UN	1070	.	REL606	2108269	2110080
+UN	1071	.	REL606	2110082	2110302
+UN	1072	.	REL606	2110304	2110304
+UN	1073	.	REL606	2110306	2110306
+UN	1074	.	REL606	2110308	2113189
+UN	1075	.	REL606	2113196	2113213
+UN	1076	.	REL606	2113216	2113316
+UN	1077	.	REL606	2113321	2114185
+UN	1078	.	REL606	2114189	2116987
+UN	1079	.	REL606	2116990	2118055
+UN	1080	.	REL606	2118058	2118062
+UN	1081	.	REL606	2118065	2118319
+UN	1082	.	REL606	2118321	2120165
+UN	1083	.	REL606	2120167	2120167
+UN	1084	.	REL606	2120173	2120186
+UN	1085	.	REL606	2120191	2120194
+UN	1086	.	REL606	2120196	2120207
+UN	1087	.	REL606	2120210	2120210
+UN	1088	.	REL606	2120216	2122425
+UN	1089	.	REL606	2128626	2129340
+UN	1090	.	REL606	2143095	2143801
+UN	1091	.	REL606	2180425	2180425
+UN	1092	.	REL606	2180427	2180469
+UN	1093	.	REL606	2180505	2180569
+UN	1094	.	REL606	2254477	2254638
+UN	1095	.	REL606	2254707	2255049
+UN	1096	.	REL606	2262767	2263481
+UN	1097	.	REL606	2407469	2408179
+UN	1098	.	REL606	2450942	2450963
+UN	1099	.	REL606	2451057	2451078
+UN	1100	.	REL606	2453835	2453853
+UN	1101	.	REL606	2453857	2453857
+UN	1102	.	REL606	2453953	2453979
+UN	1103	.	REL606	2454068	2454095
+UN	1104	.	REL606	2454156	2454214
+UN	1105	.	REL606	2488899	2488913
+UN	1106	.	REL606	2488995	2489013
+UN	1107	.	REL606	2583077	2583254
+UN	1108	.	REL606	2618055	2618752
+UN	1109	.	REL606	2647578	2652685
+UN	1110	.	REL606	2652746	2652806
+UN	1111	.	REL606	2652856	2652861
+UN	1112	.	REL606	2682634	2682701
+UN	1113	.	REL606	2682767	2683351
+UN	1114	.	REL606	2712662	2712698
+UN	1115	.	REL606	2712805	2712823
+UN	1116	.	REL606	2712939	2712973
+UN	1117	.	REL606	2713087	2713113
+UN	1118	.	REL606	2713222	2713236
+UN	1119	.	REL606	2713358	2713378
+UN	1120	.	REL606	2772877	2774166
+UN	1121	.	REL606	2774463	2775849
+UN	1122	.	REL606	2822214	2822928
+UN	1123	.	REL606	2842030	2842059
+UN	1124	.	REL606	2842126	2842168
+UN	1125	.	REL606	2842234	2842278
+UN	1126	.	REL606	2842281	2842281
+UN	1127	.	REL606	2882741	2883937
+UN	1128	.	REL606	2957049	2957086
+UN	1129	.	REL606	2989490	2989490
+UN	1130	.	REL606	2996033	2996077
+UN	1131	.	REL606	3010096	3010159
+UN	1132	.	REL606	3010161	3010162
+UN	1133	.	REL606	3010165	3010165
+UN	1134	.	REL606	3010221	3010227
+UN	1135	.	REL606	3011663	3011666
+UN	1136	.	REL606	3015774	3016300
+UN	1137	.	REL606	3016303	3016304
+UN	1138	.	REL606	3016307	3016506
+UN	1139	.	REL606	3016510	3016510
+UN	1140	.	REL606	3016516	3016516
+UN	1141	.	REL606	3016536	3018169
+UN	1142	.	REL606	3018171	3018176
+UN	1143	.	REL606	3018183	3018183
+UN	1144	.	REL606	3018187	3019749
+UN	1145	.	REL606	3019756	3019758
+UN	1146	.	REL606	3019760	3019760
+UN	1147	.	REL606	3019762	3021650
+UN	1148	.	REL606	3021652	3021652
+UN	1149	.	REL606	3021655	3028162
+UN	1150	.	REL606	3028165	3028391
+UN	1151	.	REL606	3028393	3028393
+UN	1152	.	REL606	3028412	3029908
+UN	1153	.	REL606	3029910	3029914
+UN	1154	.	REL606	3029917	3029918
+UN	1155	.	REL606	3029920	3029928
+UN	1156	.	REL606	3029931	3030074
+UN	1157	.	REL606	3030077	3030431
+UN	1158	.	REL606	3030434	3030616
+UN	1159	.	REL606	3030620	3032279
+UN	1160	.	REL606	3032281	3032281
+UN	1161	.	REL606	3032283	3032624
+UN	1162	.	REL606	3032627	3032627
+UN	1163	.	REL606	3032642	3032642
+UN	1164	.	REL606	3032647	3032647
+UN	1165	.	REL606	3032655	3035095
+UN	1166	.	REL606	3035097	3035121
+UN	1167	.	REL606	3080180	3080205
+UN	1168	.	REL606	3080269	3080286
+UN	1169	.	REL606	3164276	3164285
+UN	1170	.	REL606	3172662	3172663
+UN	1171	.	REL606	3253473	3253473
+UN	1172	.	REL606	3253476	3253495
+UN	1173	.	REL606	3260565	3260570
+UN	1174	.	REL606	3265703	3265704
+UN	1175	.	REL606	3320082	3320130
+UN	1176	.	REL606	3320181	3320227
+UN	1177	.	REL606	3351176	3351206
+UN	1178	.	REL606	3351348	3351391
+UN	1179	.	REL606	3351577	3351577
+UN	1180	.	REL606	3351579	3351635
+UN	1181	.	REL606	3351699	3354258
+UN	1182	.	REL606	3354319	3356870
+UN	1183	.	REL606	3398098	3398250
+UN	1184	.	REL606	3398315	3398718
+UN	1185	.	REL606	3398785	3398920
+UN	1186	.	REL606	3398983	3398993
+UN	1187	.	REL606	3399059	3399068
+UN	1188	.	REL606	3399070	3399071
+UN	1189	.	REL606	3433489	3434203
+UN	1190	.	REL606	3546377	3546377
+UN	1191	.	REL606	3549938	3553517
+UN	1192	.	REL606	3554591	3554601
+UN	1193	.	REL606	3554851	3554855
+UN	1194	.	REL606	3554986	3555017
+UN	1195	.	REL606	3555075	3555087
+UN	1196	.	REL606	3555153	3555168
+UN	1197	.	REL606	3555216	3555496
+UN	1198	.	REL606	3555530	3555625
+UN	1199	.	REL606	3555688	3555705
+UN	1200	.	REL606	3555774	3555806
+UN	1201	.	REL606	3555870	3555909
+UN	1202	.	REL606	3556000	3556049
+UN	1203	.	REL606	3556071	3556071
+UN	1204	.	REL606	3556130	3556133
+UN	1205	.	REL606	3570568	3570568
+UN	1206	.	REL606	3595771	3595859
+UN	1207	.	REL606	3595927	3596126
+UN	1208	.	REL606	3596192	3596340
+UN	1209	.	REL606	3596463	3596745
+UN	1210	.	REL606	3629439	3629456
+UN	1211	.	REL606	3629458	3629458
+UN	1212	.	REL606	3629460	3629460
+UN	1213	.	REL606	3629517	3629533
+UN	1214	.	REL606	3629676	3629748
+UN	1215	.	REL606	3629837	3629878
+UN	1216	.	REL606	3630028	3630046
+UN	1217	.	REL606	3630157	3630181
+UN	1218	.	REL606	3630320	3630363
+UN	1219	.	REL606	3630406	3630422
+UN	1220	.	REL606	3630477	3630528
+UN	1221	.	REL606	3630649	3630716
+UN	1222	.	REL606	3638846	3638899
+UN	1223	.	REL606	3639014	3639060
+UN	1224	.	REL606	3651118	3652505
+UN	1225	.	REL606	3697110	3698259
+UN	1226	.	REL606	3698428	3699231
+UN	1227	.	REL606	3699311	3699312
+UN	1228	.	REL606	3699314	3699315
+UN	1229	.	REL606	3699317	3699343
+UN	1230	.	REL606	3699467	3699501
+UN	1231	.	REL606	3699563	3699730
+UN	1232	.	REL606	3699931	3700071
+UN	1233	.	REL606	3700111	3700559
+UN	1234	.	REL606	3701038	3701057
+UN	1235	.	REL606	3701302	3701311
+UN	1236	.	REL606	3701943	3701988
+UN	1237	.	REL606	3702046	3702132
+UN	1238	.	REL606	3702242	3702245
+UN	1239	.	REL606	3741225	3742142
+UN	1240	.	REL606	3794898	3794959
+UN	1241	.	REL606	3795023	3795029
+UN	1242	.	REL606	3893575	3893575
+UN	1243	.	REL606	3893583	3901456
+UN	1244	.	REL606	3903318	3903438
+UN	1245	.	REL606	3903490	3908723
+UN	1246	.	REL606	3944436	3944470
+UN	1247	.	REL606	3949731	3949769
+UN	1248	.	REL606	3965062	3965077
+UN	1249	.	REL606	3966766	3966766
+UN	1250	.	REL606	3966768	3966783
+UN	1251	.	REL606	4013566	4013613
+UN	1252	.	REL606	4013662	4015569
+UN	1253	.	REL606	4015629	4017330
+UN	1254	.	REL606	4017399	4017582
+UN	1255	.	REL606	4017654	4017990
+UN	1256	.	REL606	4018137	4018137
+UN	1257	.	REL606	4018139	4019111
+UN	1258	.	REL606	4063346	4063354
+UN	1259	.	REL606	4146189	4146257
+UN	1260	.	REL606	4146283	4148075
+UN	1261	.	REL606	4148135	4148216
+UN	1262	.	REL606	4148277	4148318
+UN	1263	.	REL606	4148424	4148771
+UN	1264	.	REL606	4148803	4150108
+UN	1265	.	REL606	4150110	4150110
+UN	1266	.	REL606	4150173	4151553
+UN	1267	.	REL606	4155721	4155731
+UN	1268	.	REL606	4155796	4155806
+UN	1269	.	REL606	4155869	4156004
+UN	1270	.	REL606	4156063	4156476
+UN	1271	.	REL606	4156541	4156691
+UN	1272	.	REL606	4187455	4192813
+UN	1273	.	REL606	4192937	4192976
+UN	1274	.	REL606	4193052	4193058
+UN	1275	.	REL606	4197910	4197936
+UN	1276	.	REL606	4198008	4198031
+UN	1277	.	REL606	4198033	4198033
+UN	1278	.	REL606	4274797	4274960
+UN	1279	.	REL606	4275023	4275186
+UN	1280	.	REL606	4289283	4289382
+UN	1281	.	REL606	4289384	4289384
+UN	1282	.	REL606	4289386	4289469
+UN	1283	.	REL606	4289474	4289474
+UN	1284	.	REL606	4289482	4291305
+UN	1285	.	REL606	4291308	4291456
+UN	1286	.	REL606	4291464	4291517
+UN	1287	.	REL606	4291521	4291758
+UN	1288	.	REL606	4291769	4292280
+UN	1289	.	REL606	4292283	4292283
+UN	1290	.	REL606	4292285	4292295
+UN	1291	.	REL606	4292303	4292303
+UN	1292	.	REL606	4292305	4292435
+UN	1293	.	REL606	4292439	4292561
+UN	1294	.	REL606	4292566	4292575
+UN	1295	.	REL606	4292596	4292811
+UN	1296	.	REL606	4292841	4293830
+UN	1297	.	REL606	4293838	4293838
+UN	1298	.	REL606	4293840	4293840
+UN	1299	.	REL606	4293843	4293859
+UN	1300	.	REL606	4293861	4294141
+UN	1301	.	REL606	4294145	4294375
+UN	1302	.	REL606	4294377	4294378
+UN	1303	.	REL606	4294408	4294408
+UN	1304	.	REL606	4294410	4295190
+UN	1305	.	REL606	4295202	4295203
+UN	1306	.	REL606	4295207	4295214
+UN	1307	.	REL606	4295220	4295221
+UN	1308	.	REL606	4295223	4295224
+UN	1309	.	REL606	4295228	4295228
+UN	1310	.	REL606	4295234	4295234
+UN	1311	.	REL606	4295236	4295236
+UN	1312	.	REL606	4295238	4295239
+UN	1313	.	REL606	4295241	4295241
+UN	1314	.	REL606	4295244	4295653
+UN	1315	.	REL606	4295655	4296149
+UN	1316	.	REL606	4296152	4296155
+UN	1317	.	REL606	4296160	4296160
+UN	1318	.	REL606	4296162	4296162
+UN	1319	.	REL606	4296165	4296350
+UN	1320	.	REL606	4296358	4296358
+UN	1321	.	REL606	4296366	4296366
+UN	1322	.	REL606	4296371	4296378
+UN	1323	.	REL606	4296382	4296468
+UN	1324	.	REL606	4296472	4296477
+UN	1325	.	REL606	4296511	4296615
+UN	1326	.	REL606	4296617	4296622
+UN	1327	.	REL606	4296626	4296626
+UN	1328	.	REL606	4296633	4296704
+UN	1329	.	REL606	4296707	4296707
+UN	1330	.	REL606	4296709	4296895
+UN	1331	.	REL606	4296898	4296898
+UN	1332	.	REL606	4296929	4297015
+UN	1333	.	REL606	4297018	4297028
+UN	1334	.	REL606	4297030	4297030
+UN	1335	.	REL606	4297035	4297228
+UN	1336	.	REL606	4297232	4297711
+UN	1337	.	REL606	4297713	4297713
+UN	1338	.	REL606	4297716	4297716
+UN	1339	.	REL606	4297718	4297718
+UN	1340	.	REL606	4297720	4298063
+UN	1341	.	REL606	4298068	4298118
+UN	1342	.	REL606	4298121	4298121
+UN	1343	.	REL606	4298125	4298126
+UN	1344	.	REL606	4298128	4298129
+UN	1345	.	REL606	4298138	4298139
+UN	1346	.	REL606	4298141	4298141
+UN	1347	.	REL606	4298144	4298659
+UN	1348	.	REL606	4298668	4298668
+UN	1349	.	REL606	4298672	4298678
+UN	1350	.	REL606	4298681	4298835
+UN	1351	.	REL606	4298851	4298851
+UN	1352	.	REL606	4298863	4298900
+UN	1353	.	REL606	4298904	4298904
+UN	1354	.	REL606	4298908	4298908
+UN	1355	.	REL606	4298910	4298910
+UN	1356	.	REL606	4298914	4298914
+UN	1357	.	REL606	4298925	4298945
+UN	1358	.	REL606	4298948	4299105
+UN	1359	.	REL606	4299108	4299109
+UN	1360	.	REL606	4299116	4299116
+UN	1361	.	REL606	4299118	4299119
+UN	1362	.	REL606	4299121	4299122
+UN	1363	.	REL606	4299125	4299310
+UN	1364	.	REL606	4299313	4299319
+UN	1365	.	REL606	4299326	4299326
+UN	1366	.	REL606	4299333	4299588
+UN	1367	.	REL606	4299590	4299831
+UN	1368	.	REL606	4299833	4300160
+UN	1369	.	REL606	4300166	4300169
+UN	1370	.	REL606	4300174	4300360
+UN	1371	.	REL606	4300382	4300802
+UN	1372	.	REL606	4300808	4300808
+UN	1373	.	REL606	4300811	4301228
+UN	1374	.	REL606	4301232	4301232
+UN	1375	.	REL606	4301235	4301236
+UN	1376	.	REL606	4301240	4301240
+UN	1377	.	REL606	4301244	4301250
+UN	1378	.	REL606	4301252	4301253
+UN	1379	.	REL606	4301256	4301758
+UN	1380	.	REL606	4301760	4302102
+UN	1381	.	REL606	4302105	4302239
+UN	1382	.	REL606	4302245	4302307
+UN	1383	.	REL606	4302313	4302634
+UN	1384	.	REL606	4302643	4302803
+UN	1385	.	REL606	4302816	4302816
+UN	1386	.	REL606	4302821	4302822
+UN	1387	.	REL606	4302826	4302826
+UN	1388	.	REL606	4302841	4302883
+UN	1389	.	REL606	4302889	4302889
+UN	1390	.	REL606	4302895	4302913
+UN	1391	.	REL606	4302937	4302941
+UN	1392	.	REL606	4302943	4302943
+UN	1393	.	REL606	4302948	4303206
+UN	1394	.	REL606	4303208	4303213
+UN	1395	.	REL606	4303236	4303345
+UN	1396	.	REL606	4303355	4303355
+UN	1397	.	REL606	4303359	4303360
+UN	1398	.	REL606	4303391	4303420
+UN	1399	.	REL606	4303422	4303487
+UN	1400	.	REL606	4303513	4303601
+UN	1401	.	REL606	4303604	4303645
+UN	1402	.	REL606	4303651	4303651
+UN	1403	.	REL606	4303653	4303654
+UN	1404	.	REL606	4303696	4303697
+UN	1405	.	REL606	4303705	4303706
+UN	1406	.	REL606	4303708	4303946
+UN	1407	.	REL606	4303954	4304138
+UN	1408	.	REL606	4304140	4304141
+UN	1409	.	REL606	4304143	4304290
+UN	1410	.	REL606	4304303	4304342
+UN	1411	.	REL606	4304348	4304422
+UN	1412	.	REL606	4304427	4305060
+UN	1413	.	REL606	4305062	4307291
+UN	1414	.	REL606	4307293	4307293
+UN	1415	.	REL606	4307295	4307295
+UN	1416	.	REL606	4307301	4307301
+UN	1417	.	REL606	4307307	4307308
+UN	1418	.	REL606	4307319	4309098
+UN	1419	.	REL606	4309109	4309730
+UN	1420	.	REL606	4309733	4309805
+UN	1421	.	REL606	4309818	4309826
+UN	1422	.	REL606	4309832	4309832
+UN	1423	.	REL606	4309840	4309841
+UN	1424	.	REL606	4309843	4309844
+UN	1425	.	REL606	4309850	4309851
+UN	1426	.	REL606	4309853	4309853
+UN	1427	.	REL606	4309855	4310281
+UN	1428	.	REL606	4310284	4311297
+UN	1429	.	REL606	4311311	4311311
+UN	1430	.	REL606	4311313	4311313
+UN	1431	.	REL606	4311316	4311316
+UN	1432	.	REL606	4311318	4311370
+UN	1433	.	REL606	4311372	4311745
+UN	1434	.	REL606	4311749	4311749
+UN	1435	.	REL606	4311760	4311760
+UN	1436	.	REL606	4311762	4311766
+UN	1437	.	REL606	4311769	4312028
+UN	1438	.	REL606	4312044	4313172
+UN	1439	.	REL606	4313174	4313176
+UN	1440	.	REL606	4313178	4313210
+UN	1441	.	REL606	4313234	4313312
+UN	1442	.	REL606	4313314	4313903
+UN	1443	.	REL606	4313919	4314938
+UN	1444	.	REL606	4314943	4314943
+UN	1445	.	REL606	4314948	4314948
+UN	1446	.	REL606	4314954	4314954
+UN	1447	.	REL606	4314991	4315051
+UN	1448	.	REL606	4315053	4315053
+UN	1449	.	REL606	4315055	4315057
+UN	1450	.	REL606	4315059	4315276
+UN	1451	.	REL606	4315283	4315283
+UN	1452	.	REL606	4315306	4315557
+UN	1453	.	REL606	4315559	4315561
+UN	1454	.	REL606	4315567	4315567
+UN	1455	.	REL606	4315570	4315648
+UN	1456	.	REL606	4315654	4315970
+UN	1457	.	REL606	4315972	4315972
+UN	1458	.	REL606	4315983	4315983
+UN	1459	.	REL606	4315995	4315995
+UN	1460	.	REL606	4316001	4316050
+UN	1461	.	REL606	4316058	4316058
+UN	1462	.	REL606	4316061	4316063
+UN	1463	.	REL606	4316066	4316066
+UN	1464	.	REL606	4316074	4316074
+UN	1465	.	REL606	4316076	4316077
+UN	1466	.	REL606	4316079	4316079
+UN	1467	.	REL606	4316084	4316349
+UN	1468	.	REL606	4316379	4316379
+UN	1469	.	REL606	4316381	4316381
+UN	1470	.	REL606	4316383	4317145
+UN	1471	.	REL606	4317147	4317147
+UN	1472	.	REL606	4317152	4317169
+UN	1473	.	REL606	4317178	4317188
+UN	1474	.	REL606	4317192	4317192
+UN	1475	.	REL606	4317196	4317196
+UN	1476	.	REL606	4317202	4317202
+UN	1477	.	REL606	4317205	4317366
+UN	1478	.	REL606	4317368	4317742
+UN	1479	.	REL606	4317753	4317753
+UN	1480	.	REL606	4317756	4317765
+UN	1481	.	REL606	4317771	4317840
+UN	1482	.	REL606	4317842	4317842
+UN	1483	.	REL606	4317848	4318014
+UN	1484	.	REL606	4318016	4318017
+UN	1485	.	REL606	4318020	4318020
+UN	1486	.	REL606	4318041	4318171
+UN	1487	.	REL606	4318174	4318175
+UN	1488	.	REL606	4318181	4318193
+UN	1489	.	REL606	4318198	4318198
+UN	1490	.	REL606	4318202	4318904
+UN	1491	.	REL606	4318916	4318916
+UN	1492	.	REL606	4318935	4318980
+UN	1493	.	REL606	4318982	4319135
+UN	1494	.	REL606	4319141	4319986
+UN	1495	.	REL606	4319990	4319990
+UN	1496	.	REL606	4319992	4319992
+UN	1497	.	REL606	4319996	4319996
+UN	1498	.	REL606	4320010	4320010
+UN	1499	.	REL606	4320013	4320015
+UN	1500	.	REL606	4320018	4320059
+UN	1501	.	REL606	4320063	4320064
+UN	1502	.	REL606	4320089	4321079
+UN	1503	.	REL606	4321100	4321103
+UN	1504	.	REL606	4321108	4321184
+UN	1505	.	REL606	4321186	4321196
+UN	1506	.	REL606	4321201	4321627
+UN	1507	.	REL606	4321635	4321635
+UN	1508	.	REL606	4321640	4321640
+UN	1509	.	REL606	4321668	4321809
+UN	1510	.	REL606	4321820	4321820
+UN	1511	.	REL606	4321841	4321910
+UN	1512	.	REL606	4321912	4321913
+UN	1513	.	REL606	4321915	4321915
+UN	1514	.	REL606	4321917	4321917
+UN	1515	.	REL606	4321925	4321925
+UN	1516	.	REL606	4321927	4321935
+UN	1517	.	REL606	4321937	4322497
+UN	1518	.	REL606	4322499	4323021
+UN	1519	.	REL606	4323024	4323024
+UN	1520	.	REL606	4323028	4323028
+UN	1521	.	REL606	4323031	4323031
+UN	1522	.	REL606	4323033	4323535
+UN	1523	.	REL606	4323537	4323542
+UN	1524	.	REL606	4323568	4323568
+UN	1525	.	REL606	4323572	4323669
+UN	1526	.	REL606	4323671	4323671
+UN	1527	.	REL606	4323674	4323702
+UN	1528	.	REL606	4323704	4323706
+UN	1529	.	REL606	4323714	4323716
+UN	1530	.	REL606	4323719	4323723
+UN	1531	.	REL606	4323734	4324017
+UN	1532	.	REL606	4324034	4324965
+UN	1533	.	REL606	4324994	4325005
+UN	1534	.	REL606	4325039	4325042
+UN	1535	.	REL606	4325051	4325057
+UN	1536	.	REL606	4325060	4325063
+UN	1537	.	REL606	4325070	4325075
+UN	1538	.	REL606	4325077	4325152
+UN	1539	.	REL606	4325160	4325162
+UN	1540	.	REL606	4325164	4325164
+UN	1541	.	REL606	4325169	4325231
+UN	1542	.	REL606	4325233	4325233
+UN	1543	.	REL606	4325244	4325247
+UN	1544	.	REL606	4325265	4325316
+UN	1545	.	REL606	4325318	4325362
+UN	1546	.	REL606	4325364	4325372
+UN	1547	.	REL606	4325376	4325376
+UN	1548	.	REL606	4325378	4325379
+UN	1549	.	REL606	4325381	4325722
+UN	1550	.	REL606	4325725	4325725
+UN	1551	.	REL606	4325727	4325727
+UN	1552	.	REL606	4325730	4325784
+UN	1553	.	REL606	4325789	4325789
+UN	1554	.	REL606	4325797	4325797
+UN	1555	.	REL606	4325808	4325875
+UN	1556	.	REL606	4325877	4325947
+UN	1557	.	REL606	4325949	4326046
+UN	1558	.	REL606	4326050	4326050
+UN	1559	.	REL606	4326053	4326154
+UN	1560	.	REL606	4326165	4326242
+UN	1561	.	REL606	4326254	4326258
+UN	1562	.	REL606	4326260	4326260
+UN	1563	.	REL606	4326266	4326530
+UN	1564	.	REL606	4326557	4326557
+UN	1565	.	REL606	4326563	4327199
+UN	1566	.	REL606	4327201	4327201
+UN	1567	.	REL606	4327229	4328149
+UN	1568	.	REL606	4328153	4328154
+UN	1569	.	REL606	4328156	4328165
+UN	1570	.	REL606	4328168	4328546
+UN	1571	.	REL606	4328548	4328553
+UN	1572	.	REL606	4328555	4328740
+UN	1573	.	REL606	4328742	4328742
+UN	1574	.	REL606	4328745	4328751
+UN	1575	.	REL606	4328754	4328754
+UN	1576	.	REL606	4328756	4328763
+UN	1577	.	REL606	4328769	4329368
+UN	1578	.	REL606	4329374	4329374
+UN	1579	.	REL606	4329377	4329377
+UN	1580	.	REL606	4329379	4329723
+UN	1581	.	REL606	4329729	4329924
+UN	1582	.	REL606	4329926	4329926
+UN	1583	.	REL606	4329928	4330349
+UN	1584	.	REL606	4330352	4330627
+UN	1585	.	REL606	4330653	4330654
+UN	1586	.	REL606	4330656	4331491
+UN	1587	.	REL606	4331495	4331558
+UN	1588	.	REL606	4331570	4332344
+UN	1589	.	REL606	4332346	4332346
+UN	1590	.	REL606	4332352	4332353
+UN	1591	.	REL606	4332355	4332355
+UN	1592	.	REL606	4332366	4332367
+UN	1593	.	REL606	4332369	4332371
+UN	1594	.	REL606	4332373	4332824
+UN	1595	.	REL606	4332833	4333226
+UN	1596	.	REL606	4341295	4341334
+UN	1597	.	REL606	4370546	4370546
+UN	1598	.	REL606	4370548	4370569
+UN	1599	.	REL606	4370646	4370683
+UN	1600	.	REL606	4370753	4370785
+UN	1601	.	REL606	4370787	4370787
+UN	1602	.	REL606	4489490	4489850
+UN	1603	.	REL606	4494060	4494420
+UN	1604	.	REL606	4504374	4504378
+UN	1605	.	REL606	4505369	4506079
+UN	1606	.	REL606	4521598	4526346
+UN	1607	.	REL606	4526348	4526355
+UN	1608	.	REL606	4526357	4527353
+UN	1609	.	REL606	4527357	4529524
+UN	1610	.	REL606	4529533	4529533
+UN	1611	.	REL606	4529539	4530279
+UN	1612	.	REL606	4530289	4530289
+UN	1613	.	REL606	4530293	4532394
+UN	1614	.	REL606	4532397	4532397
+UN	1615	.	REL606	4532402	4532404
+UN	1616	.	REL606	4532414	4532414
+UN	1617	.	REL606	4532416	4532417
+UN	1618	.	REL606	4532421	4533032
+UN	1619	.	REL606	4533034	4533224
+UN	1620	.	REL606	4533226	4533226
+UN	1621	.	REL606	4533232	4533232
+UN	1622	.	REL606	4533236	4533241
+UN	1623	.	REL606	4533244	4533326
+UN	1624	.	REL606	4533332	4533353
+UN	1625	.	REL606	4533355	4534409
+UN	1626	.	REL606	4534414	4534887
+UN	1627	.	REL606	4534900	4534900
+UN	1628	.	REL606	4534902	4535071
+UN	1629	.	REL606	4535074	4535074
+UN	1630	.	REL606	4535076	4535076
+UN	1631	.	REL606	4535079	4536038
+UN	1632	.	REL606	4536043	4536043
+UN	1633	.	REL606	4536045	4536045
+UN	1634	.	REL606	4536049	4536049
+UN	1635	.	REL606	4536053	4536492
+UN	1636	.	REL606	4536498	4538128
+UN	1637	.	REL606	4538131	4538131
+UN	1638	.	REL606	4538133	4538671
+UN	1639	.	REL606	4538676	4538676
+UN	1640	.	REL606	4538685	4538690
+UN	1641	.	REL606	4538694	4538967
+UN	1642	.	REL606	4538971	4538971
+UN	1643	.	REL606	4538977	4538980
+UN	1644	.	REL606	4538984	4538984
+UN	1645	.	REL606	4538986	4539356
+UN	1646	.	REL606	4539358	4539366
+UN	1647	.	REL606	4539368	4539371
+UN	1648	.	REL606	4539374	4539375
+UN	1649	.	REL606	4539377	4539379
+UN	1650	.	REL606	4539382	4539382
+UN	1651	.	REL606	4539385	4539385
+UN	1652	.	REL606	4539389	4539486
+UN	1653	.	REL606	4539507	4542206
+UN	1654	.	REL606	4542211	4542211
+UN	1655	.	REL606	4542228	4542907
+UN	1656	.	REL606	4542912	4542912
+UN	1657	.	REL606	4542915	4542915
+UN	1658	.	REL606	4542918	4544713
+UN	1659	.	REL606	4544719	4544728
+UN	1660	.	REL606	4544730	4547208
+UN	1661	.	REL606	4547210	4547211
+UN	1662	.	REL606	4547215	4547215
+UN	1663	.	REL606	4547217	4547217
+UN	1664	.	REL606	4547228	4547230
+UN	1665	.	REL606	4547232	4547232
+UN	1666	.	REL606	4547237	4547237
+UN	1667	.	REL606	4547239	4548180
+UN	1668	.	REL606	4548191	4549537
+UN	1669	.	REL606	4549543	4549548
+UN	1670	.	REL606	4549550	4549556
+UN	1671	.	REL606	4549559	4549559
+UN	1672	.	REL606	4549561	4549561
+UN	1673	.	REL606	4549563	4549563
+UN	1674	.	REL606	4549565	4553560
+UN	1675	.	REL606	4553568	4553577
+UN	1676	.	REL606	4553588	4553625
+UN	1677	.	REL606	4553627	4553627
+UN	1678	.	REL606	4553631	4553633
+UN	1679	.	REL606	4553635	4554082
+UN	1680	.	REL606	4554085	4554085
+UN	1681	.	REL606	4554088	4557676
+UN	1682	.	REL606	4557678	4558342
+UN	1683	.	REL606	4558355	4560484
+UN	1684	.	REL606	4560493	4560493
+UN	1685	.	REL606	4560496	4560496
+UN	1686	.	REL606	4560503	4561147
+UN	1687	.	REL606	4561162	4561171
+UN	1688	.	REL606	4561178	4561282
+UN	1689	.	REL606	4595344	4595369
+UN	1690	.	REL606	4595570	4595607
+UN	1691	.	REL606	4603522	4603523
+UN	1692	.	REL606	4603612	4603624

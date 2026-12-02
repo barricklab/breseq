@@ -28,11 +28,55 @@
 #include "calculate_trims.h"
 #include "candidate_junctions.h"
 #include "pileup_base.h"
+#include "kmer_index.h"
+
+#include <mutex>
 
 
 using namespace std;
 
 namespace breseq {
+
+  // The registers of a candidate junction where every read would TIE with the reference.
+  //
+  // A register is a start position of a hypothetical gapless read of the average length on the
+  // junction sequence, among those that span its breakpoint window. A read routes to a junction
+  // only when its junction alignment scores strictly better than its best reference alignment
+  // (mapping_quality_difference > 0); a tie goes to the reference. So where the read-length window
+  // of the junction sequence also occurs exactly, on either strand, somewhere in the reference --
+  // a copy of what flanks the breakpoint elsewhere in the genome -- no read can ever be counted for
+  // the junction, and expecting reads there makes the junction look skewed and rare. These are
+  // the registers to leave out of max_pos_hash_score and junction_possible_overlap_registers.
+  //
+  // A window across a circular origin cannot tie: bowtie2 aligns to a linear index, so the
+  // reference is not wrapped.
+  class JunctionTiedRegisters {
+  public:
+    // Index the reference, and load the candidate junction sequences. Inactive (nothing is ever
+    // tied) if either file is missing.
+    void build(const string& reference_fasta_file_name, const string& junction_fasta_file_name);
+    bool active() const { return m_active; }
+
+    // Register starts r (1-based on the junction sequence, r in [window_end - L + 1, window_start],
+    // and the read inside the sequence) whose L-base window occurs in the reference.
+    set<int32_t> tied_starts(const string& key, int32_t window_start, int32_t window_end, int32_t L) const;
+
+    // Reads that tied this junction with a placement ELSEWHERE in the reference, as they were
+    // settled during routing: resolved to the junction by their mate, or left ambiguous. (Ties
+    // their mate placed at the reference copy are evidence about the copy, not the junction, and
+    // are not tallied.) score_junction() leaves only the ambiguous share of the tied registers out
+    // of the junction's expectation.
+    void tally_tied_read(const string& junction_id, bool resolved);
+    void tied_reads(const string& junction_id, uint32_t& resolved, uint32_t& ambiguous) const;
+
+  private:
+    bool m_active = false;
+    cReferenceExactMatcher m_matcher;
+    map<string, string> m_junction_sequences;
+    mutable map<string, set<int32_t> > m_cache;
+    map<string, pair<uint32_t, uint32_t> > m_tied_reads;   // junction id -> (resolved, ambiguous)
+    mutable std::mutex m_cache_mutex;
+  };
 
   // Pileup class for fetching reads that align across from start to end
   class junction_read_counter : pileup_base {
@@ -93,7 +137,8 @@ namespace breseq {
                    const string& seq_id,
                    const int32_t window_start,
                    const int32_t window_end,
-                   const uint32_t read_length_avg
+                   const uint32_t read_length_avg,
+                   const set<int32_t>* excluded_starts = NULL
                    ) const;
 
     virtual void fetch_callback ( const alignment_wrapper& a );
@@ -170,6 +215,12 @@ namespace breseq {
     // ... and how many would be expected to, if these were ordinary reads of their libraries cut at
     // the same positions (low_quality_side_background_rate).
     double low_quality_side_expected;
+    // Registers where every read ties with the reference, and how many tied reads were resolved to
+    // this junction by their mates or left ambiguous (JunctionTiedRegisters). Also set after the
+    // positional initializer, like the low-quality-side counts.
+    uint32_t tied_registers;
+    uint32_t tied_reads_resolved;
+    uint32_t tied_reads_ambiguous;
 
     bool operator <(const JunctionTestInfo& _in) const
     {
@@ -203,8 +254,12 @@ namespace breseq {
     // is best over ALL candidate junctions: to score a read against the ONE candidate under
     // consideration we need this baseline plus that candidate's own X5 tag. See score_junction().
     int32_t best_reference_score;
+    // The read TIED this junction with a reference placement elsewhere (mapping_quality_difference
+    // is 0) and was routed here because its mate is concordant only with the junction. It counts
+    // as junction evidence like a read that beats the reference.
+    bool pair_resolved_tie;
 
-    JunctionMatch() : rg(), mapping_quality_difference(0), degenerate_count(0), best_reference_score(0) {}
+    JunctionMatch() : rg(), mapping_quality_difference(0), degenerate_count(0), best_reference_score(0), pair_resolved_tie(false) {}
 
     JunctionMatch(
                     const alignment_list& _reference_alignments,
@@ -220,6 +275,7 @@ namespace breseq {
           ,mapping_quality_difference(_mapping_quality_difference)
           ,degenerate_count(_degenerate_count)
           ,best_reference_score(_best_reference_score)
+          ,pair_resolved_tie(false)
     { }
 	};
 
@@ -328,6 +384,19 @@ namespace breseq {
     string   majority_orientation;         // of this pair's read set: decides how its orientation is recorded
   };
 
+  // A read that TIED a junction with a placement ELSEWHERE in the reference and that its mate could
+  // not settle (settle_tied_mate in resolve_alignments.cpp): it matches both places equally, and
+  // which it came from cannot be known. Its write waits until every junction has been judged. Each
+  // tied junction that is ACCEPTED is then one more equally good placement, added to its X1 the way
+  // a second reference copy would be; a read whose tied junctions were all rejected is written as it
+  // always was.
+  struct HeldTiedRead {
+    string read_name;
+    alignment_list reference_alignments;   // pair fields already set; the ONLY holder of these records
+    read_group_ref rg;
+    set<string> junction_ids;              // the junctions it tied elsewhere
+  };
+
   void load_junction_alignments(
                                 const Settings& settings,
                                 Summary& summary,
@@ -341,9 +410,11 @@ namespace breseq {
                                 UniqueJunctionMatchMap& unique_junction_match_map,
                                 RepeatJunctionMatchMap& repeat_junction_match_map,
                                 bam_file& resolved_reference_tam,
-                                vector<HeldDiscordantPair>& held_discordant_pairs
+                                vector<HeldDiscordantPair>& held_discordant_pairs,
+                                JunctionTiedRegisters* tied_registers = NULL,
+                                vector<HeldTiedRead>* held_tied_reads = NULL
                                 );
-  
+
   void load_sam_only_alignments(
                            const Settings& settings, 
                            Summary& summary, 
@@ -365,8 +436,9 @@ namespace breseq {
                       bam_file& junction_tam,
                       JunctionTestInfo& junction_test_info, 
                       vector<ResolveJunctionInfo>& junction_info_list,
-                      cReferenceSequences& ref_seq_info, 
-                      cReferenceSequences& junction_ref_seq_info
+                      cReferenceSequences& ref_seq_info,
+                      cReferenceSequences& junction_ref_seq_info,
+                      const JunctionTiedRegisters* tied_registers = NULL
                       );
   
   void resolve_junction(
@@ -390,9 +462,10 @@ namespace breseq {
                                 Summary& summary,
                                 cReferenceSequences& ref_seq_info, 
                                 const SequenceTrimsList& trim_list, 
-                                alignment_list& reference_alignments, 
-                                bam_file& reference_tam, 
-                                const read_group_ref& rg
+                                alignment_list& reference_alignments,
+                                bam_file& reference_tam,
+                                const read_group_ref& rg,
+                                uint32_t extra_placements = 0
                                 );
                                 
 
@@ -414,7 +487,8 @@ namespace breseq {
                                         Summary& summary,
                                         cDiffEntry& j,
                                         const counted_ptr<junction_read_counter>& reference_jrc,
-                                        const counted_ptr<junction_read_counter>& junction_jrc
+                                        const counted_ptr<junction_read_counter>& junction_jrc,
+                                        const JunctionTiedRegisters* tied_registers = NULL
                                         );
   
   // Builds the junction/reference read counters with identical configuration for every caller.

@@ -607,6 +607,46 @@ operon elsewhere. It is converted into the origin junction rather than left to c
 In the short suite this moved evidence only, in the two `tmv_plasmid_circular_deletion_*` tests,
 where the true junction is not the exact join.
 
+**Reads that TIE a junction with another place in the reference** (`resolve_alignments.cpp`).
+
+**How routing treats a tie.** A read is routed to a junction only when its best junction alignment
+scores strictly better than its best reference alignment (`mapping_quality_difference > 0`). A tie
+goes to the reference, and its junction alignments are dropped. That is right for most ties, but not
+where the sequence across a junction also occurs elsewhere in the genome, for example an inverted
+copy of the region around a circular origin.
+- **What goes wrong without handling:** most reads across the junction tie with the copy, so the
+  junction keeps only the reads that reach past the copy's extent. Those all start in a narrow band,
+  so the evenness test rejects the junction as skewed.
+- **The knock-on effects:** the sequence ends then lose coverage (MCs), and the copy shows inflated
+  "unique" coverage.
+- **Test:** `tests/tied_origin_copy` builds this case synthetically and checks the result.
+
+Three pieces handle it.
+- **The expectation (`JunctionTiedRegisters`).** A register (a read start on the junction sequence)
+  is TIED when its read-length window occurs exactly, on either strand, anywhere in the reference.
+  The check uses the shared k-mer index in `kmer_index.h`, with the reference not wrapped at an
+  origin, because bowtie2 cannot place a read across one either.
+  - No read can be routed to a tied register except through its mate (below). So the share of tied
+    registers matching the share of tied reads left ambiguous is taken out of `max_pos_hash_score`
+    (the evenness test) and out of `junction_possible_overlap_registers` (frequency).
+  - The JC carries `junction_tied_registers`, `junction_tied_reads_resolved` and
+    `junction_tied_reads_ambiguous`.
+- **Mates settle ties (`settle_tied_mate`), during routing.** Only ties ELSEWHERE count: a junction
+  alignment whose projection onto either side lands on the read's own reference alignment is a
+  continuation tie, one place seen twice, and is left alone. For a tie elsewhere, the partner
+  decides:
+  - concordant only with the junction's projected placement: the read is routed to the junction and
+    counted there (`pair_resolved_tie`);
+  - concordant only with the reference placement: it stays at the reference;
+  - otherwise it is ambiguous.
+
+  Unpaired reads are always ambiguous. Pairs settle most ties when the mate lies beyond the shared
+  stretch, which the synthetic pairs cut from long reads usually do.
+- **Ambiguous ties wait for the verdict (`HeldTiedRead`).** An ambiguous tied read is not written
+  during streaming. Once every junction has been judged it is written with X1 increased by the
+  number of its tied junctions that were ACCEPTED, as a second reference copy would be. A read whose
+  tied junctions were all rejected is written unchanged.
+
 **FUTURE WORK: bias-correct what a junction is expected to have.** The `COVERAGE_EVENNESS_SKEW`
 p-value (`PosHashProbabilityTable`, `resolve_alignments.cpp`) and a JC's `frequency` both compare
 the junction's reads against genome-wide expectations: the per-position read-start chance and the
@@ -619,6 +659,22 @@ while the same k-mer count gave 83 and 123 reads at its two edges -- a 1.5x swin
 sequences that should be equally covered. Correcting both the null and the frequency for local GC/ori-ter bias,
 from CNery's fitted curves, is the likely fix, but it reaches every junction call and every JC
 golden, so it needs its own measured pass across the suites and real datasets.
+
+**FUTURE WORK: report high-quality polymorphisms in consensus mode.** Consensus mode calls a
+mutation only from consensus-level evidence. A JC is `prediction=consensus` only when its fitted
+frequency reaches `--consensus-frequency-cutoff` (0.80), and `predictJCplusJCtoMOB` needs BOTH
+junctions to be consensus. So a well-supported polymorphic event never becomes a mutation there,
+and nothing ties its pieces together. The case seen:
+- **What happens:** an IS copy inserted in ~40% of cells shows up only as two unrelated rows in
+  "Unassigned new junction evidence". Its two JCs run from one unique site, 3 bp apart for the
+  target-site duplication, to the two ends of an existing IS copy, with that side redundant.
+- **The proposal:** keep consensus mode's output clonal, with no polymorphic mutation in
+  `output.gd`. When polymorphism-level evidence passes every test a mutation predictor applies (for
+  a MOB: the pairing, the side geometry, the frequency floor), tag it on the evidence instead: for
+  example, a field on both JCs naming the element and the site, shown as one row such as "possible
+  polymorphic IS insertion, ~40%". The same could apply to other predictors (DEL from MC+JC, AMP,
+  INV).
+- **Until then:** use `-p` for samples that are not clonal.
 
 **MC at the end of a linear sequence is usually the coverage taper, and is ignored as
 `SEQUENCE_END`.** No read runs past the end of a linear molecule, so depth falls off over about one

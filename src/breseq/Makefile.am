@@ -93,6 +93,7 @@ libbreseq_la_SOURCES = \
 	genome_diff_entry.h \
 	homologous_deletion.h \
 	identify_mutations.h \
+	kmer_index.h \
 	mp_evidence.h \
 	pd_evidence.h \
 	json.hpp \

@@ -591,13 +591,17 @@ void resolve_alignments(
   }
     
 	vector<ResolveJunctionInfo> junction_info_list;
-    
+
+  // Which registers of each candidate junction can only ever tie with the reference
+  // (see JunctionTiedRegisters), for the evenness test's expected maximum in score_junction().
+  JunctionTiedRegisters tied_registers;
 
   //## Preload all of the information about junctions
   //## so that we only have to split the names once
-  
+
   if (junction_prediction) {
     junction_ref_seq_info.LoadFiles(make_vector<string>(settings.candidate_junction_fasta_file_name));
+    tied_registers.build(settings.reference_fasta_file_name, settings.candidate_junction_fasta_file_name);
 
     // Load the candidate junction sequence trims, for writing resolved alignments
     read_trims(junction_trims_list, junction_ref_seq_info, settings.candidate_junction_trim_file_name);
@@ -634,6 +638,8 @@ void resolve_alignments(
   // Ambiguous-IS-side discordant pairs held aside during the streaming pass; their specific copy is
   // chosen by a per-locus vote and written back in the post-streaming merge-back (see below).
   vector<HeldDiscordantPair> held_discordant_pairs;
+  // Reads that tied a junction elsewhere and stayed unsettled; written once the junctions are judged.
+  vector<HeldTiedRead> held_tied_reads;
 
   // stores all junction ids that we have encountered
   map<string,uint32_t> all_junction_ids;
@@ -653,7 +659,9 @@ void resolve_alignments(
                             unique_junction_match_map,
                             repeat_junction_match_map,
                             resolved_reference_tam,
-                            held_discordant_pairs
+                            held_discordant_pairs,
+                            &tied_registers,
+                            &held_tied_reads
                             );
   } else {
     
@@ -724,7 +732,8 @@ void resolve_alignments(
                    junction_test_info,
                    junction_info_list,
                    ref_seq_info,
-                   junction_ref_seq_info
+                   junction_ref_seq_info,
+                   &tied_registers
                    );
     junction_test_info_list.push_back(junction_test_info);
 
@@ -891,7 +900,8 @@ void resolve_alignments(
                    junction_test_info,
                    junction_info_list,
                    ref_seq_info,
-                   junction_ref_seq_info
+                   junction_ref_seq_info,
+                   &tied_registers
                    );
     
     
@@ -978,7 +988,8 @@ void resolve_alignments(
                    junction_test_info,
                    junction_info_list,
                    ref_seq_info,
-                   junction_ref_seq_info
+                   junction_ref_seq_info,
+                   &tied_registers
                    );
 
     // Re-run the pass/fail guards on the deduplicated scores. A marginal junction's support
@@ -1098,6 +1109,31 @@ void resolve_alignments(
   // Post-streaming DP merge-back: vote the specific IS copy per unique locus and write the held
   // ambiguous discordant pairs into the still-open resolved reference SAM (see the helper below).
   write_held_discordant_pairs(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, held_discordant_pairs);
+
+  // Reads that tied a junction with a placement elsewhere and that nothing settled (HeldTiedRead):
+  // every junction is judged now, so each accepted junction it tied is one more equally good
+  // placement, added to its X1. Written in read-name order (stable, so the two mates of a pair keep
+  // their order) so the output does not depend on the order reads were held in.
+  if (held_tied_reads.size() > 0) {
+    set<string> passed_junction_ids;
+    for (list<JunctionTestInfo>::const_iterator it = passed_junction_test_info_list.begin(); it != passed_junction_test_info_list.end(); it++)
+      passed_junction_ids.insert(it->junction_id);
+
+    stable_sort(held_tied_reads.begin(), held_tied_reads.end(),
+                [](const HeldTiedRead& a, const HeldTiedRead& b) { return a.read_name < b.read_name; });
+
+    uint32_t reads_with_extra_placements = 0;
+    for (vector<HeldTiedRead>::iterator it = held_tied_reads.begin(); it != held_tied_reads.end(); it++) {
+      uint32_t extra_placements = 0;
+      for (set<string>::const_iterator id = it->junction_ids.begin(); id != it->junction_ids.end(); id++)
+        if (passed_junction_ids.count(*id)) extra_placements++;
+      if (extra_placements > 0) reads_with_extra_placements++;
+      _write_reference_matches(settings, summary, ref_seq_info, trims_list, it->reference_alignments, resolved_reference_tam, it->rg, extra_placements);
+    }
+    cout << "  Reads that tied a junction elsewhere and stayed ambiguous: " << held_tied_reads.size()
+         << " (" << reads_with_extra_placements << " count an accepted junction as another placement)" << endl;
+    held_tied_reads.clear();
+  }
 
   // Save summary statistics
 	summary.alignment_resolution.accepted_pos_hash_score_distribution = accepted_pos_hash_score_distribution;
@@ -1257,7 +1293,32 @@ struct MateResolution
   uint32_t best_reference_score = 0;
   uint32_t best_junction_score = 0;
   int32_t mapping_quality_difference = 0; // best_junction_score - best_reference_score
+  // The mate tied a junction with a reference placement elsewhere, and its partner is concordant
+  // only with the junction: route it to the junction (this_junction_alignments then holds just the
+  // concordant junction alignments). See settle_tied_mates().
+  bool pair_resolved_tie = false;
+  // The mate tied these junctions with a reference placement elsewhere and nothing settled which it
+  // came from: it is written after the junctions are judged (HeldTiedRead).
+  set<string> ambiguous_tied_junction_ids;
 };
+
+// Write a mate's reference alignments now, or hold them when it is an unsettled tie (HeldTiedRead).
+static void write_or_hold_reference_matches(const Settings& settings, Summary& summary, cReferenceSequences& ref_seq_info,
+                                            const SequenceTrimsList& trims_list, bam_file& resolved_reference_tam,
+                                            const read_group_ref& rg, const string& read_name, MateResolution& m,
+                                            vector<HeldTiedRead>* held_tied_reads)
+{
+  if (held_tied_reads && !m.ambiguous_tied_junction_ids.empty() && !m.this_reference_alignments.empty()) {
+    held_tied_reads->push_back(HeldTiedRead());
+    HeldTiedRead& h = held_tied_reads->back();
+    h.read_name = read_name;
+    h.reference_alignments.swap(m.this_reference_alignments);   // the held list is the only holder
+    h.rg = rg;
+    h.junction_ids = m.ambiguous_tied_junction_ids;
+    return;
+  }
+  _write_reference_matches(settings, summary, ref_seq_info, trims_list, m.this_reference_alignments, resolved_reference_tam, rg);
+}
 
 
 // The streaming loop below hands each read's reference alignments to a writer thread; see
@@ -1423,15 +1484,17 @@ static void dispatch_mate_result(
                                  MateResolution& m,
                                  map<string,uint32_t>& all_junction_ids,
                                  UniqueJunctionMatchMap& unique_junction_match_map,
-                                 RepeatJunctionMatchMap& repeat_junction_match_map
+                                 RepeatJunctionMatchMap& repeat_junction_match_map,
+                                 vector<HeldTiedRead>* held_tied_reads = NULL
                                  )
 {
   if (!m.mapped_anywhere) return;
 
-  // best match is to the reference, record in that SAM file.
-  if (m.mapping_quality_difference <= 0)
+  // best match is to the reference, record in that SAM file. (A tie its mate settled for the
+  // junction goes to the junction instead, and an unsettled one is held; see settle_tied_mate.)
+  if ((m.mapping_quality_difference <= 0) && !m.pair_resolved_tie)
   {
-    _write_reference_matches(settings, summary, ref_seq_info, trims_list, m.this_reference_alignments, resolved_reference_tam, rg);
+    write_or_hold_reference_matches(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, rg, read_name, m, held_tied_reads);
   }
   else
   {
@@ -1445,11 +1508,13 @@ static void dispatch_mate_result(
                                                           static_cast<int32_t>(m.best_reference_score)
                                                           )
                                         );
+    junction_match_ptr->pair_resolved_tie = m.pair_resolved_tie;
 
     ////
     // Just one best hit to candidate junctions, that is better than every match to the reference
+    // (or ties it, with the mate settling it for the junction)
     ////
-    if ((m.this_junction_alignments.size() == 1) && (m.mapping_quality_difference > 0))
+    if ((m.this_junction_alignments.size() == 1) && ((m.mapping_quality_difference > 0) || m.pair_resolved_tie))
     {
       bam_alignment& a = *(m.this_junction_alignments.front().get());
       string junction_id = junction_tam->bam_header->target_name[a.reference_target_id()];
@@ -1868,6 +1933,207 @@ static uint32_t stranded_anchor_position(bam_alignment* a)
 }
 #endif
 
+// A mate's placement in reference coordinates, for testing pair concordance across a junction: a
+// reference alignment, or a junction alignment projected onto one side's linear extension.
+struct PairPlacement {
+  string seq_id;
+  int64_t start_1;
+  int64_t end_1;
+  bool reversed;
+};
+
+static PairPlacement reference_placement(const bam_alignment& a, cReferenceSequences& ref_seq_info)
+{
+  PairPlacement p;
+  p.seq_id = ref_seq_info[a.reference_target_id()].m_seq_id;
+  p.start_1 = a.reference_start_1();
+  p.end_1 = a.reference_end_1();
+  p.reversed = a.reversed();
+  return p;
+}
+
+// Where a read aligned to a candidate junction would sit in the reference if the genome continued
+// straight through side `side` (0 or 1) of the junction: both of its ends mapped onto that side's
+// linear extension. The junction sequence is laid out by construct_junction_sequence()
+// (candidate_junctions.cpp): side 1 runs from junction coordinate 1 to flanking_left + max(0, overlap),
+// which is side 1's position; then any unique inserted bases (negative overlap); then side 2,
+// whose position is the first base after flanking_left and the inserted bases. A side with strand
+// +1 on side 1, or -1 on side 2, is read reverse-complemented.
+static PairPlacement project_junction_alignment(const bam_alignment& a, const ResolveJunctionInfo& ji, int side)
+{
+  const int64_t fl = ji.flanking_left;
+  const int64_t ov = ji.alignment_overlap;
+  const int64_t j_start = a.reference_start_1(), j_end = a.reference_end_1();
+  const JunctionSide& s = ji.sides[side];
+
+  int64_t r1, r2;
+  bool flip;
+  if (side == 0) {
+    const int64_t last = fl + max<int64_t>(0, ov);       // side 1's position on the junction sequence
+    r1 = s.position + s.strand * (last - j_start);
+    r2 = s.position + s.strand * (last - j_end);
+    flip = (s.strand == +1);
+  } else {
+    const int64_t first = fl + 1 + max<int64_t>(0, -ov);  // side 2's position on the junction sequence
+    r1 = s.position + s.strand * (j_start - first);
+    r2 = s.position + s.strand * (j_end - first);
+    flip = (s.strand == -1);
+  }
+
+  PairPlacement p;
+  p.seq_id = s.seq_id;
+  p.start_1 = min(r1, r2);
+  p.end_1 = max(r1, r2);
+  p.reversed = flip ? !a.reversed() : a.reversed();
+  return p;
+}
+
+// The pair test classify_pair() applies, on placements given IN MATE ORDER.
+static bool placements_concordant(const PairPlacement& mate_1, const PairPlacement& mate_2,
+                                  const string& majority_orientation, double distance_cutoff)
+{
+  if (mate_1.seq_id != mate_2.seq_id) return false;
+  const string orientation = read_pair_orientation(mate_1.reversed, mate_1.start_1, mate_1.end_1,
+                                                   mate_2.reversed, mate_2.start_1, mate_2.end_1);
+  const int64_t distance = max(mate_1.end_1, mate_2.end_1) - min(mate_1.start_1, mate_2.start_1);
+  return (orientation == majority_orientation) && (static_cast<double>(distance) <= distance_cutoff);
+}
+
+static bool placements_overlap(const PairPlacement& a, const PairPlacement& b)
+{
+  return (a.seq_id == b.seq_id) && (a.start_1 <= b.end_1) && (b.start_1 <= a.end_1);
+}
+
+// How one mate's tie with a junction elsewhere in the reference is settled by its partner.
+struct TiedMateSettlement {
+  enum Outcome { NONE, JUNCTION, REFERENCE, AMBIGUOUS };
+  Outcome outcome = NONE;
+  alignment_list junction_alignments;   // JUNCTION: the junction alignments the partner agrees with
+  set<string> junction_ids;             // every junction tied elsewhere
+  set<string> agreeing_junction_ids;    // JUNCTION: the ids of junction_alignments
+};
+
+// Settle mate `m` (mate 1 if m_is_mate_1) against its `partner`, both as resolve_one_mate() left
+// them. Changes nothing; apply_tied_mate_settlement() does.
+//
+// A mate TIES when its best junction alignment scores the same as its best reference alignment.
+// Some ties are one place seen twice: the junction keeps matching the reference past its
+// breakpoint (its continuation), and the read's reference alignment is the junction's own side.
+// Only ties where every projection of the junction alignment lies away from the read's reference
+// alignments are settled here -- the read could have come from two places in the genome. Then the
+// partner decides: concordant only with the junction placement sends the read to the junction,
+// concordant only with the reference placement keeps it at the reference, and anything else
+// leaves it ambiguous.
+static TiedMateSettlement settle_tied_mate(const MateResolution& m, const MateResolution& partner, bool m_is_mate_1,
+                                           cReferenceSequences& ref_seq_info, bam_file* junction_tam,
+                                           const vector<ResolveJunctionInfo>& junction_info_list,
+                                           const string& majority_orientation, double distance_cutoff)
+{
+  TiedMateSettlement settlement;
+  if (!junction_tam) return settlement;
+  if (!m.mapped_anywhere || (m.mapping_quality_difference != 0)) return settlement;
+  if (m.this_reference_alignments.empty() || m.this_junction_alignments.empty()) return settlement;
+
+  vector<PairPlacement> m_reference;
+  for (alignment_list::const_iterator it = m.this_reference_alignments.begin(); it != m.this_reference_alignments.end(); it++)
+    m_reference.push_back(reference_placement(**it, ref_seq_info));
+
+  // The junction alignments tied ELSEWHERE, with both side projections of each
+  vector<pair<alignment_list::value_type, vector<PairPlacement> > > elsewhere;
+  for (alignment_list::const_iterator it = m.this_junction_alignments.begin(); it != m.this_junction_alignments.end(); it++) {
+    const int32_t tid = (*it)->reference_target_id();
+    if ((tid < 0) || (tid >= static_cast<int32_t>(junction_info_list.size()))) continue;
+    const ResolveJunctionInfo& ji = junction_info_list[tid];
+    vector<PairPlacement> projections;
+    projections.push_back(project_junction_alignment(**it, ji, 0));
+    projections.push_back(project_junction_alignment(**it, ji, 1));
+    bool same_locus = false;
+    for (size_t p = 0; (p < projections.size()) && !same_locus; p++)
+      for (size_t r = 0; (r < m_reference.size()) && !same_locus; r++)
+        if (placements_overlap(projections[p], m_reference[r])) same_locus = true;
+    if (same_locus) continue;
+    elsewhere.push_back(make_pair(*it, projections));
+    settlement.junction_ids.insert(junction_tam->bam_header->target_name[tid]);
+  }
+  if (elsewhere.empty()) return settlement;
+
+  // Where the partner sits: its reference alignments when it is reference-best (a tied partner's
+  // elsewhere-tied junction placements count too), its junction alignment's projections when it is
+  // junction-best. An unplaced partner cannot settle anything.
+  vector<PairPlacement> partner_placements;
+  if (partner.mapped_anywhere) {
+    if ((partner.mapping_quality_difference <= 0) && !partner.this_reference_alignments.empty()) {
+      for (alignment_list::const_iterator it = partner.this_reference_alignments.begin(); it != partner.this_reference_alignments.end(); it++)
+        partner_placements.push_back(reference_placement(**it, ref_seq_info));
+    }
+    if ((partner.mapping_quality_difference >= 0) && !partner.this_junction_alignments.empty()) {
+      for (alignment_list::const_iterator it = partner.this_junction_alignments.begin(); it != partner.this_junction_alignments.end(); it++) {
+        const int32_t tid = (*it)->reference_target_id();
+        if ((tid < 0) || (tid >= static_cast<int32_t>(junction_info_list.size()))) continue;
+        partner_placements.push_back(project_junction_alignment(**it, junction_info_list[tid], 0));
+        partner_placements.push_back(project_junction_alignment(**it, junction_info_list[tid], 1));
+      }
+    }
+  }
+  if (partner_placements.empty()) {
+    settlement.outcome = TiedMateSettlement::AMBIGUOUS;
+    return settlement;
+  }
+
+  auto concordant = [&](const PairPlacement& mine, const PairPlacement& theirs) {
+    return m_is_mate_1 ? placements_concordant(mine, theirs, majority_orientation, distance_cutoff)
+                       : placements_concordant(theirs, mine, majority_orientation, distance_cutoff);
+  };
+
+  bool concordant_reference = false;
+  for (size_t r = 0; (r < m_reference.size()) && !concordant_reference; r++)
+    for (size_t q = 0; (q < partner_placements.size()) && !concordant_reference; q++)
+      if (concordant(m_reference[r], partner_placements[q])) concordant_reference = true;
+
+  for (size_t e = 0; e < elsewhere.size(); e++) {
+    bool agrees = false;
+    for (size_t p = 0; (p < elsewhere[e].second.size()) && !agrees; p++)
+      for (size_t q = 0; (q < partner_placements.size()) && !agrees; q++)
+        if (concordant(elsewhere[e].second[p], partner_placements[q])) agrees = true;
+    if (agrees) {
+      settlement.junction_alignments.push_back(elsewhere[e].first);
+      settlement.agreeing_junction_ids.insert(junction_tam->bam_header->target_name[elsewhere[e].first->reference_target_id()]);
+    }
+  }
+  const bool concordant_junction = !settlement.junction_alignments.empty();
+
+  if (concordant_junction && !concordant_reference) settlement.outcome = TiedMateSettlement::JUNCTION;
+  else if (concordant_reference && !concordant_junction) settlement.outcome = TiedMateSettlement::REFERENCE;
+  else settlement.outcome = TiedMateSettlement::AMBIGUOUS;
+  return settlement;
+}
+
+// Route a settled tie and tally it for each junction it tied (JunctionTiedRegisters::tally_tied_read).
+static void apply_tied_mate_settlement(MateResolution& m, const TiedMateSettlement& settlement, JunctionTiedRegisters* tied_registers)
+{
+  if (settlement.outcome == TiedMateSettlement::NONE) return;
+
+  if (settlement.outcome == TiedMateSettlement::JUNCTION) {
+    m.this_junction_alignments = settlement.junction_alignments;
+    m.pair_resolved_tie = true;
+  }
+  else if (settlement.outcome == TiedMateSettlement::AMBIGUOUS) {
+    m.ambiguous_tied_junction_ids = settlement.junction_ids;
+  }
+
+  // A tie settled at the reference copy, or for another junction, is evidence about that placement,
+  // not this junction's expectation, so it is not tallied.
+  if (!tied_registers) return;
+  if (settlement.outcome == TiedMateSettlement::JUNCTION) {
+    for (set<string>::const_iterator it = settlement.agreeing_junction_ids.begin(); it != settlement.agreeing_junction_ids.end(); it++)
+      tied_registers->tally_tied_read(*it, true);
+  }
+  else if (settlement.outcome == TiedMateSettlement::AMBIGUOUS) {
+    for (set<string>::const_iterator it = settlement.junction_ids.begin(); it != settlement.junction_ids.end(); it++)
+      tied_registers->tally_tied_read(*it, false);
+  }
+}
+
 #ifdef BRESEQ_WRITE_DISCORDANT_PAIRS_CSV
 // Single-character strand code used by the legacy discordant-pairs CSV: forward -> 'F', reverse -> 'R'.
 static inline char strand_char(const bam_alignment* a) { return a->reversed() ? 'R' : 'F'; }
@@ -1900,7 +2166,9 @@ void load_junction_alignments(
                               UniqueJunctionMatchMap& unique_junction_match_map,
                               RepeatJunctionMatchMap& repeat_junction_match_map,
                               bam_file& resolved_reference_tam,
-                              vector<HeldDiscordantPair>& held_discordant_pairs
+                              vector<HeldDiscordantPair>& held_discordant_pairs,
+                              JunctionTiedRegisters* tied_registers,
+                              vector<HeldTiedRead>* held_tied_reads
                               )
 {
   AsyncAlignmentWriterScope async_writer_scope(s_async_reference_writer, resolved_reference_tam, &trims_list, &ref_seq_info, true, true);
@@ -2112,12 +2380,10 @@ void load_junction_alignments(
           continue;
 
         ///
-        // The best match we found to the reference was no better than the best to the
-        // candidate junction. This read potentially supports the candidate junction.
-        //
-        // ONLY allow EQUAL matches through if they match the overlap only, otherwise
-        // you can get predictions of new junctions with all reads supporting them
-        // actually mapping perfectly to the reference.
+        // A read goes to a candidate junction only when it matches the junction strictly better
+        // than the reference. An EQUAL match stays at the reference -- otherwise junctions would be
+        // predicted from reads that map perfectly to the reference -- and when the tie is with a
+        // placement elsewhere in the genome it is held as ambiguous (see settle_tied_mate).
         ///
 
         // best match is to the reference, record in that SAM file.
@@ -2126,7 +2392,22 @@ void load_junction_alignments(
           if (verbose)
             cout << "Best alignment to reference. MQD: " << mapping_quality_difference << endl;
 
-          _write_reference_matches(settings, summary, ref_seq_info, trims_list, this_reference_alignments, resolved_reference_tam, rg);
+          // An unpaired read that ties a junction with a placement elsewhere has no mate to settle
+          // which it came from, so it is ambiguous and is held until the junctions are judged
+          // (settle_tied_mate with no partner; HeldTiedRead). The temporary copies of its alignment
+          // lists are gone before it is written, which the writer thread requires.
+          MateResolution resolved;
+          if (junction_prediction && (mapping_quality_difference == 0)) {
+            MateResolution single;
+            single.mapped_anywhere = true;
+            single.mapping_quality_difference = 0;
+            single.this_reference_alignments = this_reference_alignments;
+            single.this_junction_alignments = this_junction_alignments;
+            TiedMateSettlement settlement = settle_tied_mate(single, MateResolution(), true, ref_seq_info, junction_tam, junction_info_list, "", 0.0);
+            apply_tied_mate_settlement(resolved, settlement, tied_registers);
+          }
+          resolved.this_reference_alignments.swap(this_reference_alignments);
+          write_or_hold_reference_matches(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, rg, seq.m_name, resolved, held_tied_reads);
         }
         else
         {
@@ -2330,13 +2611,24 @@ void load_junction_alignments(
                                             seq2, reference_alignments_2, junction_alignments_2,
                                             *reference_tam_2, junction_tam_2, read_file_summary_info_2, unmapped_fastq);
 
+      // A mate that TIES a junction with a reference placement elsewhere is settled by its partner
+      // before either is routed (settle_tied_mate): both against the mates as resolved, then both
+      // applied, so neither settlement sees the other's outcome.
+      if (junction_prediction) {
+        TiedMateSettlement settlement_1 = settle_tied_mate(m1, m2, true, ref_seq_info, junction_tam_1, junction_info_list, majority_orientation, distance_cutoff);
+        TiedMateSettlement settlement_2 = settle_tied_mate(m2, m1, false, ref_seq_info, junction_tam_2, junction_info_list, majority_orientation, distance_cutoff);
+        apply_tied_mate_settlement(m1, settlement_1, tied_registers);
+        apply_tied_mate_settlement(m2, settlement_2, tied_registers);
+      }
+
       // A mate counts as "a reference match" only if it actually has reference alignments to
       // use -- mapping_quality_difference <= 0 alone isn't sufficient, since both scores can be
       // tied at 0 (e.g. no reference alignments at all, but some junction alignments survive
       // eligible_read_alignments with their score clamped to 0), which would otherwise leave
-      // this_reference_alignments empty despite passing the "reference is best" check.
-      bool m1_is_reference_match = m1.mapped_anywhere && (m1.mapping_quality_difference <= 0) && (m1.this_reference_alignments.size() > 0);
-      bool m2_is_reference_match = m2.mapped_anywhere && (m2.mapping_quality_difference <= 0) && (m2.this_reference_alignments.size() > 0);
+      // this_reference_alignments empty despite passing the "reference is best" check. A tie its
+      // partner settled for a junction is not a reference match either.
+      bool m1_is_reference_match = m1.mapped_anywhere && (m1.mapping_quality_difference <= 0) && (m1.this_reference_alignments.size() > 0) && !m1.pair_resolved_tie;
+      bool m2_is_reference_match = m2.mapped_anywhere && (m2.mapping_quality_difference <= 0) && (m2.this_reference_alignments.size() > 0) && !m2.pair_resolved_tie;
 
       bool both_reference_best = m1_is_reference_match && m2_is_reference_match;
 
@@ -2492,8 +2784,8 @@ void load_junction_alignments(
         // Held pairs are written in the post-streaming merge-back (after the copy vote); all others
         // are written inline here exactly as before.
         if (!held_aside) {
-          _write_reference_matches(settings, summary, ref_seq_info, trims_list, m1.this_reference_alignments, resolved_reference_tam, rg_1);
-          _write_reference_matches(settings, summary, ref_seq_info, trims_list, m2.this_reference_alignments, resolved_reference_tam, rg_2);
+          write_or_hold_reference_matches(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, rg_1, seq1.m_name, m1, held_tied_reads);
+          write_or_hold_reference_matches(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, rg_2, seq2.m_name, m2, held_tied_reads);
         }
       }
       else
@@ -2543,8 +2835,8 @@ void load_junction_alignments(
           mark_mate_unmapped(m2.this_reference_alignments, never_aligned, artifact);
         }
 
-        dispatch_mate_result(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, junction_tam_1, rg_1, seq1.m_name, m1, all_junction_ids, unique_junction_match_map, repeat_junction_match_map);
-        dispatch_mate_result(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, junction_tam_2, rg_2, seq2.m_name, m2, all_junction_ids, unique_junction_match_map, repeat_junction_match_map);
+        dispatch_mate_result(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, junction_tam_1, rg_1, seq1.m_name, m1, all_junction_ids, unique_junction_match_map, repeat_junction_match_map, held_tied_reads);
+        dispatch_mate_result(settings, summary, ref_seq_info, trims_list, resolved_reference_tam, junction_tam_2, rg_2, seq2.m_name, m2, all_junction_ids, unique_junction_match_map, repeat_junction_match_map, held_tied_reads);
       }
     } // End loop through every read pair
     flush_crossing_gaps();
@@ -2810,7 +3102,7 @@ bool alignment_overlaps_junction(const vector<ResolveJunctionInfo>& junction_inf
 }
 
 
-void _write_reference_matches(const Settings& settings, Summary& summary, cReferenceSequences& ref_seq_info, const SequenceTrimsList& trims_list, alignment_list& reference_alignments, bam_file& reference_tam, const read_group_ref& rg)
+void _write_reference_matches(const Settings& settings, Summary& summary, cReferenceSequences& ref_seq_info, const SequenceTrimsList& trims_list, alignment_list& reference_alignments, bam_file& reference_tam, const read_group_ref& rg, uint32_t extra_placements)
 {
   (void)settings;
 	// Nice try, no alignments
@@ -2829,11 +3121,14 @@ void _write_reference_matches(const Settings& settings, Summary& summary, cRefer
   // any read whose ends it soft-clips), so we no longer precompute a Trims vector here.
   // During the streaming loop this is handed to the writer thread, which TAKES the list: it is
   // empty on return. No caller there uses it afterwards.
+  // Extra placements are only ever written after streaming (held tied reads), when there is no
+  // writer thread, which carries no such count.
   if (s_async_reference_writer && s_async_reference_writer->writes_to(reference_tam)) {
+    ASSERT(extra_placements == 0, "Extra placements cannot be written through the writer thread.");
     s_async_reference_writer->push(rg, reference_alignments);
     return;
   }
-	reference_tam.write_alignments(rg, reference_alignments, &trims_list, &ref_seq_info, true, true);
+	reference_tam.write_alignments(rg, reference_alignments, &trims_list, &ref_seq_info, true, true, extra_placements);
 }
 
 // Post-streaming DP merge-back. Held ambiguous discordant pairs (one unique mate + one IS mate that
@@ -2939,7 +3234,8 @@ void score_junction(
                     JunctionTestInfo& junction_test_info, 
                     vector<ResolveJunctionInfo>& junction_info_list,
                     cReferenceSequences& ref_seq_info,
-                    cReferenceSequences& junction_ref_seq_info
+                    cReferenceSequences& junction_ref_seq_info,
+                    const JunctionTiedRegisters* tied_registers
                   )
 {
   bool verbose = false;
@@ -3069,8 +3365,9 @@ void score_junction(
       }
     }
 
-    //! Do not count reads that map the reference equally well toward the score.
-		if (item->mapping_quality_difference == 0) {
+    //! Do not count reads that map the reference equally well toward the score -- unless the read's
+    //! mate settled the tie for this junction (settle_tied_mate).
+		if ((item->mapping_quality_difference == 0) && !item->pair_resolved_tie) {
       if (verbose) cout << "    X Degenerate" << endl;
       continue;
     }
@@ -3285,7 +3582,30 @@ void score_junction(
   // new junction sequence could occur is reduced by overlap (positive or negative):
   int32_t overlap_positions_max_pos_hash_score_reduction = abs(scj.alignment_overlap);
   int32_t max_pos_hash_score = 2 * (read_length_avg - 1 - 2 * (settings.required_both_unique_length_per_side - 1) - overlap_positions_max_pos_hash_score_reduction - side_1_continuation - side_2_continuation);
-  
+
+  // Registers where every read ties with the reference can never contribute a read start (a tie
+  // routes to the reference), so they are not possible positions either. The window is the one the
+  // analytic count above describes: the junction's breakpoint window, widened by the continuations
+  // and the minimum side match, over which a register is a read start that spans it.
+  //
+  // Not all of them, though: a tied read whose mate places it on this junction is routed here and
+  // counted (settle_tied_mate). So only the AMBIGUOUS share of the tied reads seen at this junction
+  // is taken out, as a share of its tied registers. With no tied read seen at all the share is 1:
+  // nothing could have arrived there except through a mate, and nothing did.
+  uint32_t tied_register_count = 0, tied_reads_resolved = 0, tied_reads_ambiguous = 0;
+  if (tied_registers && tied_registers->active()) {
+    const int32_t side_match_correction = static_cast<int32_t>(settings.required_both_unique_length_per_side) - 1;
+    const int32_t window_start = scj.flanking_left - static_cast<int32_t>(side_1_continuation) - side_match_correction;
+    const int32_t window_end = scj.flanking_left + abs(scj.alignment_overlap) + 1 + static_cast<int32_t>(side_2_continuation) + side_match_correction;
+    const set<int32_t> tied = tied_registers->tied_starts(junction_id, window_start, window_end, static_cast<int32_t>(read_length_avg));
+    tied_register_count = static_cast<uint32_t>(tied.size());
+    tied_registers->tied_reads(junction_id, tied_reads_resolved, tied_reads_ambiguous);
+    const uint32_t tied_reads = tied_reads_resolved + tied_reads_ambiguous;
+    const double ambiguous_share = (tied_reads > 0) ? static_cast<double>(tied_reads_ambiguous) / static_cast<double>(tied_reads) : 1.0;
+    // Both strands: a read and its reverse complement share a register.
+    max_pos_hash_score -= 2 * static_cast<int32_t>(round(ambiguous_share * static_cast<double>(tied_register_count)));
+  }
+
   //@JEB Actually, this can happen if the read lengths vary, so we better not rule it out as an error!
   /*
   ASSERT(pos_hash_count <= max_pos_hash_score, 
@@ -3327,6 +3647,9 @@ void score_junction(
   junction_test_info = this_junction_test_info;
   junction_test_info.low_quality_side_reads = low_quality_side_reads;
   junction_test_info.low_quality_side_expected = low_quality_side_expected;
+  junction_test_info.tied_registers = tied_register_count;
+  junction_test_info.tied_reads_resolved = tied_reads_resolved;
+  junction_test_info.tied_reads_ambiguous = tied_reads_ambiguous;
 }
   
 /*! deals with the reads corresponding to a successful or failed junction
@@ -3727,6 +4050,14 @@ cDiffEntry junction_to_diff_entry(
     item["low_quality_side_expected_read_count"] = to_string(test_info.low_quality_side_expected, 1);
   }
 
+  // Likewise only for a junction with registers where every read ties with the reference
+  // (JunctionTiedRegisters). The output stage reads the two read counts back for the same share.
+  if (test_info.tied_registers > 0) {
+    item["junction_tied_registers"] = to_string<uint32_t>(test_info.tied_registers);
+    item["junction_tied_reads_resolved"] = to_string<uint32_t>(test_info.tied_reads_resolved);
+    item["junction_tied_reads_ambiguous"] = to_string<uint32_t>(test_info.tied_reads_ambiguous);
+  }
+
 	/// Note: Other adjustments to overlap can happen at the later annotation stage
 	/// and they will not affect coverage for calling deletions or mutations
 	/// because they will be in REDUNDANTLY matched sides of junctions
@@ -3794,10 +4125,11 @@ void  assign_one_junction_read_counts(
                                   Summary& summary,
                                   cDiffEntry& j,
                                   const counted_ptr<junction_read_counter>& reference_jrc,
-                                  const counted_ptr<junction_read_counter>& junction_jrc
+                                  const counted_ptr<junction_read_counter>& junction_jrc,
+                                  const JunctionTiedRegisters* tied_registers
                                   )
 {
-  
+
   bool verbose = false;
   bool debug_output = settings.junction_debug;
   
@@ -3884,7 +4216,25 @@ void  assign_one_junction_read_counts(
     j["junction_end_pos_for_counting"] = to_string(end);
   }
   j["junction_possible_overlap_registers_before_trimming"] = to_string(read_length_avg - abs(end - start));
-  j["junction_possible_overlap_registers"] = (junction_jrc.get() != NULL) ? to_string(junction_jrc->count_confident_overlap_registers(j["key"], start, end, read_length_avg)) : "0";
+  // Registers where every read ties with the reference receive a read only when a mate settles the
+  // tie for this junction (see JunctionTiedRegisters and score_junction): the ambiguous share of
+  // them, from the tied-read counts stage 05 recorded on the JC, is not a possible register for this
+  // junction's rate. With none recorded, none arrived and the share is 1.
+  uint32_t possible_registers = 0;
+  if (junction_jrc.get() != NULL) {
+    possible_registers = junction_jrc->count_confident_overlap_registers(j["key"], start, end, read_length_avg);
+    if (tied_registers && tied_registers->active()) {
+      const set<int32_t> tied_starts = tied_registers->tied_starts(j["key"], start, end, static_cast<int32_t>(read_length_avg));
+      if (tied_starts.size() > 0) {
+        const uint32_t untied_registers = junction_jrc->count_confident_overlap_registers(j["key"], start, end, read_length_avg, &tied_starts);
+        const uint32_t resolved = j.entry_exists("junction_tied_reads_resolved") ? from_string<uint32_t>(j["junction_tied_reads_resolved"]) : 0;
+        const uint32_t ambiguous = j.entry_exists("junction_tied_reads_ambiguous") ? from_string<uint32_t>(j["junction_tied_reads_ambiguous"]) : 0;
+        const double ambiguous_share = (resolved + ambiguous > 0) ? static_cast<double>(ambiguous) / static_cast<double>(resolved + ambiguous) : 1.0;
+        possible_registers = untied_registers + static_cast<uint32_t>(round((1.0 - ambiguous_share) * static_cast<double>(possible_registers - untied_registers)));
+      }
+    }
+  }
+  j["junction_possible_overlap_registers"] = to_string(possible_registers);
 
 
   if (settings.junction_debug) ofile << "JUNCTION: start " << start << " end " << end << endl;
@@ -4513,10 +4863,13 @@ void  assign_junction_read_counts(
   
   counted_ptr<junction_read_counter> reference_jrc, junction_jrc;
   make_junction_read_counters(settings, reference_jrc, junction_jrc);
-  
+
+  JunctionTiedRegisters tied_registers;
+  tied_registers.build(settings.reference_fasta_file_name, settings.candidate_junction_fasta_file_name);
+
   for (diff_entry_list_t::iterator it = jc.begin(); it != jc.end(); it++) {
     cDiffEntry& j = **it;
-    assign_one_junction_read_counts(settings, summary, j, reference_jrc, junction_jrc);
+    assign_one_junction_read_counts(settings, summary, j, reference_jrc, junction_jrc, &tied_registers);
   }
   
 }
@@ -4548,13 +4901,79 @@ uint32_t junction_read_counter::count_confident_overlap_registers(
                                       const string& seq_id,
                                       const int32_t window_start,
                                       const int32_t window_end,
-                                      const uint32_t read_length_avg
+                                      const uint32_t read_length_avg,
+                                      const set<int32_t>* excluded_starts
                                       ) const
 {
   int32_t tid = seq_id_to_target_id(seq_id);
   if (tid < 0) return 0;
 
-  return breseq::count_confident_overlap_registers(_trims_list[tid], target_length(static_cast<uint32_t>(tid)), window_start, window_end, read_length_avg);
+  return breseq::count_confident_overlap_registers(_trims_list[tid], target_length(static_cast<uint32_t>(tid)), window_start, window_end, read_length_avg, excluded_starts);
+}
+
+void JunctionTiedRegisters::build(const string& reference_fasta_file_name, const string& junction_fasta_file_name)
+{
+  m_active = false;
+  m_junction_sequences.clear();
+  m_cache.clear();
+  if (!file_exists(reference_fasta_file_name.c_str()) || !file_exists(junction_fasta_file_name.c_str())) return;
+
+  vector<string> reference_sequences;
+  {
+    cFastaFile ff(reference_fasta_file_name, ios::in);
+    cFastaSequence sequence;
+    while (ff.read_sequence(sequence)) reference_sequences.push_back(to_upper(sequence.get_sequence()));
+  }
+  {
+    cFastaFile ff(junction_fasta_file_name, ios::in);
+    cFastaSequence sequence;
+    while (ff.read_sequence(sequence)) m_junction_sequences[sequence.get_name()] = to_upper(sequence.get_sequence());
+  }
+  m_matcher.build(reference_sequences);
+  m_active = true;
+}
+
+set<int32_t> JunctionTiedRegisters::tied_starts(const string& key, int32_t window_start, int32_t window_end, int32_t L) const
+{
+  set<int32_t> tied;
+  if (!m_active || (L <= 0)) return tied;
+
+  const string cache_key = key + "|" + to_string(window_start) + "|" + to_string(window_end) + "|" + to_string(L);
+  {
+    std::lock_guard<std::mutex> lock(m_cache_mutex);
+    map<string, set<int32_t> >::const_iterator it = m_cache.find(cache_key);
+    if (it != m_cache.end()) return it->second;
+  }
+
+  map<string, string>::const_iterator seq_it = m_junction_sequences.find(key);
+  if (seq_it != m_junction_sequences.end()) {
+    const string& seq = seq_it->second;
+    const int32_t seq_length = static_cast<int32_t>(seq.size());
+    for (int32_t r = window_end - L + 1; r <= window_start; r++) {
+      if ((r < 1) || (r + L - 1 > seq_length)) continue;
+      if (m_matcher.occurs(seq.substr(r - 1, L))) tied.insert(r);
+    }
+  }
+
+  std::lock_guard<std::mutex> lock(m_cache_mutex);
+  m_cache[cache_key] = tied;
+  return tied;
+}
+
+void JunctionTiedRegisters::tally_tied_read(const string& junction_id, bool resolved)
+{
+  std::lock_guard<std::mutex> lock(m_cache_mutex);
+  pair<uint32_t, uint32_t>& counts = m_tied_reads[junction_id];
+  if (resolved) counts.first++;
+  else counts.second++;
+}
+
+void JunctionTiedRegisters::tied_reads(const string& junction_id, uint32_t& resolved, uint32_t& ambiguous) const
+{
+  std::lock_guard<std::mutex> lock(m_cache_mutex);
+  map<string, pair<uint32_t, uint32_t> >::const_iterator it = m_tied_reads.find(junction_id);
+  resolved = (it != m_tied_reads.end()) ? it->second.first : 0;
+  ambiguous = (it != m_tied_reads.end()) ? it->second.second : 0;
 }
 
 uint32_t junction_read_counter::count(

@@ -293,7 +293,7 @@ void read_trims(SequenceTrimsList& trims, const cReferenceSequences& ref_seqs, c
   }
 }
 
-uint32_t count_confident_overlap_registers(const SequenceTrims& trims, uint32_t seq_length, int32_t window_start, int32_t window_end, uint32_t read_length_avg)
+uint32_t count_confident_overlap_registers(const SequenceTrims& trims, uint32_t seq_length, int32_t window_start, int32_t window_end, uint32_t read_length_avg, const set<int32_t>* excluded_starts)
 {
   int32_t leftmost_start = window_end - static_cast<int32_t>(read_length_avg) + 1;
   int32_t rightmost_start = window_start;
@@ -305,6 +305,7 @@ uint32_t count_confident_overlap_registers(const SequenceTrims& trims, uint32_t 
     // A hypothetical read can't be placed off either end of the sequence
     if (read_start_1 < 1) continue;
     if (static_cast<uint32_t>(read_end_1) > seq_length) continue;
+    if (excluded_starts && excluded_starts->count(read_start_1)) continue;
 
     uint8_t left_trim = trims.left_trim_0(static_cast<uint32_t>(read_start_1 - 1));
     uint8_t right_trim = trims.right_trim_0(static_cast<uint32_t>(read_end_1 - 1));

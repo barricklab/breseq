@@ -1073,7 +1073,8 @@ void bam_file::write_alignments(
                                 const SequenceTrimsList* trims_list,
                                 const cReferenceSequences* ref_seq_info_ptr,
                                 bool shift_gaps,
-                                bool soft_clip_ends
+                                bool soft_clip_ends,
+                                uint32_t extra_placements
                                 )
 {
 
@@ -1124,7 +1125,7 @@ void bam_file::write_alignments(
     bool AS_found = a.aux_get_i("AS", as);
     ASSERT(AS_found, "Could not find required tag AS for alignment.");
 
-    aux_tags_ss << "AS:i:" << as << "\t" << "X1:i:" << alignments.size() << read_group_aux_tag(rg);
+    aux_tags_ss << "AS:i:" << as << "\t" << "X1:i:" << (alignments.size() + extra_placements) << read_group_aux_tag(rg);
 
     if (trims_list != NULL) {
       Trims trim;

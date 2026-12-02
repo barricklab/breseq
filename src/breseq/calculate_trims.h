@@ -130,7 +130,8 @@ namespace breseq {
   // (i.e. survive trimming) -- see junction_read_counter::count_confident_overlap_registers()
   // in resolve_alignments.cpp for the BAM-backed caller, and the candidate-junction pre-filter
   // in candidate_junctions.cpp for the trims-only caller.
-  uint32_t count_confident_overlap_registers(const SequenceTrims& trims, uint32_t seq_length, int32_t window_start, int32_t window_end, uint32_t read_length_avg);
+  // A start in excluded_starts (1-based), if given, is not counted: see JunctionTiedRegisters.
+  uint32_t count_confident_overlap_registers(const SequenceTrims& trims, uint32_t seq_length, int32_t window_start, int32_t window_end, uint32_t read_length_avg, const set<int32_t>* excluded_starts = NULL);
 
   
 } // breseq
