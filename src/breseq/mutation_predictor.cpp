@@ -147,6 +147,15 @@ namespace breseq {
     return (strand == +1) ? stretch : reverse_complement(stretch);
   }
 
+  // A junction's unique read sequence as it reads along the reference strand, for a mutation's
+  // new_seq. The sequence is written reading from the junction's side 1 into its side 2; when side 1
+  // is a +1 side that direction runs against the reference, so it is reverse-complemented (the rule
+  // predictJCtoINSorSUBorDEL applies to the JC's own sides).
+  static string junction_unique_sequence_on_reference_strand(const JunctionInfo& ji)
+  {
+    return (ji.sides[0].strand == 1) ? reverse_complement(ji.unique_read_sequence) : ji.unique_read_sequence;
+  }
+
   // Does this junction join the two ends of one circular sequence -- the low coordinate entering
   // rightward within `window` of position 1, the high coordinate leaving leftward within `window`
   // of the last base? That is the origin itself when flush, or a small mutation sitting on it.
@@ -474,7 +483,7 @@ namespace breseq {
           JunctionInfo ji(jc_item["key"]);
           if (ji.unique_read_sequence.size() > 0) {
             mut._type = SUB;
-            mut[NEW_SEQ] = ji.unique_read_sequence;
+            mut[NEW_SEQ] = junction_unique_sequence_on_reference_strand(ji);
           }
           
           jc_it = jc.erase(jc_it);
@@ -581,7 +590,7 @@ namespace breseq {
               JunctionInfo ji(jc_item["key"]);
               if (ji.unique_read_sequence.size() > 0) {
                 mut._type = SUB;
-                mut[NEW_SEQ] = ji.unique_read_sequence;
+                mut[NEW_SEQ] = junction_unique_sequence_on_reference_strand(ji);
               }
               
               // do not re-use the junction
@@ -959,7 +968,9 @@ namespace breseq {
           (SEQ_ID, seq_id)
           (POSITION, s(position))
           (SIZE, s(size))
-          (NEW_SEQ, jc_item[UNIQUE_READ_SEQUENCE])
+          // The junction's side 1 is its +1 side here, so its unique sequence reads against the
+          // reference strand: the same rule predictJCtoINSorSUBorDEL applies.
+          (NEW_SEQ, reverse_complement(jc_item[UNIQUE_READ_SEQUENCE]))
           ;
           
         // Otherwise it is a deletion
@@ -7235,7 +7246,15 @@ namespace breseq {
       int32_t test_pos_ins = 0; // 0-indexed
 
       while (test_size > 0) {
-        
+
+        // Never past the end of the sequence. get_sequence_1 clamps out-of-range coordinates to the
+        // last base, so an insertion at the end would otherwise 'match' that base and be shifted to
+        // a position that does not exist (an INS after the last base of a circular sequence).
+        if (test_pos_ref + test_size - 1 > static_cast<int32_t>(ref_seq.get_sequence_length())) {
+          test_size--;
+          continue;
+        }
+
         string test_seq_1 = ref_seq.get_sequence_1(test_pos_ref, test_pos_ref+test_size-1);
         string test_seq_2 = repeat_sequence.substr(0, test_size);
         
