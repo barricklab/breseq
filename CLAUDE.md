@@ -456,6 +456,26 @@ Two things limit where it matters:
 pair-distance regions, so the cutoff stays put. A denser tail there gives the edge-weight fit its
 weight-1 and weight-2 edges, and the floor then rises past every chance cluster on its own.
 
+**The tail null is asked about the cluster it models** (`dp_largest_tail_cluster`). E(k | D) counts
+chance clusters whose fragment starts lie within w of the leftmost pair's and whose lengths lie within
+w of its length. The pairs gathered at a placed breakpoint can spread wider than that, so k is the
+largest such cluster among the item's distinct pairs, not all of them.
+
+**A supporting pair must not run through its own breakpoint** (`kDPInnerEdgeSlack`,
+`dp_classify_side_read`). Each read of a discordant pair must end within 10 bp of its side's placed
+breakpoint. Before this rule, only the two reads' inner gaps were checked, as a sum, so a large gap on
+one side hid a read on the other that ran contiguously hundreds of bases past its breakpoint.
+- **Why such a read is not support:** its molecule continues through the breakpoint as in the
+  reference. A read of a real event that reaches a breakpoint is split there, not contiguous.
+- **Where it mattered:** in a multi-library run, one library's ordinary long fragments (past its own,
+  shorter cutoff) made a 5-pair deletion-type DP whose reads ran straight through the "deleted"
+  interval. Elsewhere, such pairs usually belong to a different breakpoint nearby: one read runs
+  through this one and the mate lies well past the other.
+- **Slack:** the 10 bp absorb chance matches across the breakpoint's two sides.
+- **Effect on the suites:** no mutation call changed. Accepted DPs lost a pair or a few, one DP in
+  `jc_is_copy_merge_*` with no call resting on it fell below the support cutoff, and some rejected DPs
+  were placed a few hundred bases differently, since placement uses the same classifier.
+
 **Concordant rescue of pairs between near-identical copies** (`rescue_concordant_pair`,
 `resolve_alignments.cpp`; `--pair-rescue-max-log10-likelihood-loss`, default 3,
 `--pair-rescue-max-extra-edits`, default 3). `classify_pair` only sees each mate's BEST-score

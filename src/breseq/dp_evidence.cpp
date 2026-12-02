@@ -42,6 +42,12 @@ namespace breseq {
   // One-sided confidence level for the DP local-frequency (Clopper-Pearson) lower bound.
   static const double kDPFrequencyAlpha = 0.05;
 
+  // How far a supporting read's junction-facing aligned end may run past its side's breakpoint
+  // estimate (dp_classify_side_read). The estimate comes from the reads' own inner edges, so a read of
+  // a real event reaches it but not beyond; the slack absorbs a few bases of chance match, as when an
+  // aligner extends a read over sequence the breakpoint's two sides share.
+  static const int32_t kDPInnerEdgeSlack = 10;
+
   // ---------------------------------------------------------------------------------------------
   // Rescan of a DP junction side by direct BAM fetch.
   //
@@ -183,6 +189,14 @@ namespace breseq {
         // FR only; gather_pairs below has always taken it from the other side.)
         int32_t g_other = c.other_cross_fwd ? (c.ovl_other_p - (mpos + matelen - 1)) : (mpos - c.ovl_other_p);
         if (g_this + g_other < 0) return 0;
+
+        // Each read must also lie on its OWN side of the junction: neither may run past its side's
+        // breakpoint estimate by more than kDPInnerEdgeSlack bases. The summed gap above cannot see
+        // this when the two sides' kept flanks overlap: one read's large positive gap hides the other's
+        // negative one. A read aligned contiguously past its side's breakpoint shows that its molecule
+        // continues through it as in the reference, so the pair is not evidence for the junction. A
+        // supporting read crossing a real breakpoint is split there, not contiguous.
+        if ((g_this < -kDPInnerEdgeSlack) || (g_other < -kDPInnerEdgeSlack)) return 0;
       }
       return 1;
     }
@@ -1304,6 +1318,30 @@ namespace breseq {
     return (n % 2) ? static_cast<double>(v[n / 2]) : 0.5 * (static_cast<double>(v[n / 2 - 1]) + static_cast<double>(v[n / 2]));
   }
 
+  // The size of the largest cluster among an item's supporting pairs, as dp_insert_tail_null defines a
+  // cluster: pairs whose fragment starts lie within w of the cluster's leftmost pair and whose fragment
+  // lengths lie within +/-w of its length. The pairs are given by their two outer fragment ends (one
+  // sequence; the tail null applies to nothing else). The null gives the chance of a cluster of k such
+  // pairs, so it must be asked about k counted this way. The pairs gathered at a placed breakpoint can
+  // be spread wider than w, and counting them all asks the null about a tighter cluster than is there.
+  static int32_t dp_largest_tail_cluster(const set<pair<int32_t, int32_t> >& outer_ends, double w)
+  {
+    vector<pair<int32_t, int32_t> > v;   // (fragment start, fragment length)
+    for (set<pair<int32_t, int32_t> >::const_iterator it = outer_ends.begin(); it != outer_ends.end(); it++) {
+      const int32_t lo = min(it->first, it->second), hi = max(it->first, it->second);
+      v.push_back(make_pair(lo, hi - lo + 1));
+    }
+    sort(v.begin(), v.end());
+    int32_t best = 0;
+    for (size_t i = 0; i < v.size(); i++) {
+      int32_t n = 0;
+      for (size_t j = i; (j < v.size()) && (static_cast<double>(v[j].first) < static_cast<double>(v[i].first) + w); j++)
+        if (fabs(static_cast<double>(v[j].second - v[i].second)) <= w) n++;
+      best = max(best, n);
+    }
+    return best;
+  }
+
   // Poisson pmf P(X=v; mu).
   static double dp_poisson_pmf(uint32_t v, double mu)
   {
@@ -2300,6 +2338,9 @@ namespace breseq {
 
       int k_support = weight;
       int k_distinct = weight;
+      // For an edge the insert-size tail can produce: the largest cluster of its distinct supporting
+      // pairs as the tail null counts one (dp_largest_tail_cluster); -1 when not computed.
+      int32_t k_tail_cluster = -1;
       bool have_local_concordant = false;
       double c_local = 0.0;
       // Which sequence the frequency ended up being measured against, when the two sides disagree.
@@ -2347,6 +2388,7 @@ namespace breseq {
           distinct_ends.insert(make_pair(n->second, m->second));
         }
         k_distinct = static_cast<int>(distinct_ends.size());
+        if (tail_class) k_tail_cluster = dp_largest_tail_cluster(distinct_ends, tail_null.w);
 
         dp["discordant_count"] = to_string(k_support);
         dp["distinct_discordant_count"] = to_string(k_distinct);
@@ -2467,7 +2509,10 @@ namespace breseq {
       // For an edge the insert-size tail can produce, the larger of that and the tail null's expected
       // chance clusters as strong as this one at this fragment size. The tail null is ~0 in an ordinary
       // library, so there the field (and the outcome) is exactly what it was.
-      const int32_t k_tail = (k_distinct < 0) ? 0 : k_distinct;
+      // The tail null is asked about the largest cluster of the item's pairs in its own sense, not
+      // about every pair gathered at the placed breakpoint (dp_largest_tail_cluster).
+      int32_t k_tail = (k_distinct < 0) ? 0 : k_distinct;
+      if (k_tail_cluster >= 0) k_tail = min(k_tail, k_tail_cluster);
       const double tail_e = tail_class ? tail_null.e_value(k_tail, tail_D, tail_redundancy) : 0.0;
       if (background.ok || tail_class)
         dp["background_e_value"] = to_string(max(background.ok ? background.e_value(weight) : 0.0, tail_e), 3, true);
