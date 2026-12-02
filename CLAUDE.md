@@ -741,8 +741,7 @@ CN item gets `ignore=SEQUENCE_END` when all of these hold:
 
 Ignored CN items are dropped from the list the AMP/DEL predictors use. Typical end tapers are a few
 hundred bases with 2x301 Illumina reads and several kilobases with HiFi reads; the short-suite tests
-`dp_insert_tail_background`, `mp_sequencing_artifact_mates`, `pd_repeat_censoring` and
-`gene_conversion_2` each have one.
+`dp_insert_tail_background`, `pd_repeat_censoring` and `gene_conversion_2` each have one.
 
 How the CN items meet a sequence end (`CNEvidence::ingest_csv_for_seq_id`):
 - **Repeat windows at an end belong to no item.** CNery leaves repeat windows (`is_redundant`) out
