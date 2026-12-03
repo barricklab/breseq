@@ -248,6 +248,8 @@ string html_missing_coverage_table_string(
                                           const string& relative_link=""
                                           );
 
+string gene_conversion_candidate_note(cDiffEntry& item);
+
 string html_read_alignment_table_string(
                                         diff_entry_list_t& list_ref,
                                         bool show_details,

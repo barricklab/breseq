@@ -1629,7 +1629,7 @@ int do_normalize_gd(int argc, char* argv[])
 	options("dont-check-apply,x" , "skip both the check that the input is valid against the reference sequences and the step that checks consistency of normalize using APPLY.", TAKES_NO_ARGUMENT);
 	options("no-gene-conversion" , "do not replace clusters of SNP, INS, DEL, and SUB mutations that make a region identical to another copy of it in the reference with a CON mutation.", TAKES_NO_ARGUMENT);
 	cGeneConversionOptions con_defaults;
-	options("con-minimum-mutations", "minimum number of mutations a CON must replace.", con_defaults.minimum_mutations);
+	options("con-minimum-mutations", "minimum number of mutations a gene conversion must explain. Neighboring CON tracts with the same donor in the same frame count together. A mutation that matches a donor but falls short stays as it is, with gene_conversion_candidate_tract and gene_conversion_candidate_donor fields naming the CON it would have been.", con_defaults.minimum_mutations);
 	options("con-minimum-length", "minimum length (bp) of the exact match between the converted region and its donor. The match must contain every replaced mutation.", con_defaults.minimum_identical_length);
 
 	const int32_t kDistanceToRepeat = 20;

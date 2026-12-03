@@ -3846,9 +3846,104 @@ namespace breseq {
     // The reference k-mer index, shared with junction scoring (kmer_index.h).
     typedef cKmerIndex cGCKmerIndex;
 
+    // Take back the proposed tracts that rest on too little, putting the mutations each replaced
+    // back in the diff. Returns how many were taken back and removes their ids from `proposed`.
+    //
+    // A mutation that happens to produce what another copy has is not a conversion. A random base
+    // change at a position where two copies differ lands on the other copy's base one time in three.
+    // An insertion or deletion at a repeat usually leaves a junction that reads like some other copy
+    // of the repeat: a deletion between two short direct repeats, with a third copy elsewhere, used
+    // to be rewritten as a CON that replaced hundreds of bases with a shorter "donor". Several
+    // mutations that all read as one donor are a different matter, so a tract stands when its EVENT
+    // explains at least minimum_mutations. An event is a run of neighbouring proposed tracts on one
+    // sequence with the same donor in the same ungapped frame: a mutation of its own inside a
+    // converted region splits the conversion into two tracts around it, and the two halves vouch
+    // for each other. A tract listed in `confirmed` (the reads confirmed it) always stands.
+    int32_t gc_take_back_unsupported(cGenomeDiff& gd, cReferenceSequences& ref, const vector<string>& fwd,
+                                     set<string>& proposed, map<string, vector<cDiffEntry> >& replaced,
+                                     const set<string>& confirmed, int32_t minimum_mutations, bool verbose)
+    {
+      if (minimum_mutations <= 1) return 0;
+      gd.sort();
+      diff_entry_list_t cons = gd.get_list(make_vector<gd_entry_type>(CON));
+
+      // The frame of each proposed tract: donor, strand, and the offset from a recipient coordinate
+      // to its index in the donor's strand string. A tract that nets an indel has no single frame.
+      struct Frame {
+        static string of(const cDiffEntry& con, cReferenceSequences& ref, const vector<string>& fwd) {
+          const int64_t P = from_string<int64_t>(con.get(POSITION));
+          const int64_t size = from_string<int64_t>(con.get(SIZE));
+          uint32_t donor_tid, region_start, region_end;
+          ref.parse_region(con.get(REGION), donor_tid, region_start, region_end);
+          const bool reverse = region_start > region_end;
+          const int64_t donor_size = (reverse ? (region_start - region_end) : (region_end - region_start)) + 1;
+          if (donor_size != size) return "";
+          const int64_t offset = reverse ? (static_cast<int64_t>(fwd[donor_tid].size()) - region_start) - (P - 1)
+                                         : static_cast<int64_t>(region_start - 1) - (P - 1);
+          return to_string(donor_tid) + (reverse ? "-" : "+") + to_string(offset);
+        }
+      };
+
+      // Walk the proposed tracts in order; neighbours on one sequence with one frame are one event.
+      vector<vector<diff_entry_ptr_t> > events;
+      string last_seq_id, last_frame;
+      for (diff_entry_list_t::iterator it = cons.begin(); it != cons.end(); it++) {
+        cDiffEntry& con = **it;
+        if (!proposed.count(con._id) || !replaced.count(con._id)) { last_frame = ""; continue; }
+        string frame = Frame::of(con, ref, fwd);
+        if (!frame.empty() && (frame == last_frame) && (con[SEQ_ID] == last_seq_id)) events.back().push_back(*it);
+        else events.push_back(vector<diff_entry_ptr_t>(1, *it));
+        last_seq_id = con[SEQ_ID];
+        last_frame = frame;
+      }
+
+      int32_t num_taken_back = 0;
+      for (size_t e = 0; e < events.size(); e++) {
+        size_t explained = 0;
+        bool stands = false;
+        for (size_t i = 0; i < events[e].size(); i++) {
+          explained += replaced[events[e][i]->_id].size();
+          if (confirmed.count(events[e][i]->_id)) stands = true;
+        }
+        if (stands || (static_cast<int32_t>(explained) >= minimum_mutations)) continue;
+        for (size_t i = 0; i < events[e].size(); i++) {
+          const string id = events[e][i]->_id;
+          if (verbose) cerr << "  taken back (" << explained << " mutation(s), not confirmed by reads): " << events[e][i]->as_string() << endl;
+          diff_entry_list_t* entries = gd.get_mutable_list_ptr();
+          for (diff_entry_list_t::iterator d = entries->begin(); d != entries->end(); d++) {
+            if (&(**d) == &(*events[e][i])) { gd.remove(d); break; }
+          }
+          // The mutations come back marked with the tract and donor the CON had, and so does
+          // their RA evidence: not enough to call a conversion, but worth showing.
+          const cDiffEntry& con = *events[e][i];
+          const string tract = con.get(SEQ_ID) + ":" + con.get(POSITION) + "-"
+            + to_string(from_string<int64_t>(con.get(POSITION)) + from_string<int64_t>(con.get(SIZE)) - 1);
+          const string donor = con.get(REGION);
+          vector<cDiffEntry>& kept = replaced[id];
+          for (size_t j = 0; j < kept.size(); j++) {
+            kept[j][GENE_CONVERSION_CANDIDATE_TRACT] = tract;
+            kept[j][GENE_CONVERSION_CANDIDATE_DONOR] = donor;
+            gd.add(kept[j], false);
+            for (size_t v = 0; v < kept[j]._evidence.size(); v++) {
+              for (diff_entry_list_t::iterator d = entries->begin(); d != entries->end(); d++) {
+                if (((*d)->_type != RA) || ((*d)->_id != kept[j]._evidence[v])) continue;
+                (**d)[GENE_CONVERSION_CANDIDATE_TRACT] = tract;
+                (**d)[GENE_CONVERSION_CANDIDATE_DONOR] = donor;
+              }
+            }
+          }
+          proposed.erase(id);
+          num_taken_back++;
+        }
+      }
+      if (num_taken_back) gd.sort();
+      return num_taken_back;
+    }
+
   } // anonymous namespace
 
-  int32_t MutationPredictor::predict_gene_conversions(cGenomeDiff& gd, const cGeneConversionOptions& options)
+  int32_t MutationPredictor::predict_gene_conversions(cGenomeDiff& gd, const cGeneConversionOptions& options,
+                                                      map<string, vector<cDiffEntry> >* replaced_by_con)
   {
     const int32_t k = options.seed_length;
     const size_t num_seqs = ref_seq_info.size();
@@ -3862,6 +3957,15 @@ namespace breseq {
     }
     cGCKmerIndex index;
     index.build(fwd, k);
+
+    // Marks left by an earlier prediction on this diff are stale.
+    {
+      diff_entry_list_t* entries = gd.get_mutable_list_ptr();
+      for (diff_entry_list_t::iterator it = entries->begin(); it != entries->end(); it++) {
+        (*it)->erase(GENE_CONVERSION_CANDIDATE_TRACT);
+        (*it)->erase(GENE_CONVERSION_CANDIDATE_DONOR);
+      }
+    }
 
     // Sort the mutations into the eligible ones, which become the mutated sequences, and the
     // rest, which become bases no tract may cover.
@@ -3921,6 +4025,8 @@ namespace breseq {
 
     int32_t num_created = 0;
     vector<uint32_t> found;
+    map<string, vector<cDiffEntry> > replaced_here;
+    map<string, vector<cDiffEntry> >& replaced = replaced_by_con ? *replaced_by_con : replaced_here;
 
     for (size_t m = 0; m < members.size(); m++) {
       cGCMember& member = members[m];
@@ -4005,7 +4111,9 @@ namespace breseq {
             const cGCMember& candidate = members[it->second];
             if (!candidate.removed && (candidate.footprint_end <= r)) hit.explained.push_back(it->second);
           }
-          if (static_cast<int32_t>(hit.explained.size()) < options.minimum_mutations) continue;
+          // One mutation is enough to propose a tract; whether it stands is decided once every
+          // tract is known (gc_take_back_unsupported).
+          if (hit.explained.empty()) continue;
           if (hit.identical_length() < options.minimum_identical_length) continue;
 
           if (!accepted || gc_hit_better(hit, best)) { best = hit; accepted = true; }
@@ -4071,6 +4179,10 @@ namespace breseq {
       }
       diff_entry_ptr_t added = gd.add(con, true);
       num_created++;
+      {
+        vector<cDiffEntry>& kept = replaced[added->_id];
+        for (size_t j = 0; j < best.explained.size(); j++) kept.push_back(*members[best.explained[j]].mut);
+      }
 
       // No later tract may overlap this one.
       for (int32_t i = ma; i <= mb; i++) ms.blocked[i] = 1;
@@ -4082,6 +4194,12 @@ namespace breseq {
     }
 
     gd.sort();
+    // A caller that asked for the replaced mutations decides for itself which tracts stand.
+    if (!replaced_by_con) {
+      set<string> ids;
+      for (map<string, vector<cDiffEntry> >::iterator it = replaced.begin(); it != replaced.end(); it++) ids.insert(it->first);
+      num_created -= gc_take_back_unsupported(gd, ref_seq_info, fwd, ids, replaced, set<string>(), options.minimum_mutations, options.verbose);
+    }
     return num_created;
   }
 
@@ -4296,6 +4414,7 @@ namespace breseq {
     // What the reads said about one candidate.
     struct cGCReadTract {
       bool    is_conversion;
+      bool    is_candidate;             // refused only because the run has too few columns
       int32_t tract_start, tract_end;   // recipient coordinates, maximal identical extent
       int32_t n_columns;                // informative columns in the run
       vector<int32_t> run_positions;    // every discriminating position from the run's first column to its last
@@ -4344,6 +4463,7 @@ namespace breseq {
 
       cGCReadTract result;
       result.is_conversion = false;
+      result.is_candidate = false;
       result.tract_start = result.tract_end = 0;
       result.n_columns = 0;
       result.depth_ratio = 0.0;
@@ -4391,6 +4511,13 @@ namespace breseq {
         if ((s != snp_base.end()) && (s->second != columns[i].donor)) wall[i] = true;
         if (gc_intervals_hit(bounds, columns[i].x, columns[i].x)) wall[i] = true;
         informative[i] = columns[i].x_unique;
+        // The ungapped frame cannot be trusted where the homology ends. An insertion or deletion
+        // between the copies shifts it, so every base from there on differs; when that happens in
+        // the last few bases of a homology window the window still passes, and the shifted bases
+        // look like a run of columns. No read of the recipient's own sequence can sit across them
+        // either, so they all "read the donor". Five such columns in six bases at the edge of an
+        // rRNA copy once passed for a conversion. Columns within k of a block end are not read.
+        if ((columns[i].x - block_start < k) || (block_end - columns[i].x < k)) informative[i] = false;
       }
 
       // Maximal runs of donor-reading informative columns that neither a wall nor a trusted column
@@ -4422,7 +4549,35 @@ namespace breseq {
       if ((best_first < 0) || (best_in_seed == 0)) { result.reason = "no donor-reading column in the seed"; return result; }
       result.n_columns = best_count;
       for (int32_t i = best_first; i <= best_last; i++) result.run_positions.push_back(columns[i].x);
-      if (result.n_columns < kMinColumns) { result.reason = "fewer than " + to_string(kMinColumns) + " donor-reading columns"; return result; }
+      auto set_maximal_extent = [&]() {
+        // The maximal extent: from the run's outermost columns, every base that still matches the donor
+        // (a SNP reading the donor base counts as matching), up to the next difference, the next other
+        // mutation, or the end of homology.
+        int32_t lo = columns[best_first].x, hi = columns[best_last].x;
+        const int32_t len = R.size();
+        while (lo - 1 >= 1) {
+          int32_t x = lo - 1;
+          if (gc_intervals_hit(bounds, x, x)) break;
+          char d = gc_donor_base(m, fwd, rc, x);
+          if (d == 'N') break;
+          map<int32_t, char>::const_iterator s = snp_base.find(x);
+          char r = (s != snp_base.end()) ? s->second : R[x-1];
+          if (r != d) break;
+          lo = x;
+        }
+        while (hi + 1 <= len) {
+          int32_t x = hi + 1;
+          if (gc_intervals_hit(bounds, x, x)) break;
+          char d = gc_donor_base(m, fwd, rc, x);
+          if (d == 'N') break;
+          map<int32_t, char>::const_iterator s = snp_base.find(x);
+          char r = (s != snp_base.end()) ? s->second : R[x-1];
+          if (r != d) break;
+          hi = x;
+        }
+        result.tract_start = lo;
+        result.tract_end = hi;
+      };
 
       // Depth: inside the run, reads carrying the donor's base come from both copies, so there are
       // twice as many of them as the donor alone provides; a deleted recipient provides none. They
@@ -4482,35 +4637,17 @@ namespace breseq {
         }
       }
 
+      // Too few columns to call. With the donor's alleles at doubled depth all the same, the place is
+      // worth marking as a possible conversion; without that it is an ordinary repeat, where a column
+      // no read covers "reads the donor" for free.
+      if (result.n_columns < kMinColumns) {
+        result.reason = "fewer than " + to_string(kMinColumns) + " donor-reading columns";
+        if (result.depth_ratio >= kMinDepthRatio) { result.is_candidate = true; set_maximal_extent(); }
+        return result;
+      }
       if (result.depth_ratio < kMinDepthRatio) { result.reason = "donor-allele depth not doubled (ratio " + to_string(result.depth_ratio, 2) + ")"; return result; }
 
-      // The maximal extent: from the run's outermost columns, every base that still matches the donor
-      // (a SNP reading the donor base counts as matching), up to the next difference, the next other
-      // mutation, or the end of homology.
-      int32_t lo = columns[best_first].x, hi = columns[best_last].x;
-      const int32_t len = R.size();
-      while (lo - 1 >= 1) {
-        int32_t x = lo - 1;
-        if (gc_intervals_hit(bounds, x, x)) break;
-        char d = gc_donor_base(m, fwd, rc, x);
-        if (d == 'N') break;
-        map<int32_t, char>::const_iterator s = snp_base.find(x);
-        char r = (s != snp_base.end()) ? s->second : R[x-1];
-        if (r != d) break;
-        lo = x;
-      }
-      while (hi + 1 <= len) {
-        int32_t x = hi + 1;
-        if (gc_intervals_hit(bounds, x, x)) break;
-        char d = gc_donor_base(m, fwd, rc, x);
-        if (d == 'N') break;
-        map<int32_t, char>::const_iterator s = snp_base.find(x);
-        char r = (s != snp_base.end()) ? s->second : R[x-1];
-        if (r != d) break;
-        hi = x;
-      }
-      result.tract_start = lo;
-      result.tract_end = hi;
+      set_maximal_extent();
       result.is_conversion = true;
       return result;
     }
@@ -4768,10 +4905,16 @@ namespace breseq {
     }
 
     // The SNP-driven step: whatever the RA evidence called that together is an exact copy of a donor.
+    // One mutation is enough to PROPOSE a tract, because the reads get to confirm it: inside a
+    // conversion breseq calls nothing, so a single SNP at its edge is often all the RA evidence
+    // there is. A proposal that the reads then do not confirm, and that explains fewer mutations
+    // than options.minimum_mutations, is taken back below.
     cGeneConversionOptions options;
     options.verbose = verbose;
     options.seed_length = k;
-    predict_gene_conversions(gd, options);
+    map<string, vector<cDiffEntry> > replaced_by_con;
+    set<string> confirmed;
+    predict_gene_conversions(gd, options, &replaced_by_con);
     set<string> new_cons;
     {
       diff_entry_list_t cons = gd.get_list(make_vector<gd_entry_type>(CON));
@@ -4839,6 +4982,7 @@ namespace breseq {
                                          "CON " + con._id + " " + seq_id + ":" + to_string(P) + "-" + to_string(Q));
           if (!t.is_conversion) { if (verbose) cerr << "    not extended: " << t.reason << endl; continue; }
           if ((t.tract_start > P) || (t.tract_end < Q)) { if (verbose) cerr << "    not extended: the reads' tract does not contain it" << endl; continue; }
+          confirmed.insert(con._id);
 
           // Same-event CONs the tract reaches are absorbed whole: their interiors are verified too.
           set<int32_t> supported(t.run_positions.begin(), t.run_positions.end());
@@ -4923,6 +5067,8 @@ namespace breseq {
             continue;
           }
 
+          bool made_con = false;
+          string candidate_tract, candidate_donor;
           for (size_t c = 0; (c < ranked.size()) && (static_cast<int32_t>(c) < kMaxDonorCandidates) && (ranked[c].votes >= min_votes); c++) {
             const cGCMapping& m = ranked[c].mapping;
             W.rebuild(gd, ref_seq_info, fwd, "", &m);
@@ -4932,7 +5078,17 @@ namespace breseq {
                                            avg_cov[recip_tid], avg_cov[m.donor_tid], k, verbose,
                                            "MC " + m_item._id + " " + seq_id + ":" + to_string(ms) + "-" + to_string(me)
                                            + " (donor candidate " + to_string(c + 1) + ", " + to_string(ranked[c].votes) + "/" + to_string(samples) + " votes)");
-            if (!t.is_conversion) { if (verbose) cerr << "    not a conversion: " << t.reason << endl; continue; }
+            if (!t.is_conversion) {
+              if (verbose) cerr << "    not a conversion: " << t.reason << endl;
+              // A donor whose alleles the reads carry at one or two columns: too little to call,
+              // enough to mark the MC. The best-voted such donor is the one named.
+              if (t.is_candidate && candidate_tract.empty()) {
+                candidate_tract = seq_id + ":" + to_string(t.tract_start) + "-" + to_string(t.tract_end);
+                candidate_donor = ref_seq_info[m.donor_tid].m_seq_id + ":" + to_string(gc_donor_pos(m, donor_len, t.tract_start))
+                  + "-" + to_string(gc_donor_pos(m, donor_len, t.tract_end));
+              }
+              continue;
+            }
             // The tract must explain this MC: most of the shorter of the two lies inside the other.
             {
               int32_t overlap = min(me, t.tract_end) - max(ms, t.tract_start) + 1;
@@ -4982,12 +5138,25 @@ namespace breseq {
               gc_merge_evidence(con, *snp);
               gc_remove_entry(gd, snp);
             }
+            // The MC that led here is this CON's evidence whatever its extent: a repeat next to the
+            // tract stretches the MC's uncertain ends far past it, and the containment rule of
+            // attach_gene_conversion_evidence would then leave the CON citing nothing.
+            con._evidence.push_back(m_item._id);
+            for (diff_entry_list_t::iterator jt = mc.begin(); jt != mc.end(); jt++) {
+              if (&(**jt) == &m_item) { mc.erase(jt); break; }
+            }
             diff_entry_ptr_t added = gd.add(con, true);
             gd.sort();
             new_cons.insert(added->_id);
             num_from_mc++;
+            made_con = true;
             if (verbose) cerr << "    predicted " << added->as_string() << endl;
             break;
+          }
+          if (!made_con && !candidate_tract.empty()) {
+            m_item[GENE_CONVERSION_CANDIDATE_TRACT] = candidate_tract;
+            m_item[GENE_CONVERSION_CANDIDATE_DONOR] = candidate_donor;
+            if (verbose) cerr << "    marked as a possible gene conversion: " << candidate_tract << " from " << candidate_donor << endl;
           }
         }
       }
@@ -5029,12 +5198,25 @@ namespace breseq {
           a[SIZE] = to_string(n(a[SIZE]) + n(b[SIZE]));
           a[REGION] = ref_seq_info[at].m_seq_id + ":" + to_string(a1) + "-" + to_string(b2);
           gc_merge_evidence(a, b);
+          {
+            vector<cDiffEntry>& into = replaced_by_con[a._id];
+            const vector<cDiffEntry>& from = replaced_by_con[b._id];
+            into.insert(into.end(), from.begin(), from.end());
+          }
           new_cons.erase(b._id);
           gc_remove_entry(gd, *jt);
           if (verbose) cerr << "  joined two frames of one conversion: " << a.as_string() << endl;
           merged = true;
         }
       }
+    }
+
+    // Take back the tracts that rest on too little: see gc_take_back_unsupported.
+    {
+      vector<string> fwd(ref_seq_info.size());
+      for (size_t tid = 0; tid < ref_seq_info.size(); tid++) fwd[tid] = ref_seq_info[tid].m_fasta_sequence.get_sequence();
+      int32_t num_taken_back = gc_take_back_unsupported(gd, ref_seq_info, fwd, new_cons, replaced_by_con, confirmed, options.minimum_mutations, verbose);
+      if (verbose) cerr << "  " << num_taken_back << " CON taken back." << endl;
     }
 
     // Claim what a conversion leaves behind.

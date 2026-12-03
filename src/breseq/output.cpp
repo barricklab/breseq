@@ -269,6 +269,7 @@ string header_style_string()
   ss << ".gray_table_row {background-color: rgb(230,230,245);}"            << endl;
   ss << ".polymorphism_table_row {background-color: rgb(160,255,160);}"    << endl;   // light green
   ss << ".highlight_table_row {background-color: rgb(192,255,255);}"       << endl;   // light cyan
+  ss << ".gene_conversion_candidate_table_row {background-color: rgb(200,225,255);}" << endl;   // light blue
   ss << ".reject_table_row {background-color: rgb(255,200,165);}"          << endl;
   ss << ".user_defined_table_row {background-color: rgb(255,255,0);}"      << endl;   // yellow
   ss << ".information_table_row {background-color: rgb(200,255,255);}"     << endl;
@@ -2348,6 +2349,14 @@ string to_underline_red_codon(const string& _codon_ref_seq, const string& _codon
   return ss.str();
 }
 
+// The tooltip of a row marked as a possible gene conversion (GENE_CONVERSION_CANDIDATE_*).
+string gene_conversion_candidate_note(cDiffEntry& item)
+{
+  string note = "Possible gene conversion from " + item[GENE_CONVERSION_CANDIDATE_DONOR];
+  if (item.entry_exists(GENE_CONVERSION_CANDIDATE_TRACT)) note += " (tract " + item[GENE_CONVERSION_CANDIDATE_TRACT] + ")";
+  return note;
+}
+
 string html_read_alignment_table_string(diff_entry_list_t& list_ref, bool show_details, const string& title, const string& relative_link)
 {
   if (list_ref.size()==0) return "";
@@ -2413,9 +2422,14 @@ string html_read_alignment_table_string(diff_entry_list_t& list_ref, bool show_d
     if (is_polymorphism) {
       row_class = "polymorphism_table_row";
     }
+    string row_title;
+    if (c.entry_exists(GENE_CONVERSION_CANDIDATE_DONOR)) {
+      if (!is_polymorphism) row_class = "gene_conversion_candidate_table_row";
+      row_title = " title=\"" + gene_conversion_candidate_note(c) + "\"";
+    }
     
     // Start building a single table row
-    ss << start_tr("class=\"" + row_class + "\"");
+    ss << start_tr("class=\"" + row_class + "\"" + row_title);
     if (link) {
       ss << td(a(relative_link + c[_EVIDENCE_FILE_NAME], "*"));
     }
@@ -2657,7 +2671,10 @@ string html_missing_coverage_table_string(diff_entry_list_t& list_ref, bool show
   {
     cDiffEntry& c =  **itr;
 
-    ss << "<tr>" << endl;
+    if (c.entry_exists(GENE_CONVERSION_CANDIDATE_DONOR))
+      ss << "<tr class=\"gene_conversion_candidate_table_row\" title=\"" << gene_conversion_candidate_note(c) << "\">" << endl;
+    else
+      ss << "<tr>" << endl;
     if (link)
     {
       ss << td(a(relative_link + c[_SIDE_1_EVIDENCE_FILE_NAME], "*")) << endl;
@@ -5673,6 +5690,7 @@ void Html_Mutation_Table_String::Item_Lines()
 // #   ####################
 // #
   size_t row_num = 0;
+  bool any_gene_conversion_candidate = false;
 
   stringstream ss;
   ss << "<!-- Item Lines -->" << endl;
@@ -5775,8 +5793,16 @@ void Html_Mutation_Table_String::Item_Lines()
     // ###### PRINT THE TABLE ROW ####
     // Emit a hidden, render-safe data-key (<id>_<type>_<position>) so a downstream tool
     // can find/replace a row by its mutation key (matches gdtools PHYLOGENY's key file).
+    // A mutation that could be part of a gene conversion that was not called as one is light blue,
+    // unless the row is already colored as a polymorphism.
+    string row_title;
+    if (mut.entry_exists(GENE_CONVERSION_CANDIDATE_DONOR)) {
+      any_gene_conversion_candidate = true;
+      if (row_class != "polymorphism_table_row") row_class = "gene_conversion_candidate_table_row";
+      row_title = " title=\"" + gene_conversion_candidate_note(mut) + "\"";
+    }
     ss << endl << "<!-- Print The Table Row -->" << endl;
-    ss << start_tr("class=\"" + row_class + "\" data-key=\"" + mut.to_key() + "\"") << endl;
+    ss << start_tr("class=\"" + row_class + "\" data-key=\"" + mut.to_key() + "\"" + row_title) << endl;
 
     if (!settings.no_evidence) {
       
@@ -5833,6 +5859,13 @@ void Html_Mutation_Table_String::Item_Lines()
   } //##### END TABLE ROW ####
   
   ss << "</tbody>" << endl;
+
+  if (any_gene_conversion_candidate) {
+    ss << "<tr class=\"gene_conversion_candidate_table_row\">" << endl;
+    ss << td("colspan=\"" + to_string(total_cols) + "\"",
+             "Light blue: possible gene conversion. The change makes this sequence match another copy of it in the reference, but there is too little evidence to call a conversion. Hover over a row for the donor.");
+    ss << "</tr>" << endl;
+  }
   
   if (options.legend_row) {
     ss << "<tr>" << endl;

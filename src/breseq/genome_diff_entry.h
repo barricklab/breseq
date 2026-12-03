@@ -48,6 +48,11 @@ namespace breseq {
   extern const char* POSITION;
   extern const char* INSERT_POSITION;
   extern const char* PHYLOGENY_ID;
+  //! A mutation or evidence item that could be part of a gene conversion that was not called as a
+  //! CON: the recipient tract and the donor region the CON would have had (seq_id:start-end, the
+  //! donor written backwards when it is on the reverse strand).
+  extern const char* GENE_CONVERSION_CANDIDATE_TRACT;
+  extern const char* GENE_CONVERSION_CANDIDATE_DONOR;
   extern const char* FREQUENCY;
   //! Confidence limits on FREQUENCY, reported by every evidence type that reports a frequency.
   //! One-sided 95% per endpoint (90% two-sided). The frequency cutoffs test THESE, not FREQUENCY.

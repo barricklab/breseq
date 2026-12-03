@@ -505,7 +505,8 @@ paralog (IS, rRNA-operon and prophage regions) and none matched by the curated g
 every mutation call unchanged. The cost,
 accepted knowingly: an event between two DIVERGED repeat copies puts its real pairs inside the
 counting margin too, so they stop counting -- `tests/long_ltee_ara_m1_40k_pe36` loses the 46-pair DP
-behind its 23,293-bp DEL at 2031703 and `long_ltee_ara_p3_30k_pe150` the two DPs behind CON 1604567.
+behind its 23,293-bp DEL at 2031703 and `long_ltee_ara_p3_30k_pe150` the two DPs behind CON 1604567
+(now reported as SNP 1604632 marked as a possible gene conversion).
 Both calls stand on their MC/JC/RA evidence, but a call that rested on such a DP alone would be lost.
 
 **Pair handling is linear, so pairs across a circular origin are lost — FUTURE WORK.** Nothing in
@@ -695,6 +696,46 @@ and nothing ties its pieces together. The case seen:
   polymorphic IS insertion, ~40%". The same could apply to other predictors (DEL from MC+JC, AMP,
   INV).
 - **Until then:** use `-p` for samples that are not clonal.
+
+**A gene conversion (`CON`) needs more than one coincidence** (`predictGeneConversions`,
+`predict_gene_conversions`, `mutation_predictor.cpp`). A CON is proposed two ways: from called
+SNP/INS/DEL/SUB mutations that make a stretch of at least 50 bp identical to another place in the
+reference, and from an MC whose reads turn out to sit at a donor copy. Each needed a limit.
+- **A tract must explain two mutations, or be confirmed by the reads** (`gc_take_back_unsupported`,
+  `cGeneConversionOptions::minimum_mutations`, default 2; `gdtools NORMALIZE --con-minimum-mutations`).
+  - **Why one is not enough:** a base change where two copies differ lands on the other copy's base
+    one time in three. A deletion between two short direct repeats leaves a junction that reads like
+    any third copy of the repeat, and it used to be rewritten as a CON replacing hundreds of bases
+    with a shorter "donor".
+  - **One mutation still proposes a tract in the pipeline.** Inside a real conversion breseq calls
+    nothing, so a single SNP at its edge is often all the RA evidence there is. The proposal stands
+    when the reads confirm it (`gc_read_tract`: three donor-reading columns and doubled donor-allele
+    depth), and is taken back otherwise, with the original mutation restored.
+  - **Support is counted per event:** neighbouring tracts with the same donor in the same ungapped
+    frame count together, so a conversion split in two by a mutation of its own inside it stands.
+- **Columns within a k-mer (20 bp) of where the homology ends are not read.** An indel between the
+  copies shifts the ungapped frame, so every base from there on differs. When that falls in the
+  last few bases of a homology window the window still passes, and the shifted bases look like a
+  run of donor-reading columns. Five such columns in six bases at the edge of an rRNA copy passed
+  for a conversion. (Counting close columns once was tried first and lost a real 3.5-kb rhs
+  conversion in `tests/long_ltee_ara_m1_40k_pe36`, whose columns come in tight groups.)
+- **What falls short is marked, not dropped** (`gene_conversion_candidate_tract`,
+  `gene_conversion_candidate_donor`: the POSITION/SIZE and REGION the CON would have had).
+  - **On a mutation and its RA evidence:** when its proposed tract was taken back.
+  - **On an unassigned MC:** when a donor had one or two donor-reading columns and doubled
+    donor-allele depth. The depth condition matters: without it every ordinary repeat MC is marked,
+    because a column no read covers "reads the donor" for free.
+  - **In the HTML:** marked rows are light blue in the mutation, RA and MC tables, with the donor
+    in the row's tooltip and a one-line note under the mutation table. Polymorphism green wins when
+    both apply.
+  - **Stale marks:** each prediction clears them first, so `gdtools NORMALIZE` on its own output
+    gives the same file.
+- **A CON made from an MC cites that MC**, whatever its extent. A repeat beside the tract stretches
+  the MC's uncertain ends far past it, and the containment rule in
+  `attach_gene_conversion_evidence` then left the CON with no evidence at all.
+- **Known weak point:** when every donor column is shared with sister copies, the depth test
+  expects one average coverage per reference copy. A family at more copies in the sample than in
+  the reference, or in a high-coverage region, passes it without a conversion.
 
 **MC at the end of a linear sequence is usually the coverage taper, and is ignored as
 `SEQUENCE_END`.** No read runs past the end of a linear molecule, so depth falls off over about one

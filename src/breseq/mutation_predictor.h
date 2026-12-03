@@ -61,7 +61,13 @@ namespace breseq {
   //! of Settings so that gdtools NORMALIZE, which has no Settings of its own, and the pipeline
   //! can both drive it.
   struct cGeneConversionOptions {
-    //! A CON is only made when its identical stretch explains at least this many mutations.
+    //! A CON stands only when its event explains at least this many mutations. An event is a run of
+    //! neighbouring tracts with the same donor in the same ungapped frame, so a conversion split by
+    //! a mutation of its own inside it counts as one. One mutation that produces another copy's
+    //! base is weak evidence: a base change lands on it one time in three, and a deletion between
+    //! short direct repeats reads like any third copy of the repeat. In the pipeline a tract the
+    //! reads confirm stands whatever this is. A tract that does not stand is taken back and its
+    //! mutations are marked with GENE_CONVERSION_CANDIDATE_TRACT / _DONOR.
     int32_t minimum_mutations;
     //! The converted recipient must match the donor exactly, without gaps, over a stretch at
     //! least this long that contains every replaced mutation.
@@ -71,7 +77,7 @@ namespace breseq {
     bool    verbose;
 
     cGeneConversionOptions()
-      : minimum_mutations(1)
+      : minimum_mutations(2)
       , minimum_identical_length(50)
       , seed_length(20)
       , verbose(false)
@@ -233,14 +239,13 @@ namespace breseq {
     //! base(s) and the reference did not. There is no notion of a cluster: a stretch absorbs
     //! every explained mutation it reaches, however far apart they are, which is what an rRNA
     //! operon needs. The best hit (most mutations explained, then the longest identical stretch)
-    //! is accepted when it explains at least minimum_mutations and the identical stretch is at
-    //! least minimum_identical_length long.
+    //! is proposed when the identical stretch is at least minimum_identical_length long, and
+    //! stands when its event explains at least minimum_mutations (see cGeneConversionOptions).
     //!
     //! The CON written has the MAXIMAL extent: its tract is the whole identical stretch, every
     //! base the converted recipient shares with the donor. Every tract inside that stretch that
     //! still covers the mutations applies to the same genome, so the widest one is the canonical
-    //! form, and it is the only form that says which strand the donor is on when the conversion
-    //! changed a single base. A stretch never covers a base that belongs to any other mutation
+    //! form. A stretch never covers a base that belongs to any other mutation
     //! (one that is polymorphic, pinned by within/before/mediated/between, of another type, or a
     //! CON already made), so tracts never overlap and a de novo SNP inside a converted region
     //! yields two CON entries around a SNP rather than a CON with a SNP inside it (VALIDATE would
@@ -256,7 +261,11 @@ namespace breseq {
     //!
     //! Returns the number of CON entries created. gd is left sorted. The donor is read from the
     //! reference as APPLY reads it, so the caller's APPLY-based self-check is a genuine test.
-    int32_t predict_gene_conversions(cGenomeDiff& gd, const cGeneConversionOptions& options);
+    //!
+    //! replaced_by_con, when given, receives the mutations each new CON replaced, keyed by the
+    //! CON's id, so that a caller can take a CON back.
+    int32_t predict_gene_conversions(cGenomeDiff& gd, const cGeneConversionOptions& options,
+                                     map<string, vector<cDiffEntry> >* replaced_by_con = NULL);
 
     //! The pipeline's gene conversion step. Runs predict_gene_conversions on the mutations the RA
     //! evidence produced, then reads the alignments to do what those mutations cannot: inside a
