@@ -19,6 +19,7 @@ EXPECTED_OUTPUTS[0]="${SELF}/expected.gd"
 TESTCMD="\
     ${GDTOOLS} \
         NORMALIZE \
+        --predict-gene-conversions \
         -o ${SELF}/output.gd \
         -r ${DATADIR}/REL606/REL606.fragment.gbk \
         ${SELF}/input.gd \

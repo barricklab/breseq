@@ -21,6 +21,7 @@ EXPECTED_OUTPUTS[0]="${SELF}/expected.gd"
 TESTCMD="\
     ${GDTOOLS} \
         NORMALIZE \
+        --predict-gene-conversions \
         -o ${SELF}/output.gd \
         -r ${DATADIR}/gene_conversion/gene_conversion.fna \
         ${SELF}/input.gd \

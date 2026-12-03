@@ -66,9 +66,13 @@ namespace breseq {
     //! a mutation of its own inside it counts as one. One mutation that produces another copy's
     //! base is weak evidence: a base change lands on it one time in three, and a deletion between
     //! short direct repeats reads like any third copy of the repeat. In the pipeline a tract the
-    //! reads confirm stands whatever this is. A tract that does not stand is taken back and its
-    //! mutations are marked with GENE_CONVERSION_CANDIDATE_TRACT / _DONOR.
+    //! reads confirm stands whatever this is. A tract that does not stand is taken back.
     int32_t minimum_mutations;
+    //! Whether CON mutations are made at all. Off by default, in the pipeline
+    //! (--predict-gene-conversions) and in gdtools NORMALIZE alike: a conversion is often not
+    //! decidable from short reads. Either way, every mutation left that matches another copy of its
+    //! sequence is marked with POSSIBLE_DONORS.
+    bool    call_conversions;
     //! The converted recipient must match the donor exactly, without gaps, over a stretch at
     //! least this long that contains every replaced mutation.
     int32_t minimum_identical_length;
@@ -78,6 +82,7 @@ namespace breseq {
 
     cGeneConversionOptions()
       : minimum_mutations(2)
+      , call_conversions(false)
       , minimum_identical_length(50)
       , seed_length(20)
       , verbose(false)
@@ -264,10 +269,24 @@ namespace breseq {
     //!
     //! replaced_by_con, when given, receives the mutations each new CON replaced, keyed by the
     //! CON's id, so that a caller can take a CON back.
+    //!
+    //! With options.call_conversions off no CON is made. Unless replaced_by_con is given (the
+    //! caller then marks for itself, once it has decided which tracts stand), mark_possible_donors
+    //! runs at the end.
     int32_t predict_gene_conversions(cGenomeDiff& gd, const cGeneConversionOptions& options,
                                      map<string, vector<cDiffEntry> >* replaced_by_con = NULL);
 
-    //! The pipeline's gene conversion step. Runs predict_gene_conversions on the mutations the RA
+    //! Mark every consensus SNP/INS/DEL/SUB that, once applied, leaves at least
+    //! options.minimum_identical_length bases identical to another place in the reference: it and
+    //! its RA evidence get POSSIBLE_DONORS, listing every such place. Uses the same search as
+    //! predict_gene_conversions, which proposes only the best of them.
+    void mark_possible_donors(cGenomeDiff& gd, const cGeneConversionOptions& options);
+
+    //! The pipeline's gene conversion step. It always runs. Without --predict-gene-conversions it
+    //! makes no CON: it marks the mutations (mark_possible_donors) and the unassigned missing
+    //! coverage whose reads carry a donor's alleles with POSSIBLE_DONORS, and stops there. With the
+    //! option it does the following, and marks what is left.
+    //! Runs predict_gene_conversions on the mutations the RA
     //! evidence produced, then reads the alignments to do what those mutations cannot: inside a
     //! converted tract breseq calls nothing, because the reads there either tie between the two
     //! copies and are discarded as redundant, or match the donor and are placed there. The SNPs

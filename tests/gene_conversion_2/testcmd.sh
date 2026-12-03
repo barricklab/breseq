@@ -41,6 +41,7 @@ TESTCMD=" \
         --stdev 30 \
         --seed 1 \
     && ${BRESEQ} \
+        --predict-gene-conversions \
         ${BRESEQ_TEST_THREAD_ARG} \
         -o ${SELF} \
         -r ${SELF}/output.reference.fna \

@@ -628,6 +628,28 @@ operon elsewhere. It is converted into the origin junction rather than left to c
 In the short suite this moved evidence only, in the two `tmv_plasmid_circular_deletion_*` tests,
 where the true junction is not the exact join.
 
+**A small mutation on a circular origin gets its frequency from the exact origin junction**
+(`assign_origin_junction_frequencies`, `resolve_alignments.cpp`). A base change, insertion or small
+deletion at the first or last bases of a circular sequence is a junction that joins the two ends
+without being flush to both, or that carries unique read sequence (`predictJCtoINSorSUBorDEL`).
+- **Why it had no frequency:** a JC's frequency compares its reads with the reference reads at its
+  two sides. Here the reads without the mutation cross the origin too, so they are at neither side:
+  they are on the exact origin junction. The junction came out `frequency=NA`,
+  `prediction=unknown`, and the predictor lets `unknown` through.
+- **What went wrong:** a base that is mixed in the sample at position 1 of a high-copy plasmid
+  became a consensus SUB. Applied to the reference, it came back as the opposite SUB.
+- **The rule:** all such junctions on one sequence, with that sequence's exact origin junction, are
+  the alleles at the origin. A junction's frequency is its reads per register over the sum for the
+  set, and its bounds use the set's summed effective depth. Only a junction whose frequency is NA
+  is given one, and a rejected one is left alone. With no exact origin junction (every read has the
+  mutation) the frequency is 1 and the call is unchanged.
+- **The test:** the second sequence of `tests/tied_origin_copy`.
+- **What remains:** the evenness test still expects each junction to have the whole sequence's read
+  starts. At ordinary depth a half-and-half mixture at the origin gives each of the two junctions
+  half of them, both are rejected `COVERAGE_EVENNESS_SKEW`, and the ends show as unknown coverage
+  with a DP across the origin. It only works out when depth saturates the registers, as on a
+  high-copy plasmid, which is why the test's sequence is at about 1200x.
+
 **Reads that TIE a junction with another place in the reference** (`resolve_alignments.cpp`).
 
 **How routing treats a tie.** A read is routed to a junction only when its best junction alignment
@@ -697,10 +719,44 @@ and nothing ties its pieces together. The case seen:
   INV).
 - **Until then:** use `-p` for samples that are not clonal.
 
-**A gene conversion (`CON`) needs more than one coincidence** (`predictGeneConversions`,
-`predict_gene_conversions`, `mutation_predictor.cpp`). A CON is proposed two ways: from called
-SNP/INS/DEL/SUB mutations that make a stretch of at least 50 bp identical to another place in the
-reference, and from an MC whose reads turn out to sit at a donor copy. Each needed a limit.
+**Gene conversions (`CON`) are not called by default; what could be one is marked**
+(`predictGeneConversions`, `predict_gene_conversions`, `mark_possible_donors`,
+`mutation_predictor.cpp`). Whether a stretch was converted is often not decidable from short
+reads, and each rule added to decide it made another case wrong.
+- **The switch:** `breseq --predict-gene-conversions` and `gdtools NORMALIZE
+  --predict-gene-conversions` (`cGeneConversionOptions::call_conversions`). The old
+  `--no-gene-conversion-prediction` and `--no-gene-conversion` are still accepted and do nothing.
+- **The mark, with or without the switch:** `possible_donors=`, a comma-separated list of
+  `seq_id:position(strand)` or `seq_id:start-end(strand)`. Coordinates are forward-strand, low to
+  high, and the strand is the donor's relative to the item. They are the donor bases that
+  correspond to the item itself, not a tract: a SNP's base, the new bases of an INS or SUB, the two
+  bases on either side of a DEL, the stretch homologous to an MC.
+  - **On a SNP/INS/DEL/SUB and its RA evidence:** when, with the mutation applied, at least 50 bp
+    around it is identical to another place in the reference. Every such place is listed. The
+    search is the one that proposes CONs (`gc_find_donor_hits`), which takes only the best.
+  - **On an unassigned MC:** every homologous copy (up to 20 are read) where the reads carry the
+    donor's alleles at doubled depth, whether or not that would be enough to call a CON. The depth
+    condition matters: without it every ordinary repeat MC is marked, because a column no read
+    covers "reads the donor" for free.
+  - **Not on what a called CON absorbed.** The CON names its donor.
+  - **In the HTML:** marked rows are light blue in the mutation, RA and MC tables, with the first
+    few donors in the row's tooltip and a one-line note under the mutation table. The evidence
+    page of an RA or MC lists them all, as `coordinate (+)`, `coordinate (–)` or
+    `coordinate1–coordinate2 (+)`. Polymorphism green wins when both apply.
+  - **Stale marks:** each prediction clears them on mutations and RA first, so `gdtools NORMALIZE`
+    on its own output gives the same file. An MC's mark is left alone there: only the pipeline has
+    the reads to make it.
+- **The tests:** `gene_conversion_1`, `gene_conversion_2` and `gdtools_normalize_5`, `_6`, `_7`,
+  `_9` ask for calling. `gdtools_normalize_8` and the third sequence of `tied_origin_copy` check
+  the marks at the default. The long tests run at the default, so no long test calls a CON any
+  more: the rhs conversion of `long_ltee_ara_m1_40k_pe36` and the ldrD ones of
+  `long_ltee_ara_p3_30k_pe150`, cited below, are now a marked MC and four marked SNPs. A change
+  to the calling rules has to be checked on those two with `--predict-gene-conversions` by hand.
+
+The rest of this section is what calling does when it is asked for. A CON is proposed two ways:
+from called SNP/INS/DEL/SUB mutations that make a stretch of at least 50 bp identical to another
+place in the reference, and from an MC whose reads turn out to sit at a donor copy. Each needed a
+limit.
 - **A tract must explain two mutations, or be confirmed by the reads** (`gc_take_back_unsupported`,
   `cGeneConversionOptions::minimum_mutations`, default 2; `gdtools NORMALIZE --con-minimum-mutations`).
   - **Why one is not enough:** a base change where two copies differ lands on the other copy's base
@@ -719,23 +775,51 @@ reference, and from an MC whose reads turn out to sit at a donor copy. Each need
   run of donor-reading columns. Five such columns in six bases at the edge of an rRNA copy passed
   for a conversion. (Counting close columns once was tried first and lost a real 3.5-kb rhs
   conversion in `tests/long_ltee_ara_m1_40k_pe36`, whose columns come in tight groups.)
-- **What falls short is marked, not dropped** (`gene_conversion_candidate_tract`,
-  `gene_conversion_candidate_donor`: the POSITION/SIZE and REGION the CON would have had).
-  - **On a mutation and its RA evidence:** when its proposed tract was taken back.
-  - **On an unassigned MC:** when a donor had one or two donor-reading columns and doubled
-    donor-allele depth. The depth condition matters: without it every ordinary repeat MC is marked,
-    because a column no read covers "reads the donor" for free.
-  - **In the HTML:** marked rows are light blue in the mutation, RA and MC tables, with the donor
-    in the row's tooltip and a one-line note under the mutation table. Polymorphism green wins when
-    both apply.
-  - **Stale marks:** each prediction clears them first, so `gdtools NORMALIZE` on its own output
-    gives the same file.
+- **What falls short is marked, not dropped:** a mutation whose proposed tract was taken back, and
+  an MC with only one or two donor-reading columns, keep their `possible_donors`.
 - **A CON made from an MC cites that MC**, whatever its extent. A repeat beside the tract stretches
   the MC's uncertain ends far past it, and the containment rule in
   `attach_gene_conversion_evidence` then left the CON with no evidence at all.
 - **Known weak point:** when every donor column is shared with sister copies, the depth test
   expects one average coverage per reference copy. A family at more copies in the sample than in
   the reference, or in a high-coverage region, passes it without a conversion.
+
+**A deletion between repeats needs the sequence between them to be without reads**
+(`predictMCplusJCtoDEL` case (2), `mc_shows_no_loss`). Case (2) makes a DEL (`between=<repeat>`)
+from an MC whose two ends lie in different copies of one annotated repeat, with no junction and
+no pairs behind it, so the MC is all the evidence.
+- **How an MC over-reaches:** it is seeded by a few bases with no reads and then grows for as long
+  as UNIQUE coverage stays low. In a repeated element that is the whole element: two IS copies with
+  a stretch between them that is itself repeated elsewhere have no uniquely placed read from one
+  IS to the other, with every copy present.
+- **What seeds it:** one base of that copy that the reads do not carry, a small error in the
+  reference or a gene conversion. It leaves a V-shaped dip one read wide. `position_coverage::sum()`
+  rounds unique and redundant depth separately, so a redundancy-weighted depth under 0.5 (a couple
+  of reads placed at many copies) counts as zero and seeds.
+- **What was called wrongly:** an MC with 57 such bases in a 3.7-kb element (1.5%) became a
+  3-kb DEL, though raw reads showed no deletion junction for any copy and single-copy depth at
+  every copy's outer boundaries.
+- **The rule:** at least a tenth of the MC must have no reads at all, unique or redundant.
+  Otherwise case (2) does not fire. `identify_mutations` counts those bases into
+  `zero_coverage_length` on each MC (with the same rounded total that seeds an MC), and
+  `predictMCplusJCtoDEL` reads the count and removes it from every MC in the diff, so it is never
+  in the output. The name has no leading underscore because such fields are dropped when the
+  stage-08 evidence file is written, and the count has to survive to the Output stage. An MC
+  without the count (a Genome Diff from an older run) is treated as before.
+- **What happens to the MC then:** it stays unassigned and goes on to the gene conversion step,
+  which marks it with the copies whose bases the reads carry there (`possible_donors`), or calls
+  a CON when that is asked for.
+- **What is lost:** a real loss of one copy of such an element is not called. Nothing in the reads
+  says which copy is gone.
+- **The test:** the third sequence of `tests/tied_origin_copy`, three copies of an IS / middle / IS
+  element where the sample has the other copies' bases at four positions of the first. No DEL is
+  made and the MC is marked with the other two copies as possible donors.
+  - **The bases are scattered on purpose.** Fifteen consecutive differing bases put a 50-bp window
+    under the 80% identity the gene conversion step asks of a donor (`gc_block_extent`), so it finds
+    no homology across them and the MC is not marked.
+  - **It has three copies on purpose.** With two, every read over those bases is placed uniquely at
+    the other copy and its depth doubles there. With fifteen consecutive bases copy number called an
+    AMP between that copy's IS copies from that one tile. That false call is not addressed.
 
 **MC at the end of a linear sequence is usually the coverage taper, and is ignored as
 `SEQUENCE_END`.** No read runs past the end of a linear molecule, so depth falls off over about one

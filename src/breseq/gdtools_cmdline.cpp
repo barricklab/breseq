@@ -1627,9 +1627,10 @@ int do_normalize_gd(int argc, char* argv[])
 	options("reassign-ids,s"    , "reassign ids to lowest numbers possible.", TAKES_NO_ARGUMENT);
 	options("repeat-adjacent,a" , "mark repeat-region adjacent, mediated, and between mutations.", TAKES_NO_ARGUMENT);
 	options("dont-check-apply,x" , "skip both the check that the input is valid against the reference sequences and the step that checks consistency of normalize using APPLY.", TAKES_NO_ARGUMENT);
-	options("no-gene-conversion" , "do not replace clusters of SNP, INS, DEL, and SUB mutations that make a region identical to another copy of it in the reference with a CON mutation.", TAKES_NO_ARGUMENT);
+	options("predict-gene-conversions" , "replace clusters of SNP, INS, DEL, and SUB mutations that make a region identical to another copy of it in the reference with a CON mutation. Off by default. With or without it, a SNP, INS, DEL, or SUB that matches another copy gets a possible_donors field listing every matching place in the reference.", TAKES_NO_ARGUMENT);
+	options("no-gene-conversion" , "DEPRECATED: gene conversions are no longer predicted by default. Use --predict-gene-conversions to opt in.", TAKES_NO_ARGUMENT, DEPRECATED_OPTION);
 	cGeneConversionOptions con_defaults;
-	options("con-minimum-mutations", "minimum number of mutations a gene conversion must explain. Neighboring CON tracts with the same donor in the same frame count together. A mutation that matches a donor but falls short stays as it is, with gene_conversion_candidate_tract and gene_conversion_candidate_donor fields naming the CON it would have been.", con_defaults.minimum_mutations);
+	options("con-minimum-mutations", "minimum number of mutations a gene conversion must explain. Neighboring CON tracts with the same donor in the same frame count together. A mutation that matches a donor but falls short stays as it is. Only used with --predict-gene-conversions.", con_defaults.minimum_mutations);
 	options("con-minimum-length", "minimum length (bp) of the exact match between the converted region and its donor. The match must contain every replaced mutation.", con_defaults.minimum_identical_length);
 
 	const int32_t kDistanceToRepeat = 20;
@@ -1637,9 +1638,10 @@ int do_normalize_gd(int argc, char* argv[])
   options.addUsage("");
   options.addUsage("Creates a GD file of mutations that have been normalized to the input reference files. ");
 	options.addUsage("");
-  options.addUsage("This process involves (1) replacing SNP, INS, DEL, and SUB mutations with a single CON");
-  options.addUsageSameLine("(gene conversion) mutation when applying them makes a region an exact copy of a donor region");
-  options.addUsageSameLine("elsewhere in the reference (on either strand or another sequence) over at least " + to_string(con_defaults.minimum_identical_length) + " bp,");
+  options.addUsage("This process involves (1) marking SNP, INS, DEL, and SUB mutations that make a region an exact copy");
+  options.addUsageSameLine("of another region of the reference (on either strand or another sequence) over at least " + to_string(con_defaults.minimum_identical_length) + " bp");
+  options.addUsageSameLine("with a possible_donors field, and with --predict-gene-conversions replacing them with a single CON");
+  options.addUsageSameLine("(gene conversion) mutation,");
   options.addUsageSameLine("(2) converting AMP mutations of ≤50 bp to indels, ");
   options.addUsageSameLine("(3) shifting INS and DEL mutations to the highest coordinates possible, (4)");
   options.addUsageSameLine("adding repeat_seq, repeat_length, repeat_ref_copies, and repeat_new_copies fields");
@@ -1759,15 +1761,17 @@ int do_normalize_gd(int argc, char* argv[])
 	
 	// Gene conversions first: the comparison is between applied sequences, so it does not care
 	// whether the indels have been shifted yet, and whatever it leaves behind is shifted below.
-	if (!options.count("no-gene-conversion")) {
-		uout("Replacing clusters of mutations explained by gene conversion with CON mutations.");
+	{
 		cGeneConversionOptions con_options;
+		con_options.call_conversions = options.count("predict-gene-conversions");
+		uout(con_options.call_conversions ? "Replacing clusters of mutations explained by gene conversion with CON mutations."
+		                                  : "Marking mutations that could come from a gene conversion.");
 		con_options.minimum_mutations = from_string<int32_t>(options["con-minimum-mutations"]);
 		con_options.minimum_identical_length = from_string<int32_t>(options["con-minimum-length"]);
 		con_options.verbose = verbose;
 		MutationPredictor mp(ref_seq_info);
 		int32_t num_con = mp.predict_gene_conversions(gd, con_options);
-		uout("Created " + to_string(num_con) + " CON mutation(s).");
+		if (con_options.call_conversions) uout("Created " + to_string(num_con) + " CON mutation(s).");
 	}
 
 	uout("Normalizing mutations.");

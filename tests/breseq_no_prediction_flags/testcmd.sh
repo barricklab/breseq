@@ -10,8 +10,8 @@ EXPECTED_OUTPUTS[0]="${SELF}/expected.gd"
 # All the opt-out flags at once. This is what proves the opt-outs actually work: CN, DP,
 # MP and PD are on by default now, so without them this run would produce CN evidence (the
 # default-on flip is otherwise only ever exercised in the positive direction). Gene conversion
-# (CON) prediction is on by default too; it never fires on this data, so its flag is exercised
-# here only for the fact that it is accepted and the run still completes.
+# (CON) prediction is off by default, and --no-gene-conversion-prediction is deprecated; it is
+# given here only for the fact that it is still accepted and the run still completes.
 #
 # The trailing count is the real assertion. The golden alone would not catch a regression that
 # made one of these flags a no-op, because the reviewer would have to notice one line appearing

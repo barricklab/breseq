@@ -13,7 +13,23 @@
 # This was dcasm's Brassicibacter thermophilus AP042446 (HiFi), with a 484-bp inverted copy of its
 # origin region.
 #
-# check.sh states what the result must mean.
+# The same run carries a second case on a second circular sequence (mixed-origin-base, 1.5 kb at
+# about 1200x): half the sample has another base at position 1. Both alleles cross the origin, so
+# they are two junctions, and the variant one must get a frequency against the exact origin junction
+# (assign_origin_junction_frequencies) and stay a polymorphism, not become a consensus SUB of base 1.
+# The depth is deliberate: at ordinary depth each allele has half the read starts the evenness test
+# expects, and both junctions are rejected as skewed before a frequency matters.
+#
+# And a third case on a third circular sequence (repeat-element-copy): three copies of a composite
+# element, IS copy / middle segment / IS copy, where the sample has the other copies' bases at four
+# positions of the reference's first copy. No read is placed uniquely anywhere in that copy, so the
+# few bases with no reads grow into a missing-coverage item from its first IS copy to its second,
+# and that used to be called a deletion between them (predictMCplusJCtoDEL case (2)). It must not
+# be, because under a tenth of the item has no reads at all; left unassigned, the item is marked
+# with the other two copies as possible gene conversion donors (possible_donors). With the rule
+# switched off this test fails on DEL 1901 1700.
+#
+# check.sh states what the result must mean for each case.
 
 SELF=`dirname ${BASH_SOURCE}`
 TEST_CORES=2

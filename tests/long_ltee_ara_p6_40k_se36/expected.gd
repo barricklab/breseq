@@ -1,6 +1,6 @@
 #=GENOME_DIFF	1.0
-#=CREATED	20:51:19 02 Dec 2026
-#=PROGRAM	breseq 0.50.0 revision f26b46f23b9a
+#=CREATED	07:05:22 03 Dec 2026
+#=PROGRAM	breseq 0.50.0 revision c4bc6007801e
 #=COMMAND	./src/breseq/breseq -j 7 -o tests/long_ltee_ara_p6_40k_se36 -r tests/long_ltee_ara_p6_40k_se36/../data/downloads/ltee_REL606/REL606.gbk tests/long_ltee_ara_p6_40k_se36/../data/downloads/ena_SRR1536190/SRR1536190.fastq.gz
 #=REFSEQ	tests/long_ltee_ara_p6_40k_se36/../data/downloads/ltee_REL606/REL606.gbk
 #=READSEQ	tests/long_ltee_ara_p6_40k_se36/../data/downloads/ena_SRR1536190/SRR1536190.fastq.gz
@@ -4391,7 +4391,7 @@ MC	4378	.	REL606	1600810	1601302	267	104	gene_name=[ydfK]	gene_product=[ydfK]	le
 MC	4379	.	REL606	1607943	1616706	1233	1237	gene_name=insE-3–insF-4	gene_product=insE-3,insF-3,ybcW,gnsB,ynfN,ECB_01516,cspI,ydfP,ydfQ,ydfR,essQ,ECB_01522,ECB_01523,insE-4,insF-4	left_inside_cov=8	left_outside_cov=9	locus_tag=[ECB_01511]–[ECB_01525]	right_inside_cov=8	right_outside_cov=11
 MC	4380	.	REL606	1973302	1976272	738	0	gene_name=insA-13–[yedW]	gene_product=insA-13,insB-13,yedU,yedV,[yedW]	left_inside_cov=8	left_outside_cov=11	locus_tag=[ECB_01880]–[ECB_01884]	right_inside_cov=0	right_outside_cov=46
 MC	4381	.	REL606	2100306	2122437	0	0	gene_name=ogrK–[ECB_02013]	gene_product=ogrK,yegZ,ECB_01989,ECB_01990,ECB_01991,ECB_01992,ECB_01993,ECB_01994,ECB_01995,ECB_01996,ECB_01997,ECB_01998,ECB_01999,ECB_02000,ECB_02001,ECB_02002,ECB_02003,ECB_02004,ECB_02005,ECB_02006,ECB_02007,ECB_02008,ECB_02009,ECB_02010,ECB_02011,ECB_02012,[ECB_02013]	left_inside_cov=6	left_outside_cov=9	locus_tag=[ECB_01987]–[ECB_02013]	right_inside_cov=6	right_outside_cov=10
-MC	4382	.	REL606	2957049	2957122	73	0	gene_conversion_candidate_donor=REL606:577883-578010	gene_conversion_candidate_tract=REL606:2957022-2957149	gene_name=fbaA/pgk	gene_position=intergenic (-54/+88)	gene_product=fructose-bisphosphate aldolase/phosphoglycerate kinase	gene_strand=</<	left_inside_cov=5	left_outside_cov=9	locus_tag=ECB_02756/ECB_02757	right_inside_cov=8	right_outside_cov=9
+MC	4382	.	REL606	2957049	2957122	73	0	gene_name=fbaA/pgk	gene_position=intergenic (-54/+88)	gene_product=fructose-bisphosphate aldolase/phosphoglycerate kinase	gene_strand=</<	left_inside_cov=5	left_outside_cov=9	locus_tag=ECB_02756/ECB_02757	possible_donors=REL606:577910-577983(+),REL606:783978-784051(+)	right_inside_cov=8	right_outside_cov=9
 MC	4383	.	REL606	3023973	3025119	741	0	gene_name=[insB-22]–[ECB_02825]	gene_product=[insB-22],insA-22,[ECB_02825]	left_inside_cov=8	left_outside_cov=9	locus_tag=[ECB_02823]–[ECB_02825]	right_inside_cov=0	right_outside_cov=42
 MC	4384	.	REL606	3775352	3796230	0	0	gene_name=[selC]–ECB_03540	gene_product=[selC],ECB_03516,ECB_03517,ECB_03518,ECB_03519,ECB_03520,ECB_03521,ECB_03522,ECB_03523,ECB_03524,ECB_03525,ECB_03526,ECB_03527,ECB_03528,ECB_03529,ECB_03530,ECB_03531,ECB_03532,ECB_03533,ECB_03534,ykgN,insI,yeeV,ECB_03538,ECB_03539,ECB_03540	left_inside_cov=0	left_outside_cov=20	locus_tag=[ECB_t00063]–[ECB_03540]	right_inside_cov=7	right_outside_cov=10
 MC	4385	.	REL606	3893586	3900156	1412	0	gene_name=insJ-5–[rbsR]	gene_product=insJ-5,insK-5,rbsD,rbsA,rbsC,rbsB,rbsK,[rbsR]	left_inside_cov=7	left_outside_cov=11	locus_tag=[ECB_03632]–[ECB_03639]	right_inside_cov=0	right_outside_cov=44

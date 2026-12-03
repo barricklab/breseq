@@ -48,11 +48,13 @@ namespace breseq {
   extern const char* POSITION;
   extern const char* INSERT_POSITION;
   extern const char* PHYLOGENY_ID;
-  //! A mutation or evidence item that could be part of a gene conversion that was not called as a
-  //! CON: the recipient tract and the donor region the CON would have had (seq_id:start-end, the
-  //! donor written backwards when it is on the reverse strand).
-  extern const char* GENE_CONVERSION_CANDIDATE_TRACT;
-  extern const char* GENE_CONVERSION_CANDIDATE_DONOR;
+  //! A mutation or evidence item that could come from a gene conversion: every place in the
+  //! reference that carries what the item changed the sequence to. A comma-separated list of
+  //! seq_id:position(strand) or seq_id:start-end(strand), in forward-strand coordinates from low to
+  //! high, the strand (+ or -) being the donor's relative to the item. The coordinates are the
+  //! donor bases that correspond to the item itself: a SNP's base, the new bases of an INS or SUB,
+  //! the two bases on either side of a DEL, the homologous stretch of missing coverage.
+  extern const char* POSSIBLE_DONORS;
   extern const char* FREQUENCY;
   //! Confidence limits on FREQUENCY, reported by every evidence type that reports a frequency.
   //! One-sided 95% per endpoint (90% two-sided). The frequency cutoffs test THESE, not FREQUENCY.

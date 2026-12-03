@@ -2349,12 +2349,48 @@ string to_underline_red_codon(const string& _codon_ref_seq, const string& _codon
   return ss.str();
 }
 
-// The tooltip of a row marked as a possible gene conversion (GENE_CONVERSION_CANDIDATE_*).
-string gene_conversion_candidate_note(cDiffEntry& item)
+// The POSSIBLE_DONORS of an item as text for a reader: "coordinate (+)", "coordinate (–)" or
+// "coordinate1–coordinate2 (+)", separated by commas, with the sequence id in front of a donor
+// that is on another reference sequence than the item. At most max_shown are written out when
+// that is not zero, followed by how many more there are.
+string possible_donors_list(cDiffEntry& item, size_t max_shown)
 {
-  string note = "Possible gene conversion from " + item[GENE_CONVERSION_CANDIDATE_DONOR];
-  if (item.entry_exists(GENE_CONVERSION_CANDIDATE_TRACT)) note += " (tract " + item[GENE_CONVERSION_CANDIDATE_TRACT] + ")";
-  return note;
+  vector<string> donors = split(item[POSSIBLE_DONORS], ",");
+  string result;
+  for (size_t i = 0; i < donors.size(); i++) {
+    if (max_shown && (i == max_shown)) {
+      result += " and " + to_string(donors.size() - max_shown) + " more";
+      break;
+    }
+    string d = donors[i];
+    // seq_id:low[-high](strand)
+    if ((d.size() < 5) || (d[d.size() - 1] != ')') || (d[d.size() - 3] != '(')) { result += (i ? ", " : "") + d; continue; }
+    const string strand = (d[d.size() - 2] == '-') ? "–" : "+";
+    d = d.substr(0, d.size() - 3);
+    const size_t colon = d.rfind(':');
+    string seq_id = (colon == string::npos) ? "" : d.substr(0, colon);
+    string coords = (colon == string::npos) ? d : d.substr(colon + 1);
+    coords = substitute(coords, "-", "–");
+    if (i) result += ", ";
+    if (!seq_id.empty() && (!item.entry_exists(SEQ_ID) || (seq_id != item[SEQ_ID]))) result += seq_id + ":";
+    result += coords + " (" + strand + ")";
+  }
+  return result;
+}
+
+// The tooltip of a row marked as a possible gene conversion (POSSIBLE_DONORS).
+string possible_donors_note(cDiffEntry& item)
+{
+  return "Possible gene conversion from " + possible_donors_list(item, 5);
+}
+
+// The line of a detailed evidence table that lists every possible donor.
+static string possible_donors_detail_row(cDiffEntry& item, size_t total_cols)
+{
+  return tr("class=\"gene_conversion_candidate_table_row\"",
+            td("colspan=\"" + to_string(total_cols) + "\"",
+               "Possible gene conversion donors (coordinate and strand of every place in the reference that matches): "
+               + possible_donors_list(item)));
 }
 
 string html_read_alignment_table_string(diff_entry_list_t& list_ref, bool show_details, const string& title, const string& relative_link)
@@ -2423,9 +2459,9 @@ string html_read_alignment_table_string(diff_entry_list_t& list_ref, bool show_d
       row_class = "polymorphism_table_row";
     }
     string row_title;
-    if (c.entry_exists(GENE_CONVERSION_CANDIDATE_DONOR)) {
+    if (c.entry_exists(POSSIBLE_DONORS)) {
       if (!is_polymorphism) row_class = "gene_conversion_candidate_table_row";
-      row_title = " title=\"" + gene_conversion_candidate_note(c) + "\"";
+      row_title = " title=\"" + possible_donors_note(c) + "\"";
     }
     
     // Start building a single table row
@@ -2523,6 +2559,8 @@ string html_read_alignment_table_string(diff_entry_list_t& list_ref, bool show_d
     if (show_details)
     {
       
+      if (c.entry_exists(POSSIBLE_DONORS)) ss << possible_donors_detail_row(c, total_cols);
+
       // Show information about the strands supporting the change
       
       if ( (c[MAJOR_BASE] == c[REF_BASE]) || (c[MINOR_BASE] == c[REF_BASE]) || (c[MINOR_BASE] == "N") ) {
@@ -2671,8 +2709,8 @@ string html_missing_coverage_table_string(diff_entry_list_t& list_ref, bool show
   {
     cDiffEntry& c =  **itr;
 
-    if (c.entry_exists(GENE_CONVERSION_CANDIDATE_DONOR))
-      ss << "<tr class=\"gene_conversion_candidate_table_row\" title=\"" << gene_conversion_candidate_note(c) << "\">" << endl;
+    if (c.entry_exists(POSSIBLE_DONORS))
+      ss << "<tr class=\"gene_conversion_candidate_table_row\" title=\"" << possible_donors_note(c) << "\">" << endl;
     else
       ss << "<tr>" << endl;
     if (link)
@@ -2725,6 +2763,8 @@ string html_missing_coverage_table_string(diff_entry_list_t& list_ref, bool show
     ss << td(ALIGN_CENTER, i(nonbreaking(substitute(c[GENE_NAME], cReferenceSequences::multiple_separator, cReferenceSequences::html_multiple_separator)))) << endl;
     ss << td(ALIGN_LEFT, htmlize(substitute(c[GENE_PRODUCT], cReferenceSequences::multiple_separator, cReferenceSequences::html_multiple_separator))) << endl;
     ss << "</tr>" << endl;
+
+    if (show_details && c.entry_exists(POSSIBLE_DONORS)) ss << possible_donors_detail_row(c, total_cols);
 
     if (show_details && c.entry_exists(REJECT))
     {
@@ -5796,10 +5836,10 @@ void Html_Mutation_Table_String::Item_Lines()
     // A mutation that could be part of a gene conversion that was not called as one is light blue,
     // unless the row is already colored as a polymorphism.
     string row_title;
-    if (mut.entry_exists(GENE_CONVERSION_CANDIDATE_DONOR)) {
+    if (mut.entry_exists(POSSIBLE_DONORS)) {
       any_gene_conversion_candidate = true;
       if (row_class != "polymorphism_table_row") row_class = "gene_conversion_candidate_table_row";
-      row_title = " title=\"" + gene_conversion_candidate_note(mut) + "\"";
+      row_title = " title=\"" + possible_donors_note(mut) + "\"";
     }
     ss << endl << "<!-- Print The Table Row -->" << endl;
     ss << start_tr("class=\"" + row_class + "\" data-key=\"" + mut.to_key() + "\"" + row_title) << endl;
@@ -5863,7 +5903,7 @@ void Html_Mutation_Table_String::Item_Lines()
   if (any_gene_conversion_candidate) {
     ss << "<tr class=\"gene_conversion_candidate_table_row\">" << endl;
     ss << td("colspan=\"" + to_string(total_cols) + "\"",
-             "Light blue: possible gene conversion. The change makes this sequence match another copy of it in the reference, but there is too little evidence to call a conversion. Hover over a row for the donor.");
+             "Light blue: possible gene conversion. The change makes this sequence match another copy of it in the reference. Hover over a row for the possible donors; the evidence page lists them all.");
     ss << "</tr>" << endl;
   }
   

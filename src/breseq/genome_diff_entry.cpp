@@ -36,8 +36,7 @@ namespace breseq {
   const char* POSITION="position";
   const char* INSERT_POSITION="insert_position";
   const char* PHYLOGENY_ID="phylogeny_id";
-  const char* GENE_CONVERSION_CANDIDATE_TRACT="gene_conversion_candidate_tract";
-  const char* GENE_CONVERSION_CANDIDATE_DONOR="gene_conversion_candidate_donor";
+  const char* POSSIBLE_DONORS="possible_donors";
   const char* FREQUENCY="frequency";
   // Confidence limits on [frequency]. Each endpoint is a ONE-SIDED 95% bound, so the interval is
   // 90% two-sided. Every evidence type that reports a frequency reports these alongside it, and
