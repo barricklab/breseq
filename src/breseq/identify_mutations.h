@@ -674,6 +674,7 @@ namespace breseq {
 		uint32_t _this_deletion_last_covered;
 		uint32_t _this_deletion_first_zero;
 		uint32_t _this_deletion_last_zero;
+		uint32_t _this_deletion_zero_count;   // bases of the open deletion with no reads at all
 		uint32_t _last_position_coverage_printed;
 		position_coverage _left_outside_coverage_item;
 		position_coverage _left_inside_coverage_item;

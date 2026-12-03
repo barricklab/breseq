@@ -968,6 +968,7 @@ identify_mutations_pileup::identify_mutations_pileup(
 , _this_deletion_last_covered(UNDEFINED_UINT32)
 , _this_deletion_first_zero(UNDEFINED_UINT32)
 , _this_deletion_last_zero(UNDEFINED_UINT32)
+, _this_deletion_zero_count(0)
 , _last_position_coverage_printed(0)
 , _print_per_position_file(print_per_position_file)
 , _dp_seed(settings.discordant_pair_seed)
@@ -2877,7 +2878,7 @@ void identify_mutations_pileup::at_target_start(const uint32_t tid)
 	_last_deletion_redundant_end_position = UNDEFINED_UINT32;
 	_last_start_unknown_interval = UNDEFINED_UINT32;
   _this_deletion_first_covered = _this_deletion_last_covered = UNDEFINED_UINT32;
-  _this_deletion_first_zero = _this_deletion_last_zero = UNDEFINED_UINT32;
+  _this_deletion_first_zero = _this_deletion_last_zero = UNDEFINED_UINT32; _this_deletion_zero_count = 0;
 
   // Reset the Discordant Pair (DP) evidence variables (regions do not span reference boundaries)
   for (int bin = 0; bin < kDPnBins; bin++) {
@@ -3162,6 +3163,7 @@ void identify_mutations_pileup::check_deletion_completion(uint32_t seq_id, uint3
     } else {
       if (_this_deletion_first_zero == UNDEFINED_UINT32) _this_deletion_first_zero = position;
       _this_deletion_last_zero = position;
+      _this_deletion_zero_count++;
     }
   }
 	
@@ -3190,6 +3192,11 @@ void identify_mutations_pileup::check_deletion_completion(uint32_t seq_id, uint3
       del[LEFT_INSIDE_COV] = formatted_double(_left_inside_coverage_item.unique[1], 0).to_string();
       del[RIGHT_INSIDE_COV] = formatted_double(_last_position_coverage.unique[1], 0).to_string();
       del[RIGHT_OUTSIDE_COV] = formatted_double(this_position_coverage.unique[1], 0).to_string();
+
+      // How many of its bases have no reads at all, unique or redundant. The deletion predictor
+      // that has only an MC to go on reads this and removes it (MutationPredictor::predictMCplusJCtoDEL),
+      // so it never reaches the output.
+      del["zero_coverage_length"] = to_string<uint32_t>(_this_deletion_zero_count);
 
       // At a sequence end, how many of its bases have no reads at all, if they are one run against
       // that end (a fragment-end taper reaches zero only in its last few bases); otherwise its length.
@@ -3221,7 +3228,7 @@ void identify_mutations_pileup::check_deletion_completion(uint32_t seq_id, uint3
 		_last_deletion_redundant_start_position = UNDEFINED_UINT32;
 		_last_deletion_redundant_end_position = UNDEFINED_UINT32;
     _this_deletion_first_covered = _this_deletion_last_covered = UNDEFINED_UINT32;
-    _this_deletion_first_zero = _this_deletion_last_zero = UNDEFINED_UINT32;
+    _this_deletion_first_zero = _this_deletion_last_zero = UNDEFINED_UINT32; _this_deletion_zero_count = 0;
 	}
   
   //## REDUNDANT COVERAGE

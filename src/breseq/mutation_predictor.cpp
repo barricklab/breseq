@@ -366,6 +366,18 @@ namespace breseq {
     bool verbose = false; // for debugging
     
     int32_t read_length_max = summary.sequence_conversion.read_length_max;
+
+    // The count of bases without any reads that identify_mutations left on each MC, for case (2).
+    // It is taken off every MC in the diff here, the ignored and rejected ones that are not in `mc`
+    // included, so that it does not reach the output.
+    map<string, int32_t> mc_zero_coverage_length;
+    diff_entry_list_t all_mc = gd.get_list(make_vector<gd_entry_type>(MC));
+    for (diff_entry_list_t::iterator it = all_mc.begin(); it != all_mc.end(); it++) {
+      cDiffEntry& item = **it;
+      if (!item.entry_exists("zero_coverage_length")) continue;
+      mc_zero_coverage_length[item._id] = n(item["zero_coverage_length"]);
+      item.erase("zero_coverage_length");
+    }
     
 		// DEL prediction:
 		// (1) there is a junction that exactly crosses the deletion boundary
@@ -512,9 +524,26 @@ namespace breseq {
       if (verbose)
         cout << "(2) Checking for MC between two repeats." << endl;
       
+      // This case has no junction and no pairs behind it: the MC is all the evidence there is, so it
+      // has to show that something is gone. An MC is seeded by a few bases with no reads and then
+      // grows for as long as UNIQUE coverage stays low, and in a repeated element that is the whole
+      // element: two copies of an IS with a stretch between them that is itself repeated elsewhere,
+      // all copies present, has no uniquely placed read from one IS to the other. One base of that
+      // copy that the reads do not carry (a small error in the reference, or a gene conversion)
+      // leaves a dip one read wide, which seeds the MC, and the whole copy used to be called
+      // deleted. So at least a tenth of the MC must have no reads at all, unique or redundant. An
+      // MC without the count (a Genome Diff from an older run) is taken as it always was.
+      bool mc_shows_no_loss = false;
+      {
+        map<string, int32_t>::const_iterator z = mc_zero_coverage_length.find(mc_item._id);
+        if (z != mc_zero_coverage_length.end())
+          mc_shows_no_loss = (10 * z->second < n(mc_item["end"]) - n(mc_item["start"]) + 1);
+      }
+
 			// Then we will adjust the coordinates to remove...
 			if  (
-           (r1_pointer != r2_pointer) 
+           !mc_shows_no_loss
+           && (r1_pointer != r2_pointer) 
            && (r1_pointer != NULL) 
            && (r2_pointer != NULL) 
            && ((*r1_pointer->get_feature())["name"] == (*r2_pointer->get_feature())["name"])
