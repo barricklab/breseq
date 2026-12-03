@@ -2929,7 +2929,7 @@ int breseq_default_action(int argc, char* argv[])
       MutationPredictor mpj(ref_seq_info);
       mpj.prepare_junctions(settings, summary, jc_gd); // this step has to be done twice currently, which is a bit wasteful
       
-      assign_junction_read_counts(settings, summary, jc_gd);
+      assign_junction_read_counts(settings, summary, jc_gd, &ref_seq_info);
 
       cGenomeDiff ra_mc_gd;
       if (settings.predict_read_alignments) {

@@ -4120,6 +4120,72 @@ vector<string> get_sorted_junction_ids(
   return sorted_junction_ids;
 }
 
+// Records a junction's fitted frequency, its confidence bounds and the prediction they imply.
+// freq_effective_depth is the number of reads the frequency rests on, counting both the junction's
+// and its alternative's.
+static void set_junction_frequency_and_prediction(const Settings& settings, cDiffEntry& j,
+                                                  double new_junction_frequency_value, double freq_effective_depth)
+{
+  j[FREQUENCY] = to_string(new_junction_frequency_value, settings.polymorphism_precision_places, true);
+
+  // Determine what kind of prediction we are
+  
+  // We may have added FREQUENCY_CUTOFF previously, so clear it.
+  j.remove_reject_reason("FREQUENCY_CUTOFF");
+  
+  // Exact (Clopper-Pearson) confidence bounds on the junction frequency, so the cutoffs below are
+  // confidence statements rather than point-estimate comparisons -- a junction is never rejected
+  // merely for having few reads, only for being confidently on the wrong side of a cutoff.
+  //
+  // The interval is CENTRED on the frequency this entry actually reports, and given the width
+  // implied by an effective depth. This mirrors RA_frequency_bounds() (identify_mutations.cpp),
+  // and for the same reason: a bound has to describe the number shown, or "rejected at frequency
+  // 0.43" carrying an interval computed from 0.21 is unreadable.
+  //
+  // It used to use the RAW integer counts instead, on the grounds that a binomial needs genuine
+  // trials, with the observation that raw and normalized frequencies then agreed to a median of
+  // 0.0000 across the goldens. That is true for long reads at high depth and false where it
+  // matters: on 35 bp polymorphism data the two differ by a median of 0.015 and up to 0.16, and
+  // once reads are weighted by how well they discriminate the gap grows to 0.83. The "genuine
+  // trials" property is restored instead by the effective depth below, which equals the read
+  // count when every read is decisive and shrinks as the weights spread out.
+  double freq_successes = new_junction_frequency_value * freq_effective_depth;
+  double freq_lower = binomial_frequency_lower_bound(freq_successes, freq_effective_depth);
+  double freq_upper = binomial_frequency_upper_bound(freq_successes, freq_effective_depth);
+
+  // Recorded, not just used and discarded: the interval that decides the call below is then the
+  // one the .gd and the report show. Same formatting as the frequency it brackets.
+  j[FREQUENCY_LOWER] = to_string(freq_lower, settings.polymorphism_precision_places, true);
+  j[FREQUENCY_UPPER] = to_string(freq_upper, settings.polymorphism_precision_places, true);
+
+  // Two bounds decide all three outcomes. Note the asymmetry is deliberate: the LOWER bound gates
+  // "is there a junction here at all", while the UPPER bound gates "is it fixed rather than
+  // polymorphic". Testing the high side with the lower bound instead would require
+  // ln(alpha)/ln(cutoff) reads even at 100% frequency -- 14 at a cutoff of 0.8 -- and would drop
+  // real junctions for want of depth.
+  bool below_floor = (settings.polymorphism_frequency_cutoff > 0.0)
+                     && (freq_lower < settings.polymorphism_frequency_cutoff);
+  // Consensus mode asks more: the fitted frequency itself must reach the cutoff, as for RA
+  // evidence (see test_RA_evidence_CONSENSUS_mode).
+  const double consensus_test_frequency = settings.polymorphism_prediction ? freq_upper : new_junction_frequency_value;
+  bool is_consensus = (settings.consensus_frequency_cutoff > 0.0)
+                      && (consensus_test_frequency >= settings.consensus_frequency_cutoff);
+
+  if (below_floor) {
+    // Not confidently a junction at all. Rejected in both modes.
+    j[PREDICTION] = "polymorphism";
+    j.add_reject_reason("FREQUENCY_CUTOFF");
+  } else if (is_consensus) {
+    // [frequency] keeps the fitted estimate; [prediction] carries the snap to 1, which
+    // mutation_predictor re-applies via cDiffEntry::mutation_frequency() when it builds the
+    // mutation. Overwriting the frequency here would leave the bounds bracketing a number the
+    // entry no longer reports.
+    j[PREDICTION] = "consensus";
+  } else {
+    j[PREDICTION] = "polymorphism";
+  }
+}
+
 void  assign_one_junction_read_counts(
                                   const Settings& settings,
                                   Summary& summary,
@@ -4658,65 +4724,8 @@ void  assign_one_junction_read_counts(
     double reference_rate = ((a + b) / d) + r_from_sides;
     double new_junction_frequency_value = (junction_rate + reference_rate > 0.0)
                                           ? junction_rate / (junction_rate + reference_rate) : 0.0;
-    j[FREQUENCY] = to_string(new_junction_frequency_value, settings.polymorphism_precision_places, true);
-
-    // Determine what kind of prediction we are
-    
-    // We may have added FREQUENCY_CUTOFF previously, so clear it.
-    j.remove_reject_reason("FREQUENCY_CUTOFF");
-    
-    // Exact (Clopper-Pearson) confidence bounds on the junction frequency, so the cutoffs below are
-    // confidence statements rather than point-estimate comparisons -- a junction is never rejected
-    // merely for having few reads, only for being confidently on the wrong side of a cutoff.
-    //
-    // The interval is CENTRED on the frequency this entry actually reports, and given the width
-    // implied by an effective depth. This mirrors RA_frequency_bounds() (identify_mutations.cpp),
-    // and for the same reason: a bound has to describe the number shown, or "rejected at frequency
-    // 0.43" carrying an interval computed from 0.21 is unreadable.
-    //
-    // It used to use the RAW integer counts instead, on the grounds that a binomial needs genuine
-    // trials, with the observation that raw and normalized frequencies then agreed to a median of
-    // 0.0000 across the goldens. That is true for long reads at high depth and false where it
-    // matters: on 35 bp polymorphism data the two differ by a median of 0.015 and up to 0.16, and
-    // once reads are weighted by how well they discriminate the gap grows to 0.83. The "genuine
-    // trials" property is restored instead by the effective depth below, which equals the read
-    // count when every read is decisive and shrinks as the weights spread out.
-    double freq_effective_depth = from_string<double>(j["junction_effective_depth"]);
-    double freq_successes = new_junction_frequency_value * freq_effective_depth;
-    double freq_lower = binomial_frequency_lower_bound(freq_successes, freq_effective_depth);
-    double freq_upper = binomial_frequency_upper_bound(freq_successes, freq_effective_depth);
-
-    // Recorded, not just used and discarded: the interval that decides the call below is then the
-    // one the .gd and the report show. Same formatting as the frequency it brackets.
-    j[FREQUENCY_LOWER] = to_string(freq_lower, settings.polymorphism_precision_places, true);
-    j[FREQUENCY_UPPER] = to_string(freq_upper, settings.polymorphism_precision_places, true);
-
-    // Two bounds decide all three outcomes. Note the asymmetry is deliberate: the LOWER bound gates
-    // "is there a junction here at all", while the UPPER bound gates "is it fixed rather than
-    // polymorphic". Testing the high side with the lower bound instead would require
-    // ln(alpha)/ln(cutoff) reads even at 100% frequency -- 14 at a cutoff of 0.8 -- and would drop
-    // real junctions for want of depth.
-    bool below_floor = (settings.polymorphism_frequency_cutoff > 0.0)
-                       && (freq_lower < settings.polymorphism_frequency_cutoff);
-    // Consensus mode asks more: the fitted frequency itself must reach the cutoff, as for RA
-    // evidence (see test_RA_evidence_CONSENSUS_mode).
-    const double consensus_test_frequency = settings.polymorphism_prediction ? freq_upper : new_junction_frequency_value;
-    bool is_consensus = (settings.consensus_frequency_cutoff > 0.0)
-                        && (consensus_test_frequency >= settings.consensus_frequency_cutoff);
-
-    if (below_floor) {
-      // Not confidently a junction at all. Rejected in both modes.
-      j[PREDICTION] = "polymorphism";
-      j.add_reject_reason("FREQUENCY_CUTOFF");
-    } else if (is_consensus) {
-      // [frequency] keeps the fitted estimate; [prediction] carries the snap to 1, which
-      // mutation_predictor re-applies via cDiffEntry::mutation_frequency() when it builds the
-      // mutation. Overwriting the frequency here would leave the bounds bracketing a number the
-      // entry no longer reports.
-      j[PREDICTION] = "consensus";
-    } else {
-      j[PREDICTION] = "polymorphism";
-    }
+    set_junction_frequency_and_prediction(settings, j, new_junction_frequency_value,
+                                          from_string<double>(j["junction_effective_depth"]));
 
     // DIAGNOSTIC, not used for the call: what the old raw-count interval would have decided.
     // Kept so a call that moves can be attributed to the re-centring rather than to the weighting.
@@ -4836,10 +4845,87 @@ void make_junction_read_counters(const Settings& settings,
   }
 }
 
+// A small mutation sitting on the origin of a circular sequence shows up as a junction that joins
+// the two ends but is not flush to both, or carries unique read sequence (see
+// predictJCtoINSorSUBorDEL). Its sides have no reference reads to compare against: the reads
+// without the mutation cross the origin too, so they are not at either side, they are on the exact
+// origin junction. Each such junction therefore came out with frequency NA and prediction
+// "unknown", which the predictor let through, so a base that is mixed in the sample at the first
+// or last position of a plasmid became a consensus SUB, and came back as the opposite SUB once
+// that one was applied to the reference.
+//
+// Here every junction of this kind on one sequence, together with that sequence's exact origin
+// junction, is treated as the set of alleles at the origin: a junction's frequency is its reads
+// per register over the sum for the set. Only a junction whose frequency is NA is given one.
+static void assign_origin_junction_frequencies(const Settings& settings, cReferenceSequences& ref_seq_info,
+                                               diff_entry_list_t& jc)
+{
+  struct OriginJunction { cDiffEntry* j; double rate; double depth; bool exact; };
+  map<string, vector<OriginJunction> > by_seq_id;
+
+  for (diff_entry_list_t::iterator it = jc.begin(); it != jc.end(); it++) {
+    cDiffEntry& j = **it;
+    if (j["side_1_seq_id"] != j["side_2_seq_id"]) continue;
+    const int32_t side_1_strand = from_string<int32_t>(j["side_1_strand"]);
+    const int32_t side_2_strand = from_string<int32_t>(j["side_2_strand"]);
+    if (side_1_strand == side_2_strand) continue;
+
+    const cAnnotatedSequence& seq = ref_seq_info[ref_seq_info.seq_id_to_index(j["side_1_seq_id"])];
+    if (!seq.is_circular()) continue;
+    const int32_t seq_length = static_cast<int32_t>(seq.m_length);
+
+    const int32_t side_1_position = from_string<int32_t>(j["side_1_position"]);
+    const int32_t side_2_position = from_string<int32_t>(j["side_2_position"]);
+    const bool side_1_is_low = (side_1_position <= side_2_position);
+    const int32_t low_position = side_1_is_low ? side_1_position : side_2_position;
+    const int32_t high_position = side_1_is_low ? side_2_position : side_1_position;
+    const int32_t low_strand = side_1_is_low ? side_1_strand : side_2_strand;
+    const int32_t origin_size = (low_position - 1) + (seq_length - high_position);
+    const int32_t within_size = high_position - low_position + 1;
+
+    // The same geometry predictJCtoINSorSUBorDEL reads as a mutation on the origin
+    if ( (low_strand != +1) || (origin_size > kBreseq_size_cutoff_AMP_becomes_INS_DEL_mutation)
+        || (origin_size >= within_size) ) continue;
+
+    if (!j.entry_exists("junction_possible_overlap_registers")) continue;
+    const double registers = from_string<double>(j["junction_possible_overlap_registers"]);
+    if (!(registers > 0.0)) continue;
+
+    OriginJunction o;
+    o.j = &j;
+    o.exact = (origin_size == 0) && !j.entry_exists("unique_read_sequence");
+    // The exact origin junction counts whatever was decided about it: its reads are the reads
+    // without the mutation.
+    if (!o.exact && j.is_rejected()) continue;
+    const string count_key = j.entry_exists("new_junction_weighted_read_count")
+                             ? "new_junction_weighted_read_count" : NEW_JUNCTION_READ_COUNT;
+    if (!j.entry_exists(count_key) || (j[count_key] == "NA")) continue;
+    o.rate = from_string<double>(j[count_key]) / registers;
+    o.depth = j.entry_exists("junction_effective_depth") ? from_string<double>(j["junction_effective_depth"])
+                                                         : from_string<double>(j[count_key]);
+    by_seq_id[j["side_1_seq_id"]].push_back(o);
+  }
+
+  for (map<string, vector<OriginJunction> >::iterator it = by_seq_id.begin(); it != by_seq_id.end(); it++) {
+    vector<OriginJunction>& set = it->second;
+    double total_rate = 0.0, total_depth = 0.0;
+    for (size_t i = 0; i < set.size(); i++) { total_rate += set[i].rate; total_depth += set[i].depth; }
+    if (!(total_rate > 0.0)) continue;
+
+    for (size_t i = 0; i < set.size(); i++) {
+      cDiffEntry& j = *set[i].j;
+      if (set[i].exact) continue;
+      if (!j.entry_exists(FREQUENCY) || (j[FREQUENCY] != "NA")) continue;
+      set_junction_frequency_and_prediction(settings, j, set[i].rate / total_rate, total_depth);
+    }
+  }
+}
+
 void  assign_junction_read_counts(
                                   const Settings& settings,
                                   Summary& summary,
-                                  cGenomeDiff& gd
+                                  cGenomeDiff& gd,
+                                  cReferenceSequences* ref_seq_info
                                   )
 {
   // Could be added as a parameter to reduce problems due to one-base mismatches
@@ -4871,7 +4957,8 @@ void  assign_junction_read_counts(
     cDiffEntry& j = **it;
     assign_one_junction_read_counts(settings, summary, j, reference_jrc, junction_jrc, &tied_registers);
   }
-  
+
+  if (ref_seq_info) assign_origin_junction_frequencies(settings, *ref_seq_info, jc);
 }
 
   

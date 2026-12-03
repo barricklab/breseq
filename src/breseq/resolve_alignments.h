@@ -496,10 +496,13 @@ namespace breseq {
                                    counted_ptr<junction_read_counter>& reference_jrc,
                                    counted_ptr<junction_read_counter>& junction_jrc);
 
+  // With ref_seq_info, junctions that are small mutations on a circular origin also get a
+  // frequency, against the exact origin junction (assign_origin_junction_frequencies).
   void  assign_junction_read_counts(
                                     const Settings& settings,
                                     Summary& summary,
-                                    cGenomeDiff& gd
+                                    cGenomeDiff& gd,
+                                    cReferenceSequences* ref_seq_info = NULL
                                     );
   
 
