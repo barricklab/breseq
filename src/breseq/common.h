@@ -908,7 +908,8 @@ inline string join(const list<string>& values, const string& separator)
   {
     char* p;
     ret_value = static_cast<int32_t>(strtol(s.c_str(), &p, 10));
-    return !(*p);
+    // strtol parses nothing from "" and leaves p at its terminating NUL, which read as a valid 0
+    return !s.empty() && !(*p);
   }
   
   

@@ -431,7 +431,11 @@ namespace breseq {
           //Does the feature start after the insertion?
           //Starting on the same postion will mean we
           //do NOT alter the start postion.
-          if(region.get_start_1() > pos_1)
+          //
+          //A 'region' or 'source' feature starting at base 1 describes the whole sequence, so
+          //an insertion before base 1 (pos_1 == 0, e.g. an AMP or MOB starting at base 1)
+          //extends it instead of shifting it off the bases in front of the insertion.
+          if( (region.get_start_1() > pos_1) && !(feat.is_source() && (region.get_start_1() == 1)) )
           {                
             //Notify the user of the upcomming action
             //if(verbose){cout << "SHIFT\t" << feat["type"] << "\t" << feat.m_gff_attributes["ID"] << " " << feat.m_gff_attributes["Name"] << endl;}
@@ -800,7 +804,9 @@ namespace breseq {
       }
       
       for (cFeatureLocationList::iterator itl = feat_p->m_locations.begin(); itl != feat_p->m_locations.end(); itl++ ) {
-          ASSERT(itl->is_valid(), "Feature has invalid location: " + (*feat_p)["accession"] + "\n" + itl->as_string())
+          // SafeGet: ASSERT builds its message even when the check passes, and operator[] would add
+          // an empty "accession" to every feature (which the GenBank writer then printed as /accession=0)
+          ASSERT(itl->is_valid(), "Feature has invalid location: " + feat_p->SafeGet("accession") + "\n" + itl->as_string())
       }
       
       if ( feat_p->is_repeat() )
@@ -2746,12 +2752,23 @@ string GenBankCoordsString(const cFeatureLocationList& locs)
 }
 
 
+// Writes one qualifier line. An empty value is a flag qualifier such as /pseudo and is
+// written bare: is_integer() used to take "" for 0, which wrote /pseudo=0.
+static void WriteGenBankQualifier(std::ofstream& out, const string& tag, const string& value, const set<string>& always_quote)
+{
+  int32_t value_int;
+  if (value.empty()) {
+    GenBankPrintAligned(out, "/" + tag, 21, 79, true);
+  } else if (is_integer(value, value_int) && (always_quote.find(tag) == always_quote.end()) ) {
+    GenBankPrintAligned(out, "/" + tag + "=" + to_string(value_int), 21, 79, true);
+  } else {
+    // Only /translation is continued without a space by readers, so it alone is chopped mid-word
+    GenBankPrintAligned(out, "/" + tag + "=" + GenBankQuotedValue(value), 21, 79, tag != "translation");
+  }
+}
+
 void cReferenceSequences::WriteGenBankFileSequenceFeatures(std::ofstream& out, const cAnnotatedSequence& s)
 {
-  // We need to skip an initial "region" tag that is created internally for GFF conversion
-  // Note: We assue that this will be the first feature
-  size_t feat_index=0;
-  
   // Always quote certain tags, like genes, even if they are integers
   set<string> always_quote;
   always_quote.insert("gene");
@@ -2761,12 +2778,28 @@ void cReferenceSequences::WriteGenBankFileSequenceFeatures(std::ofstream& out, c
   always_quote.insert("db_xref");
   always_quote.insert("note");
 
+  // breseq's own bookkeeping keys, which are not GenBank qualifiers. "type" is the feature key,
+  // "phase" a GFF3 column, and "accession" is derived again when the file is read (from
+  // /locus_tag for genes) and renumbered by gdtools APPLY to keep it unique ("0_1", "0_2"...).
+  // Files written before they were left out carry them as qualifiers, so they are skipped from
+  // the original tags as well. /name is kept: it is the only place a mobile_element added from
+  // ISEScan keeps its family name. /source="isescan" is kept too: it marks the features that
+  // came from ISEScan, and a GFF3 written from the file carries it in its source column.
+  set<string> internal_keys;
+  internal_keys.insert("accession");
+  internal_keys.insert("type");
+  internal_keys.insert("phase");
+
   out << "FEATURES             Location/Qualifiers" << endl;
   for (cSequenceFeatureList::const_iterator it = s.m_features.begin(); it != s.m_features.end(); it++) {
-    feat_index++;
     cSequenceFeature& feat = **it;
 
-    if ( (feat_index==1) && (feat["type"] == "region")) {
+    // The 'region' feature spanning the sequence is made internally for GFF3 output (a GFF3
+    // landmark), so it is never written. It used to be skipped only when it was the first
+    // feature, which it is not once a mutation has moved it. Every 'region' is skipped, so
+    // that one written into a file by that bug is dropped when the file is written again
+    // ('region' is not an INSDC feature key).
+    if (feat.SafeGet("type") == "region") {
       continue;
     }
     
@@ -2777,32 +2810,35 @@ void cReferenceSequences::WriteGenBankFileSequenceFeatures(std::ofstream& out, c
     
     out << "     " << left << setw(15) << feat["type"] << " " << GenBankCoordsString(feat.m_locations) << endl;
 
-    // If we were loaded as GenBank, this uses the original tags so the file is as little changed as possible
+    // A feature read from GenBank prints its original tags, so the file is as little changed as
+    // possible. This no longer depends on the sequence's m_file_format: gdtools APPLY writes a
+    // deep copy, which leaves the file format behind, and then printed every internal key.
     //   If you DON'T want this to happen, clear the m_original_genbank_tags of the feature
-    //   (which is used when merging --isescan results, for example)
-    if ( (s.m_file_format == "GENBANK") && (feat.m_original_genbank_tags.size() > 0) ) {
+    if (feat.m_original_genbank_tags.size() > 0) {
+      // A qualifier that appeared more than once (two /inference lines) keeps only its last
+      // value when read, so print it once rather than repeat that value
+      set<string> printed_tags;
       for (vector<string>::const_iterator tag_it = feat.m_original_genbank_tags.begin(); tag_it != feat.m_original_genbank_tags.end(); tag_it++) {
         
         if (feat.count(*tag_it) == 0) continue;
-        
-        int32_t value_int;
-        if (is_integer(feat[*tag_it], value_int) && (always_quote.find(*tag_it) == always_quote.end()) ) {
-          GenBankPrintAligned(out, "/" + *tag_it + "=" + to_string(value_int), 21, 79, true);
-        } else {
-          // Only /translation is continued without a space by readers, so it alone is chopped mid-word
-          GenBankPrintAligned(out, "/" + *tag_it + "=" + GenBankQuotedValue(feat[*tag_it]), 21, 79, *tag_it != "translation");
-        }
+        if (!printed_tags.insert(*tag_it).second) continue;
+        if (internal_keys.count(*tag_it)) continue;
+        // Written below from m_pseudo, once
+        if ((*tag_it == "pseudo") && feat.m_pseudo) continue;
+
+        WriteGenBankQualifier(out, *tag_it, feat[*tag_it], always_quote);
       }
     } else {
       // Alternative version that prints all tags (will also print GFF generated ones)
       for(sequence_feature_map_t::const_iterator tag_it = feat.cbegin(); tag_it != feat.cend(); tag_it++) {
         
-        int32_t value_int;
-        if (is_integer(tag_it->second, value_int) && (always_quote.find(tag_it->first) == always_quote.end()) ) {
-          GenBankPrintAligned(out, "/" + tag_it->first + "=" + to_string(value_int), 21, 79, true);
-        } else {
-          GenBankPrintAligned(out, "/" + tag_it->first + "=" + GenBankQuotedValue(tag_it->second), 21, 79, tag_it->first != "translation");
-        }
+        if (internal_keys.count(tag_it->first)) continue;
+        // An empty value here is an unset internal field (e.g. a product taken from an absent
+        // /note), not a GenBank flag, so it is left out rather than written bare.
+        if (tag_it->second.empty()) continue;
+        if ((tag_it->first == "pseudo") && feat.m_pseudo) continue;
+
+        WriteGenBankQualifier(out, tag_it->first, tag_it->second, always_quote);
       }
     }
     
@@ -3084,7 +3120,7 @@ cFeatureLocation* cReferenceSequences::find_closest_repeat_region_boundary(int32
   cFeatureLocation* repeat_ptr(NULL);
   
   for (cSequenceFeatureList::const_iterator it = repeat_list.begin(); it != repeat_list.end(); ++it) {
-    ASSERT((*it)->m_locations.size()!=0, "Repeat region with no locations found: " + join((*it)->m_gff_attributes["name"], ","));
+    ASSERT((*it)->m_locations.size()!=0, "Repeat region with no locations found: " + (*it)->SafeGet("name"));
     ASSERT((*it)->m_locations.size()==1, "Repeat regions cannot have multiple sublocations:");
 
     cFeatureLocation* test_repeat_ptr = &(*it)->m_locations.front();

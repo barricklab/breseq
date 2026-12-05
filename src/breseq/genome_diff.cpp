@@ -2335,7 +2335,7 @@ void cGenomeDiff::random_mutations(string exclusion_file,
 
     //Display IS elements that could not be used.
     for (cFeatureLocationList::iterator it = repeats.begin(); it != repeats.end(); ++it) {
-      WARN("Unused IS element: " + (*(it->get_feature()))["name"]+ '\t' + s(it->get_start_1()) + '-' + s(it->get_end_1()));
+      WARN("Unused IS element: " + it->get_feature()->SafeGet("name")+ '\t' + s(it->get_start_1()) + '-' + s(it->get_end_1()));
     }
 
   }
@@ -3523,8 +3523,8 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
   map<string,int32_t> locus_tag_tracker;
   for (vector<cAnnotatedSequence>::iterator it_as = new_ref_seq_info.begin(); it_as < new_ref_seq_info.end(); it_as++) {
     for(cSequenceFeatureList::iterator it_feat = it_as->m_features.begin(); it_feat != it_as->m_features.end(); it_feat++) {
-      if ((**it_feat)["accession"] == "") continue;
-      string type_accession =  (**it_feat)["type"] + "__" + (**it_feat)["accession"];
+      if ((*it_feat)->SafeGet("accession") == "") continue;
+      string type_accession =  (*it_feat)->SafeGet("type") + "__" + (*it_feat)->SafeGet("accession");
       if (locus_tag_tracker.find(type_accession) == locus_tag_tracker.end())
         locus_tag_tracker[type_accession]=1;
       else
@@ -3536,8 +3536,8 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
   map<string,int32_t> locus_tag_tracker_count;
   for (vector<cAnnotatedSequence>::iterator it_as = new_ref_seq_info.begin(); it_as < new_ref_seq_info.end(); it_as++) {
     for(cSequenceFeatureList::iterator it_feat = it_as->m_features.begin(); it_feat != it_as->m_features.end(); it_feat++) {
-      if ((**it_feat)["accession"] == "") continue;
-      string type_accession =  (**it_feat)["type"] +  "__" + (**it_feat)["accession"];
+      if ((*it_feat)->SafeGet("accession") == "") continue;
+      string type_accession =  (*it_feat)->SafeGet("type") +  "__" + (*it_feat)->SafeGet("accession");
       
       if (locus_tag_tracker[type_accession] == 1) continue;
       

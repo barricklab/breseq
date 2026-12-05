@@ -8015,7 +8015,7 @@ namespace breseq {
         
         // We cannot have both an indeterminate start and end for a CDS
         // This should never happen because they are marked pseudo
-        ASSERT(!(f.start_is_indeterminate() && f.end_is_indeterminate()), "CDS with indetermine start and end cannot be translated:" + f["locus_tag"]);
+        ASSERT(!(f.start_is_indeterminate() && f.end_is_indeterminate()), "CDS with indetermine start and end cannot be translated:" + f.SafeGet("locus_tag"));
         
         
         // initialize gene structure
