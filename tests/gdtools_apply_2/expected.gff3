@@ -2,138 +2,138 @@
 ##sequence-region	REL606-5	1	49470
 ##original-file-name	REL606-5	
 REL606-5	.	region	1	49470	.	+	.	Is_circular=false;Note=Escherichia coli strain REL606.
-REL606-5	.	gene	190	309	.	+	0	Alias=ECB_r00003;ID=ECB_r00003;Name=rrfH
-REL606-5	.	rRNA	190	309	.	+	0	Alias=ECB_r00003;ID=ECB_r00003;Name=rrfH;Note=5S ribosomal RNA
-REL606-5	.	gene	362	438	.	+	0	Alias=ECB_t00003;ID=ECB_t00003;Name=aspU
-REL606-5	.	tRNA	362	438	.	+	0	Alias=ECB_t00003;ID=ECB_t00003;Name=aspU;Note=tRNA-Asp
-REL606-5	.	gene	601	2175	.	+	0	Alias=ECB_00200;ID=ECB_00200;Name=dkgB;Pseudo=true
-REL606-5	.	fCDS	601	2175	.	+	0	Alias=ECB_00200;ID=ECB_00200;Name=dkgB;Note=2%2C5-diketo-D-gluconate reductase B;Pseudo=true;transl_table=11
+REL606-5	.	gene	190	309	.	+	0	Alias=ECB_r00003;ID=ECB_r00003;Name=rrfH;locus_tag=ECB_r00003
+REL606-5	.	rRNA	190	309	.	+	0	Alias=ECB_r00003;ID=ECB_r00003;Name=rrfH;Note=5S ribosomal RNA;locus_tag=ECB_r00003
+REL606-5	.	gene	362	438	.	+	0	Alias=ECB_t00003;ID=ECB_t00003;Name=aspU;locus_tag=ECB_t00003
+REL606-5	.	tRNA	362	438	.	+	0	Alias=ECB_t00003;ID=ECB_t00003;Name=aspU;Note=tRNA-Asp;locus_tag=ECB_t00003
+REL606-5	.	gene	601	2175	.	+	0	Alias=ECB_00200;ID=ECB_00200;Name=dkgB;Pseudo=true;locus_tag=ECB_00200
+REL606-5	.	fCDS	601	2175	.	+	0	Alias=ECB_00200;ID=ECB_00200;Name=dkgB;Note=2%2C5-diketo-D-gluconate reductase B;Pseudo=true;locus_tag=ECB_00200;transl_table=11
 REL606-5	.	repeat_region	1003	1770	.	-	0	Name=IS1;Note=repeat region
-REL606-5	.	gene	1018	1521	.	-	0	Alias=ECB_00211_1;ID=ECB_00211_1;Name=insB-2
-REL606-5	.	CDS	1018	1521	.	-	0	Alias=ECB_00211_1;ID=ECB_00211_1;Name=insB-2;Note=IS1 protein InsB;transl_table=11
-REL606-5	.	gene	1440	1715	.	-	0	Alias=ECB_00210_1;ID=ECB_00210_1;Name=insA-2
-REL606-5	.	CDS	1440	1715	.	-	0	Alias=ECB_00210_1;ID=ECB_00210_1;Name=insA-2;Note=IS1 protein InsA;transl_table=11
-REL606-5	.	gene	2172	3136	.	-	0	Alias=ECB_00201;ID=ECB_00201;Name=yafC;Pseudo=true
-REL606-5	.	fCDS	2172	3136	.	-	0	Alias=ECB_00201;ID=ECB_00201;Name=yafC;Note=predicted DNA-binding transcriptional regulator;Pseudo=true;transl_table=11
-REL606-5	.	gene	3377	4189	.	+	0	Alias=ECB_00202;ID=ECB_00202;Name=yafD;Pseudo=true
-REL606-5	.	fCDS	3377	4189	.	+	0	Alias=ECB_00202;ID=ECB_00202;Name=yafD;Note=hypothetical protein;Pseudo=true;transl_table=11
-REL606-5	.	gene	4193	4816	.	+	0	Alias=ECB_00203;ID=ECB_00203;Name=yafE
-REL606-5	.	CDS	4193	4816	.	+	0	Alias=ECB_00203;ID=ECB_00203;Name=yafE;Note=predicted S-adenosyl-L-methionine-dependent methyltransferase;transl_table=11
-REL606-5	.	gene	4864	7798	.	-	0	Alias=ECB_00204;ID=ECB_00204;Name=mltD;Pseudo=true
-REL606-5	.	fCDS	4864	7798	.	-	0	Alias=ECB_00204;ID=ECB_00204;Name=mltD;Note=predicted membrane-bound lytic murein transglycosylase D;Pseudo=true;transl_table=11
+REL606-5	.	gene	1018	1521	.	-	0	Alias=ECB_00211_1;ID=ECB_00211_1;Name=insB-2;locus_tag=ECB_00211_1
+REL606-5	.	CDS	1018	1521	.	-	0	Alias=ECB_00211_1;ID=ECB_00211_1;Name=insB-2;Note=IS1 protein InsB;locus_tag=ECB_00211_1;transl_table=11
+REL606-5	.	gene	1440	1715	.	-	0	Alias=ECB_00210_1;ID=ECB_00210_1;Name=insA-2;locus_tag=ECB_00210_1
+REL606-5	.	CDS	1440	1715	.	-	0	Alias=ECB_00210_1;ID=ECB_00210_1;Name=insA-2;Note=IS1 protein InsA;locus_tag=ECB_00210_1;transl_table=11
+REL606-5	.	gene	2172	3136	.	-	0	Alias=ECB_00201;ID=ECB_00201;Name=yafC;Pseudo=true;locus_tag=ECB_00201
+REL606-5	.	fCDS	2172	3136	.	-	0	Alias=ECB_00201;ID=ECB_00201;Name=yafC;Note=predicted DNA-binding transcriptional regulator;Pseudo=true;locus_tag=ECB_00201;transl_table=11
+REL606-5	.	gene	3377	4189	.	+	0	Alias=ECB_00202;ID=ECB_00202;Name=yafD;Pseudo=true;locus_tag=ECB_00202
+REL606-5	.	fCDS	3377	4189	.	+	0	Alias=ECB_00202;ID=ECB_00202;Name=yafD;Note=hypothetical protein;Pseudo=true;locus_tag=ECB_00202;transl_table=11
+REL606-5	.	gene	4193	4816	.	+	0	Alias=ECB_00203;ID=ECB_00203;Name=yafE;locus_tag=ECB_00203
+REL606-5	.	CDS	4193	4816	.	+	0	Alias=ECB_00203;ID=ECB_00203;Name=yafE;Note=predicted S-adenosyl-L-methionine-dependent methyltransferase;locus_tag=ECB_00203;transl_table=11
+REL606-5	.	gene	4864	7798	.	-	0	Alias=ECB_00204;ID=ECB_00204;Name=mltD;Pseudo=true;locus_tag=ECB_00204
+REL606-5	.	fCDS	4864	7798	.	-	0	Alias=ECB_00204;ID=ECB_00204;Name=mltD;Note=predicted membrane-bound lytic murein transglycosylase D;Pseudo=true;locus_tag=ECB_00204;transl_table=11
 REL606-5	.	repeat_region	5853	6620	.	+	0	Name=IS1;Note=repeat region
-REL606-5	.	gene	5908	6183	.	+	0	Alias=ECB_00210_2;ID=ECB_00210_2;Name=insA-2
-REL606-5	.	CDS	5908	6183	.	+	0	Alias=ECB_00210_2;ID=ECB_00210_2;Name=insA-2;Note=IS1 protein InsA;transl_table=11
-REL606-5	.	gene	6102	6605	.	+	0	Alias=ECB_00211_2;ID=ECB_00211_2;Name=insB-2
-REL606-5	.	CDS	6102	6605	.	+	0	Alias=ECB_00211_2;ID=ECB_00211_2;Name=insB-2;Note=IS1 protein InsB;transl_table=11
+REL606-5	.	gene	5908	6183	.	+	0	Alias=ECB_00210_2;ID=ECB_00210_2;Name=insA-2;locus_tag=ECB_00210_2
+REL606-5	.	CDS	5908	6183	.	+	0	Alias=ECB_00210_2;ID=ECB_00210_2;Name=insA-2;Note=IS1 protein InsA;locus_tag=ECB_00210_2;transl_table=11
+REL606-5	.	gene	6102	6605	.	+	0	Alias=ECB_00211_2;ID=ECB_00211_2;Name=insB-2;locus_tag=ECB_00211_2
+REL606-5	.	CDS	6102	6605	.	+	0	Alias=ECB_00211_2;ID=ECB_00211_2;Name=insB-2;Note=IS1 protein InsB;locus_tag=ECB_00211_2;transl_table=11
 REL606-5	.	repeat_region	6641	7408	.	+	0	Name=IS1;Note=repeat region
-REL606-5	.	gene	6696	6971	.	+	0	Alias=ECB_00210_3;ID=ECB_00210_3;Name=insA-2
-REL606-5	.	CDS	6696	6971	.	+	0	Alias=ECB_00210_3;ID=ECB_00210_3;Name=insA-2;Note=IS1 protein InsA;transl_table=11
-REL606-5	.	gene	6890	7393	.	+	0	Alias=ECB_00211_3;ID=ECB_00211_3;Name=insB-2
-REL606-5	.	CDS	6890	7393	.	+	0	Alias=ECB_00211_3;ID=ECB_00211_3;Name=insB-2;Note=IS1 protein InsB;transl_table=11
-REL606-5	.	gene	7870	9388	.	-	0	Alias=ECB_00205;ID=ECB_00205;Name=gloB;Pseudo=true
-REL606-5	.	fCDS	7870	9388	.	-	0	Alias=ECB_00205;ID=ECB_00205;Name=gloB;Note=predicted hydroxyacylglutathione hydrolase;Pseudo=true;transl_table=11
+REL606-5	.	gene	6696	6971	.	+	0	Alias=ECB_00210_3;ID=ECB_00210_3;Name=insA-2;locus_tag=ECB_00210_3
+REL606-5	.	CDS	6696	6971	.	+	0	Alias=ECB_00210_3;ID=ECB_00210_3;Name=insA-2;Note=IS1 protein InsA;locus_tag=ECB_00210_3;transl_table=11
+REL606-5	.	gene	6890	7393	.	+	0	Alias=ECB_00211_3;ID=ECB_00211_3;Name=insB-2;locus_tag=ECB_00211_3
+REL606-5	.	CDS	6890	7393	.	+	0	Alias=ECB_00211_3;ID=ECB_00211_3;Name=insB-2;Note=IS1 protein InsB;locus_tag=ECB_00211_3;transl_table=11
+REL606-5	.	gene	7870	9388	.	-	0	Alias=ECB_00205;ID=ECB_00205;Name=gloB;Pseudo=true;locus_tag=ECB_00205
+REL606-5	.	fCDS	7870	9388	.	-	0	Alias=ECB_00205;ID=ECB_00205;Name=gloB;Note=predicted hydroxyacylglutathione hydrolase;Pseudo=true;locus_tag=ECB_00205;transl_table=11
 REL606-5	.	repeat_region	8409	9176	.	+	0	Name=IS1;Note=repeat region
-REL606-5	.	gene	8464	8739	.	+	0	Alias=ECB_00210_4;ID=ECB_00210_4;Name=insA-2
-REL606-5	.	CDS	8464	8739	.	+	0	Alias=ECB_00210_4;ID=ECB_00210_4;Name=insA-2;Note=IS1 protein InsA;transl_table=11
-REL606-5	.	gene	8658	9161	.	+	0	Alias=ECB_00211_4;ID=ECB_00211_4;Name=insB-2
-REL606-5	.	CDS	8658	9161	.	+	0	Alias=ECB_00211_4;ID=ECB_00211_4;Name=insB-2;Note=IS1 protein InsB;transl_table=11
-REL606-5	.	gene	9422	10144	.	+	0	Alias=ECB_00206;ID=ECB_00206;Name=yafS
-REL606-5	.	CDS	9422	10144	.	+	0	Alias=ECB_00206;ID=ECB_00206;Name=yafS;Note=predicted S-adenosyl-L-methionine-dependent methyltransferase;transl_table=11
-REL606-5	.	gene	10141	10608	.	-	0	Alias=ECB_00207;ID=ECB_00207;Name=rnhA
-REL606-5	.	CDS	10141	10608	.	-	0	Alias=ECB_00207;ID=ECB_00207;Name=rnhA;Note=ribonuclease H;transl_table=11
-REL606-5	.	gene	10673	11404	.	+	0	Alias=ECB_00208;ID=ECB_00208;Name=dnaQ
-REL606-5	.	CDS	10673	11404	.	+	0	Alias=ECB_00208;ID=ECB_00208;Name=dnaQ;Note=DNA polymerase III subunit epsilon;transl_table=11
-REL606-5	.	gene	11537	11613	.	+	0	Alias=ECB_t00004;ID=ECB_t00004;Name=aspV
-REL606-5	.	tRNA	11537	11613	.	+	0	Alias=ECB_t00004;ID=ECB_t00004;Name=aspV;Note=tRNA-Asp
-REL606-5	.	gene	11943	12728	.	+	0	Alias=ECB_00209;ID=ECB_00209;Name=yafT
-REL606-5	.	CDS	11943	12728	.	+	0	Alias=ECB_00209;ID=ECB_00209;Name=yafT;Note=predicted aminopeptidase;transl_table=11
+REL606-5	.	gene	8464	8739	.	+	0	Alias=ECB_00210_4;ID=ECB_00210_4;Name=insA-2;locus_tag=ECB_00210_4
+REL606-5	.	CDS	8464	8739	.	+	0	Alias=ECB_00210_4;ID=ECB_00210_4;Name=insA-2;Note=IS1 protein InsA;locus_tag=ECB_00210_4;transl_table=11
+REL606-5	.	gene	8658	9161	.	+	0	Alias=ECB_00211_4;ID=ECB_00211_4;Name=insB-2;locus_tag=ECB_00211_4
+REL606-5	.	CDS	8658	9161	.	+	0	Alias=ECB_00211_4;ID=ECB_00211_4;Name=insB-2;Note=IS1 protein InsB;locus_tag=ECB_00211_4;transl_table=11
+REL606-5	.	gene	9422	10144	.	+	0	Alias=ECB_00206;ID=ECB_00206;Name=yafS;locus_tag=ECB_00206
+REL606-5	.	CDS	9422	10144	.	+	0	Alias=ECB_00206;ID=ECB_00206;Name=yafS;Note=predicted S-adenosyl-L-methionine-dependent methyltransferase;locus_tag=ECB_00206;transl_table=11
+REL606-5	.	gene	10141	10608	.	-	0	Alias=ECB_00207;ID=ECB_00207;Name=rnhA;locus_tag=ECB_00207
+REL606-5	.	CDS	10141	10608	.	-	0	Alias=ECB_00207;ID=ECB_00207;Name=rnhA;Note=ribonuclease H;locus_tag=ECB_00207;transl_table=11
+REL606-5	.	gene	10673	11404	.	+	0	Alias=ECB_00208;ID=ECB_00208;Name=dnaQ;locus_tag=ECB_00208
+REL606-5	.	CDS	10673	11404	.	+	0	Alias=ECB_00208;ID=ECB_00208;Name=dnaQ;Note=DNA polymerase III subunit epsilon;locus_tag=ECB_00208;transl_table=11
+REL606-5	.	gene	11537	11613	.	+	0	Alias=ECB_t00004;ID=ECB_t00004;Name=aspV;locus_tag=ECB_t00004
+REL606-5	.	tRNA	11537	11613	.	+	0	Alias=ECB_t00004;ID=ECB_t00004;Name=aspV;Note=tRNA-Asp;locus_tag=ECB_t00004
+REL606-5	.	gene	11943	12728	.	+	0	Alias=ECB_00209;ID=ECB_00209;Name=yafT;locus_tag=ECB_00209
+REL606-5	.	CDS	11943	12728	.	+	0	Alias=ECB_00209;ID=ECB_00209;Name=yafT;Note=predicted aminopeptidase;locus_tag=ECB_00209;transl_table=11
 REL606-5	.	repeat_region	12939	13706	.	+	0	Name=IS1;Note=repeat region
-REL606-5	.	gene	12994	13269	.	+	0	Alias=ECB_00210_5;ID=ECB_00210_5;Name=insA-2
-REL606-5	.	CDS	12994	13269	.	+	0	Alias=ECB_00210_5;ID=ECB_00210_5;Name=insA-2;Note=IS1 protein InsA;transl_table=11
-REL606-5	.	gene	13188	13691	.	+	0	Alias=ECB_00211_5;ID=ECB_00211_5;Name=insB-2
-REL606-5	.	CDS	13188	13691	.	+	0	Alias=ECB_00211_5;ID=ECB_00211_5;Name=insB-2;Note=IS1 protein InsB;transl_table=11
-REL606-5	.	gene	13693	14064	.	+	0	Alias=ECB_00212;ID=ECB_00212;Name=ECB_00212
-REL606-5	.	CDS	13693	14064	.	+	0	Alias=ECB_00212;ID=ECB_00212;Name=ECB_00212;Note=hypothetical protein;transl_table=11
-REL606-5	.	gene	14495	15631	.	+	0	Alias=ECB_00213;ID=ECB_00213;Name=yhhI
-REL606-5	.	CDS	14495	15631	.	+	0	Alias=ECB_00213;ID=ECB_00213;Name=yhhI;Note=predicted transposase;transl_table=11
-REL606-5	.	gene	15672	16442	.	-	0	Alias=ECB_00214;ID=ECB_00214;Name=yafV
-REL606-5	.	CDS	15672	16442	.	-	0	Alias=ECB_00214;ID=ECB_00214;Name=yafV;Note=predicted C-N hydrolase family amidase%2C NAD(P)-binding;transl_table=11
-REL606-5	.	gene	16596	17069	.	+	0	Alias=ECB_00215;ID=ECB_00215;Name=ykfE
-REL606-5	.	CDS	16596	17069	.	+	0	Alias=ECB_00215;ID=ECB_00215;Name=ykfE;Note=inhibitor of vertebrate C-lysozyme;transl_table=11
-REL606-5	.	gene	17112	19556	.	-	0	Alias=ECB_00216;ID=ECB_00216;Name=fadE
-REL606-5	.	CDS	17112	19556	.	-	0	Alias=ECB_00216;ID=ECB_00216;Name=fadE;Note=acyl-CoA dehydrogenase;transl_table=11
-REL606-5	.	gene	19796	20374	.	+	0	Alias=ECB_00217;ID=ECB_00217;Name=lpcA
-REL606-5	.	CDS	19796	20374	.	+	0	Alias=ECB_00217;ID=ECB_00217;Name=lpcA;Note=phosphoheptose isomerase;transl_table=11
-REL606-5	.	gene	20580	21347	.	+	0	Alias=ECB_00218;ID=ECB_00218;Name=yafJ
-REL606-5	.	CDS	20580	21347	.	+	0	Alias=ECB_00218;ID=ECB_00218;Name=yafJ;Note=predicted amidotransfease;transl_table=11
-REL606-5	.	gene	21318	22058	.	-	0	Alias=ECB_00219;ID=ECB_00219;Name=yafK
-REL606-5	.	CDS	21318	22058	.	-	0	Alias=ECB_00219;ID=ECB_00219;Name=yafK;Note=hypothetical protein;transl_table=11
-REL606-5	.	gene	22214	22492	.	-	0	Alias=ECB_00220;ID=ECB_00220;Name=yafQ
-REL606-5	.	CDS	22214	22492	.	-	0	Alias=ECB_00220;ID=ECB_00220;Name=yafQ;Note=predicted toxin of the YafQ-DinJ toxin-antitoxin system;transl_table=11
-REL606-5	.	gene	22495	22755	.	-	0	Alias=ECB_00221;ID=ECB_00221;Name=dinJ
-REL606-5	.	CDS	22495	22755	.	-	0	Alias=ECB_00221;ID=ECB_00221;Name=dinJ;Note=predicted antitoxin of YafQ-DinJ toxin-antitoxin system;transl_table=11
-REL606-5	.	gene	22965	23714	.	+	0	Alias=ECB_00222;ID=ECB_00222;Name=yafL
-REL606-5	.	CDS	22965	23714	.	+	0	Alias=ECB_00222;ID=ECB_00222;Name=yafL;Note=predicted lipoprotein and C40 family peptidase;transl_table=11
-REL606-5	.	gene	23890	24387	.	+	0	Alias=ECB_00223;ID=ECB_00223;Name=yafM
-REL606-5	.	CDS	23890	24387	.	+	0	Alias=ECB_00223;ID=ECB_00223;Name=yafM;Note=hypothetical protein;transl_table=11
-REL606-5	.	gene	24603	26312	.	-	0	Alias=ECB_00224;ID=ECB_00224;Name=fhiA;Note=promoterless fragment%3B also pseudo in K-12 MG1655;Pseudo=true
-REL606-5	.	fCDS	24603	26312	.	-	0	Alias=ECB_00224;ID=ECB_00224;Name=fhiA;Note=b0229%3B flagellar system protein;Pseudo=true;transl_table=11
-REL606-5	.	gene	26302	27072	.	+	0	Alias=ECB_00225;ID=ECB_00225;Name=mbhA;Note=promoterless fragment%3B also pseudo in K-12 MG1655;Pseudo=true
-REL606-5	.	fCDS	26302	27072	.	+	0	Alias=ECB_00225;ID=ECB_00225;Name=mbhA;Note=b0230%3B flagellar motor protein;Pseudo=true;transl_table=11
-REL606-5	.	gene	27143	28198	.	+	0	Alias=ECB_00226;ID=ECB_00226;Name=dinB
-REL606-5	.	CDS	27143	28198	.	+	0	Alias=ECB_00226;ID=ECB_00226;Name=dinB;Note=DNA polymerase IV;transl_table=11
-REL606-5	.	gene	28250	28543	.	+	0	Alias=ECB_00227;ID=ECB_00227;Name=yafN
-REL606-5	.	CDS	28250	28543	.	+	0	Alias=ECB_00227;ID=ECB_00227;Name=yafN;Note=predicted antitoxin of the YafO-YafN toxin-antitoxin system;transl_table=11
-REL606-5	.	gene	28546	28944	.	+	0	Alias=ECB_00228;ID=ECB_00228;Name=yafO
-REL606-5	.	CDS	28546	28944	.	+	0	Alias=ECB_00228;ID=ECB_00228;Name=yafO;Note=predicted toxin of the YafO-YafN toxin-antitoxin system;transl_table=11
-REL606-5	.	gene	28954	29406	.	+	0	Alias=ECB_00229;ID=ECB_00229;Name=yafP
-REL606-5	.	CDS	28954	29406	.	+	0	Alias=ECB_00229;ID=ECB_00229;Name=yafP;Note=predicted acyltransferase with acyl-CoA N-acyltransferase domain;transl_table=11
-REL606-5	.	gene	29640	29906	.	+	0	Alias=ECB_00230;ID=ECB_00230;Name=ykfJ
-REL606-5	.	CDS	29640	29906	.	+	0	Alias=ECB_00230;ID=ECB_00230;Name=ykfJ;Note=hypothetical protein;transl_table=11
-REL606-5	.	gene	29875	30375	.	+	0	Alias=ECB_00231;ID=ECB_00231;Name=prfH
-REL606-5	.	CDS	29875	30375	.	+	0	Alias=ECB_00231;ID=ECB_00231;Name=prfH;Note=peptide chain release factor 2;transl_table=11
-REL606-5	.	gene	30432	31889	.	-	0	Alias=ECB_00232;ID=ECB_00232;Name=pepD
-REL606-5	.	CDS	30432	31889	.	-	0	Alias=ECB_00232;ID=ECB_00232;Name=pepD;Note=aminoacyl-histidine dipeptidase (peptidase D);transl_table=11
-REL606-5	.	gene	32150	32608	.	+	0	Alias=ECB_00233;ID=ECB_00233;Name=gpt
-REL606-5	.	CDS	32150	32608	.	+	0	Alias=ECB_00233;ID=ECB_00233;Name=gpt;Note=xanthine phosphoribosyltransferase;transl_table=11
-REL606-5	.	gene	32700	33944	.	+	0	Alias=ECB_00234;ID=ECB_00234;Name=yafA
-REL606-5	.	CDS	32700	33944	.	+	0	Alias=ECB_00234;ID=ECB_00234;Name=yafA;Note=fermentation/respiration switch protein;transl_table=11
-REL606-5	.	gene	34002	34403	.	+	0	Alias=ECB_00235;ID=ECB_00235;Name=crl
-REL606-5	.	CDS	34002	34403	.	+	0	Alias=ECB_00235;ID=ECB_00235;Name=crl;Note=DNA-binding transcriptional regulator;transl_table=11
+REL606-5	.	gene	12994	13269	.	+	0	Alias=ECB_00210_5;ID=ECB_00210_5;Name=insA-2;locus_tag=ECB_00210_5
+REL606-5	.	CDS	12994	13269	.	+	0	Alias=ECB_00210_5;ID=ECB_00210_5;Name=insA-2;Note=IS1 protein InsA;locus_tag=ECB_00210_5;transl_table=11
+REL606-5	.	gene	13188	13691	.	+	0	Alias=ECB_00211_5;ID=ECB_00211_5;Name=insB-2;locus_tag=ECB_00211_5
+REL606-5	.	CDS	13188	13691	.	+	0	Alias=ECB_00211_5;ID=ECB_00211_5;Name=insB-2;Note=IS1 protein InsB;locus_tag=ECB_00211_5;transl_table=11
+REL606-5	.	gene	13693	14064	.	+	0	Alias=ECB_00212;ID=ECB_00212;Name=ECB_00212;locus_tag=ECB_00212
+REL606-5	.	CDS	13693	14064	.	+	0	Alias=ECB_00212;ID=ECB_00212;Name=ECB_00212;Note=hypothetical protein;locus_tag=ECB_00212;transl_table=11
+REL606-5	.	gene	14495	15631	.	+	0	Alias=ECB_00213;ID=ECB_00213;Name=yhhI;locus_tag=ECB_00213
+REL606-5	.	CDS	14495	15631	.	+	0	Alias=ECB_00213;ID=ECB_00213;Name=yhhI;Note=predicted transposase;locus_tag=ECB_00213;transl_table=11
+REL606-5	.	gene	15672	16442	.	-	0	Alias=ECB_00214;ID=ECB_00214;Name=yafV;locus_tag=ECB_00214
+REL606-5	.	CDS	15672	16442	.	-	0	Alias=ECB_00214;ID=ECB_00214;Name=yafV;Note=predicted C-N hydrolase family amidase%2C NAD(P)-binding;locus_tag=ECB_00214;transl_table=11
+REL606-5	.	gene	16596	17069	.	+	0	Alias=ECB_00215;ID=ECB_00215;Name=ykfE;locus_tag=ECB_00215
+REL606-5	.	CDS	16596	17069	.	+	0	Alias=ECB_00215;ID=ECB_00215;Name=ykfE;Note=inhibitor of vertebrate C-lysozyme;locus_tag=ECB_00215;transl_table=11
+REL606-5	.	gene	17112	19556	.	-	0	Alias=ECB_00216;ID=ECB_00216;Name=fadE;locus_tag=ECB_00216
+REL606-5	.	CDS	17112	19556	.	-	0	Alias=ECB_00216;ID=ECB_00216;Name=fadE;Note=acyl-CoA dehydrogenase;locus_tag=ECB_00216;transl_table=11
+REL606-5	.	gene	19796	20374	.	+	0	Alias=ECB_00217;ID=ECB_00217;Name=lpcA;locus_tag=ECB_00217
+REL606-5	.	CDS	19796	20374	.	+	0	Alias=ECB_00217;ID=ECB_00217;Name=lpcA;Note=phosphoheptose isomerase;locus_tag=ECB_00217;transl_table=11
+REL606-5	.	gene	20580	21347	.	+	0	Alias=ECB_00218;ID=ECB_00218;Name=yafJ;locus_tag=ECB_00218
+REL606-5	.	CDS	20580	21347	.	+	0	Alias=ECB_00218;ID=ECB_00218;Name=yafJ;Note=predicted amidotransfease;locus_tag=ECB_00218;transl_table=11
+REL606-5	.	gene	21318	22058	.	-	0	Alias=ECB_00219;ID=ECB_00219;Name=yafK;locus_tag=ECB_00219
+REL606-5	.	CDS	21318	22058	.	-	0	Alias=ECB_00219;ID=ECB_00219;Name=yafK;Note=hypothetical protein;locus_tag=ECB_00219;transl_table=11
+REL606-5	.	gene	22214	22492	.	-	0	Alias=ECB_00220;ID=ECB_00220;Name=yafQ;locus_tag=ECB_00220
+REL606-5	.	CDS	22214	22492	.	-	0	Alias=ECB_00220;ID=ECB_00220;Name=yafQ;Note=predicted toxin of the YafQ-DinJ toxin-antitoxin system;locus_tag=ECB_00220;transl_table=11
+REL606-5	.	gene	22495	22755	.	-	0	Alias=ECB_00221;ID=ECB_00221;Name=dinJ;locus_tag=ECB_00221
+REL606-5	.	CDS	22495	22755	.	-	0	Alias=ECB_00221;ID=ECB_00221;Name=dinJ;Note=predicted antitoxin of YafQ-DinJ toxin-antitoxin system;locus_tag=ECB_00221;transl_table=11
+REL606-5	.	gene	22965	23714	.	+	0	Alias=ECB_00222;ID=ECB_00222;Name=yafL;locus_tag=ECB_00222
+REL606-5	.	CDS	22965	23714	.	+	0	Alias=ECB_00222;ID=ECB_00222;Name=yafL;Note=predicted lipoprotein and C40 family peptidase;locus_tag=ECB_00222;transl_table=11
+REL606-5	.	gene	23890	24387	.	+	0	Alias=ECB_00223;ID=ECB_00223;Name=yafM;locus_tag=ECB_00223
+REL606-5	.	CDS	23890	24387	.	+	0	Alias=ECB_00223;ID=ECB_00223;Name=yafM;Note=hypothetical protein;locus_tag=ECB_00223;transl_table=11
+REL606-5	.	gene	24603	26312	.	-	0	Alias=ECB_00224;ID=ECB_00224;Name=fhiA;Note=promoterless fragment%3B also pseudo in K-12 MG1655;Pseudo=true;locus_tag=ECB_00224
+REL606-5	.	fCDS	24603	26312	.	-	0	Alias=ECB_00224;ID=ECB_00224;Name=fhiA;Note=b0229%3B flagellar system protein;Pseudo=true;locus_tag=ECB_00224;transl_table=11
+REL606-5	.	gene	26302	27072	.	+	0	Alias=ECB_00225;ID=ECB_00225;Name=mbhA;Note=promoterless fragment%3B also pseudo in K-12 MG1655;Pseudo=true;locus_tag=ECB_00225
+REL606-5	.	fCDS	26302	27072	.	+	0	Alias=ECB_00225;ID=ECB_00225;Name=mbhA;Note=b0230%3B flagellar motor protein;Pseudo=true;locus_tag=ECB_00225;transl_table=11
+REL606-5	.	gene	27143	28198	.	+	0	Alias=ECB_00226;ID=ECB_00226;Name=dinB;locus_tag=ECB_00226
+REL606-5	.	CDS	27143	28198	.	+	0	Alias=ECB_00226;ID=ECB_00226;Name=dinB;Note=DNA polymerase IV;locus_tag=ECB_00226;transl_table=11
+REL606-5	.	gene	28250	28543	.	+	0	Alias=ECB_00227;ID=ECB_00227;Name=yafN;locus_tag=ECB_00227
+REL606-5	.	CDS	28250	28543	.	+	0	Alias=ECB_00227;ID=ECB_00227;Name=yafN;Note=predicted antitoxin of the YafO-YafN toxin-antitoxin system;locus_tag=ECB_00227;transl_table=11
+REL606-5	.	gene	28546	28944	.	+	0	Alias=ECB_00228;ID=ECB_00228;Name=yafO;locus_tag=ECB_00228
+REL606-5	.	CDS	28546	28944	.	+	0	Alias=ECB_00228;ID=ECB_00228;Name=yafO;Note=predicted toxin of the YafO-YafN toxin-antitoxin system;locus_tag=ECB_00228;transl_table=11
+REL606-5	.	gene	28954	29406	.	+	0	Alias=ECB_00229;ID=ECB_00229;Name=yafP;locus_tag=ECB_00229
+REL606-5	.	CDS	28954	29406	.	+	0	Alias=ECB_00229;ID=ECB_00229;Name=yafP;Note=predicted acyltransferase with acyl-CoA N-acyltransferase domain;locus_tag=ECB_00229;transl_table=11
+REL606-5	.	gene	29640	29906	.	+	0	Alias=ECB_00230;ID=ECB_00230;Name=ykfJ;locus_tag=ECB_00230
+REL606-5	.	CDS	29640	29906	.	+	0	Alias=ECB_00230;ID=ECB_00230;Name=ykfJ;Note=hypothetical protein;locus_tag=ECB_00230;transl_table=11
+REL606-5	.	gene	29875	30375	.	+	0	Alias=ECB_00231;ID=ECB_00231;Name=prfH;locus_tag=ECB_00231
+REL606-5	.	CDS	29875	30375	.	+	0	Alias=ECB_00231;ID=ECB_00231;Name=prfH;Note=peptide chain release factor 2;locus_tag=ECB_00231;transl_table=11
+REL606-5	.	gene	30432	31889	.	-	0	Alias=ECB_00232;ID=ECB_00232;Name=pepD;locus_tag=ECB_00232
+REL606-5	.	CDS	30432	31889	.	-	0	Alias=ECB_00232;ID=ECB_00232;Name=pepD;Note=aminoacyl-histidine dipeptidase (peptidase D);locus_tag=ECB_00232;transl_table=11
+REL606-5	.	gene	32150	32608	.	+	0	Alias=ECB_00233;ID=ECB_00233;Name=gpt;locus_tag=ECB_00233
+REL606-5	.	CDS	32150	32608	.	+	0	Alias=ECB_00233;ID=ECB_00233;Name=gpt;Note=xanthine phosphoribosyltransferase;locus_tag=ECB_00233;transl_table=11
+REL606-5	.	gene	32700	33944	.	+	0	Alias=ECB_00234;ID=ECB_00234;Name=yafA;locus_tag=ECB_00234
+REL606-5	.	CDS	32700	33944	.	+	0	Alias=ECB_00234;ID=ECB_00234;Name=yafA;Note=fermentation/respiration switch protein;locus_tag=ECB_00234;transl_table=11
+REL606-5	.	gene	34002	34403	.	+	0	Alias=ECB_00235;ID=ECB_00235;Name=crl;locus_tag=ECB_00235
+REL606-5	.	CDS	34002	34403	.	+	0	Alias=ECB_00235;ID=ECB_00235;Name=crl;Note=DNA-binding transcriptional regulator;locus_tag=ECB_00235;transl_table=11
 REL606-5	.	repeat_region	34474	35241	.	+	0	Name=IS1;Note=repeat region
-REL606-5	.	gene	34529	34804	.	+	0	Alias=ECB_00236;ID=ECB_00236;Name=insA-3
-REL606-5	.	CDS	34529	34804	.	+	0	Alias=ECB_00236;ID=ECB_00236;Name=insA-3;Note=IS1 protein InsA;transl_table=11
-REL606-5	.	gene	34723	35226	.	+	0	Alias=ECB_00237;ID=ECB_00237;Name=insB-3
-REL606-5	.	CDS	34723	35226	.	+	0	Alias=ECB_00237;ID=ECB_00237;Name=insB-3;Note=IS1 protein InsB;transl_table=11
-REL606-5	.	gene	35237	36274	.	-	0	Alias=ECB_00238;ID=ECB_00238;Name=phoE
-REL606-5	.	CDS	35237	36274	.	-	0	Alias=ECB_00238;ID=ECB_00238;Name=phoE;Note=outer membrane phosphoporin protein E;transl_table=11
-REL606-5	.	gene	36562	37665	.	+	0	Alias=ECB_00239;ID=ECB_00239;Name=proB
-REL606-5	.	CDS	36562	37665	.	+	0	Alias=ECB_00239;ID=ECB_00239;Name=proB;Note=gamma-glutamyl kinase;transl_table=11
-REL606-5	.	gene	37677	38930	.	+	0	Alias=ECB_00240;ID=ECB_00240;Name=proA
-REL606-5	.	CDS	37677	38930	.	+	0	Alias=ECB_00240;ID=ECB_00240;Name=proA;Note=gamma-glutamyl phosphate reductase;transl_table=11
-REL606-5	.	gene	39045	39120	.	+	0	Alias=ECB_t00005;ID=ECB_t00005;Name=thrW
-REL606-5	.	tRNA	39045	39120	.	+	0	Alias=ECB_t00005;ID=ECB_t00005;Name=thrW;Note=tRNA-Thr
-REL606-5	.	gene	39247	39657	.	-	0	Alias=ECB_00241;ID=ECB_00241;Name=yagP
-REL606-5	.	CDS	39247	39657	.	-	0	Alias=ECB_00241;ID=ECB_00241;Name=yagP;Note=predicted transcriptional regulator;transl_table=11
-REL606-5	.	gene	39636	40592	.	-	0	Alias=ECB_00242;ID=ECB_00242;Name=yagQ
-REL606-5	.	CDS	39636	40592	.	-	0	Alias=ECB_00242;ID=ECB_00242;Name=yagQ;Note=hypothetical protein;transl_table=11
-REL606-5	.	gene	40602	42800	.	-	0	Alias=ECB_00243;ID=ECB_00243;Name=yagR
-REL606-5	.	CDS	40602	42800	.	-	0	Alias=ECB_00243;ID=ECB_00243;Name=yagR;Note=predicted oxidoreductase with molybdenum-binding domain;transl_table=11
-REL606-5	.	gene	42797	43753	.	-	0	Alias=ECB_00244;ID=ECB_00244;Name=yagS
-REL606-5	.	CDS	42797	43753	.	-	0	Alias=ECB_00244;ID=ECB_00244;Name=yagS;Note=predicted oxidoreductase with FAD-binding domain;transl_table=11
-REL606-5	.	gene	43750	44439	.	-	0	Alias=ECB_00245;ID=ECB_00245;Name=yagT
-REL606-5	.	CDS	43750	44439	.	-	0	Alias=ECB_00245;ID=ECB_00245;Name=yagT;Note=predicted xanthine dehydrogenase%2C 2Fe-2S subunit;transl_table=11
-REL606-5	.	gene	44856	45470	.	+	0	Alias=ECB_00246;ID=ECB_00246;Name=yagU
-REL606-5	.	CDS	44856	45470	.	+	0	Alias=ECB_00246;ID=ECB_00246;Name=yagU;Note=conserved inner membrane protein;transl_table=11
-REL606-5	.	gene	45717	46046	.	-	0	Alias=ECB_00247;ID=ECB_00247;Name=ykgJ
-REL606-5	.	CDS	45717	46046	.	-	0	Alias=ECB_00247;ID=ECB_00247;Name=ykgJ;Note=predicted ferredoxin;transl_table=11
-REL606-5	.	gene	46359	47069	.	-	0	Alias=ECB_00248;ID=ECB_00248;Name=yagV
-REL606-5	.	CDS	46359	47069	.	-	0	Alias=ECB_00248;ID=ECB_00248;Name=yagV;Note=hypothetical protein;transl_table=11
-REL606-5	.	gene	47038	48681	.	-	0	Alias=ECB_00249;ID=ECB_00249;Name=yagW
-REL606-5	.	CDS	47038	48681	.	-	0	Alias=ECB_00249;ID=ECB_00249;Name=yagW;Note=predicted receptor;transl_table=11
-REL606-5	.	gene	48671	49470	.	-	0	Alias=ECB_00250;ID=ECB_00250;Name=yagX
-REL606-5	.	CDS	48671	49470	.	-	0	Alias=ECB_00250;ID=ECB_00250;Name=yagX;Note=predicted aromatic compound dioxygenase;transl_table=11
+REL606-5	.	gene	34529	34804	.	+	0	Alias=ECB_00236;ID=ECB_00236;Name=insA-3;locus_tag=ECB_00236
+REL606-5	.	CDS	34529	34804	.	+	0	Alias=ECB_00236;ID=ECB_00236;Name=insA-3;Note=IS1 protein InsA;locus_tag=ECB_00236;transl_table=11
+REL606-5	.	gene	34723	35226	.	+	0	Alias=ECB_00237;ID=ECB_00237;Name=insB-3;locus_tag=ECB_00237
+REL606-5	.	CDS	34723	35226	.	+	0	Alias=ECB_00237;ID=ECB_00237;Name=insB-3;Note=IS1 protein InsB;locus_tag=ECB_00237;transl_table=11
+REL606-5	.	gene	35237	36274	.	-	0	Alias=ECB_00238;ID=ECB_00238;Name=phoE;locus_tag=ECB_00238
+REL606-5	.	CDS	35237	36274	.	-	0	Alias=ECB_00238;ID=ECB_00238;Name=phoE;Note=outer membrane phosphoporin protein E;locus_tag=ECB_00238;transl_table=11
+REL606-5	.	gene	36562	37665	.	+	0	Alias=ECB_00239;ID=ECB_00239;Name=proB;locus_tag=ECB_00239
+REL606-5	.	CDS	36562	37665	.	+	0	Alias=ECB_00239;ID=ECB_00239;Name=proB;Note=gamma-glutamyl kinase;locus_tag=ECB_00239;transl_table=11
+REL606-5	.	gene	37677	38930	.	+	0	Alias=ECB_00240;ID=ECB_00240;Name=proA;locus_tag=ECB_00240
+REL606-5	.	CDS	37677	38930	.	+	0	Alias=ECB_00240;ID=ECB_00240;Name=proA;Note=gamma-glutamyl phosphate reductase;locus_tag=ECB_00240;transl_table=11
+REL606-5	.	gene	39045	39120	.	+	0	Alias=ECB_t00005;ID=ECB_t00005;Name=thrW;locus_tag=ECB_t00005
+REL606-5	.	tRNA	39045	39120	.	+	0	Alias=ECB_t00005;ID=ECB_t00005;Name=thrW;Note=tRNA-Thr;locus_tag=ECB_t00005
+REL606-5	.	gene	39247	39657	.	-	0	Alias=ECB_00241;ID=ECB_00241;Name=yagP;locus_tag=ECB_00241
+REL606-5	.	CDS	39247	39657	.	-	0	Alias=ECB_00241;ID=ECB_00241;Name=yagP;Note=predicted transcriptional regulator;locus_tag=ECB_00241;transl_table=11
+REL606-5	.	gene	39636	40592	.	-	0	Alias=ECB_00242;ID=ECB_00242;Name=yagQ;locus_tag=ECB_00242
+REL606-5	.	CDS	39636	40592	.	-	0	Alias=ECB_00242;ID=ECB_00242;Name=yagQ;Note=hypothetical protein;locus_tag=ECB_00242;transl_table=11
+REL606-5	.	gene	40602	42800	.	-	0	Alias=ECB_00243;ID=ECB_00243;Name=yagR;locus_tag=ECB_00243
+REL606-5	.	CDS	40602	42800	.	-	0	Alias=ECB_00243;ID=ECB_00243;Name=yagR;Note=predicted oxidoreductase with molybdenum-binding domain;locus_tag=ECB_00243;transl_table=11
+REL606-5	.	gene	42797	43753	.	-	0	Alias=ECB_00244;ID=ECB_00244;Name=yagS;locus_tag=ECB_00244
+REL606-5	.	CDS	42797	43753	.	-	0	Alias=ECB_00244;ID=ECB_00244;Name=yagS;Note=predicted oxidoreductase with FAD-binding domain;locus_tag=ECB_00244;transl_table=11
+REL606-5	.	gene	43750	44439	.	-	0	Alias=ECB_00245;ID=ECB_00245;Name=yagT;locus_tag=ECB_00245
+REL606-5	.	CDS	43750	44439	.	-	0	Alias=ECB_00245;ID=ECB_00245;Name=yagT;Note=predicted xanthine dehydrogenase%2C 2Fe-2S subunit;locus_tag=ECB_00245;transl_table=11
+REL606-5	.	gene	44856	45470	.	+	0	Alias=ECB_00246;ID=ECB_00246;Name=yagU;locus_tag=ECB_00246
+REL606-5	.	CDS	44856	45470	.	+	0	Alias=ECB_00246;ID=ECB_00246;Name=yagU;Note=conserved inner membrane protein;locus_tag=ECB_00246;transl_table=11
+REL606-5	.	gene	45717	46046	.	-	0	Alias=ECB_00247;ID=ECB_00247;Name=ykgJ;locus_tag=ECB_00247
+REL606-5	.	CDS	45717	46046	.	-	0	Alias=ECB_00247;ID=ECB_00247;Name=ykgJ;Note=predicted ferredoxin;locus_tag=ECB_00247;transl_table=11
+REL606-5	.	gene	46359	47069	.	-	0	Alias=ECB_00248;ID=ECB_00248;Name=yagV;locus_tag=ECB_00248
+REL606-5	.	CDS	46359	47069	.	-	0	Alias=ECB_00248;ID=ECB_00248;Name=yagV;Note=hypothetical protein;locus_tag=ECB_00248;transl_table=11
+REL606-5	.	gene	47038	48681	.	-	0	Alias=ECB_00249;ID=ECB_00249;Name=yagW;locus_tag=ECB_00249
+REL606-5	.	CDS	47038	48681	.	-	0	Alias=ECB_00249;ID=ECB_00249;Name=yagW;Note=predicted receptor;locus_tag=ECB_00249;transl_table=11
+REL606-5	.	gene	48671	49470	.	-	0	Alias=ECB_00250;ID=ECB_00250;Name=yagX;locus_tag=ECB_00250
+REL606-5	.	CDS	48671	49470	.	-	0	Alias=ECB_00250;ID=ECB_00250;Name=yagX;Note=predicted aromatic compound dioxygenase;locus_tag=ECB_00250;transl_table=11
 ##FASTA
 >REL606-5
 CTTACAACGCCGAAGATGTTTTGGCGGATTGAGAGAATTTCAGCTTTGATTCAGAGTCCG

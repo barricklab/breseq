@@ -22,10 +22,10 @@ TMV-plasmid	.	misc_feature	7957	7987	.	-	0	Name=Lac Promoter
 TMV-plasmid	.	misc_feature	8301	8983	.	+	0	Name=ColE1 Origin
 TMV-plasmid	.	misc_feature	9078	9740	.	-	0	Name=ampR
 TMV-plasmid	.	repeat_region	10424	11191	.	+	0	Name=IS1;Note=repeat region
-TMV-plasmid	.	gene	10479	10754	.	+	0	Alias=ECB_00210_1;ID=ECB_00210_1;Name=insA-2
-TMV-plasmid	.	CDS	10479	10754	.	+	0	Alias=ECB_00210_1;ID=ECB_00210_1;Name=insA-2;Note=IS1 protein InsA;transl_table=11
-TMV-plasmid	.	gene	10673	11176	.	+	0	Alias=ECB_00211_1;ID=ECB_00211_1;Name=insB-2
-TMV-plasmid	.	CDS	10673	11176	.	+	0	Alias=ECB_00211_1;ID=ECB_00211_1;Name=insB-2;Note=IS1 protein InsB;transl_table=11
+TMV-plasmid	.	gene	10479	10754	.	+	0	Alias=ECB_00210_1;ID=ECB_00210_1;Name=insA-2;locus_tag=ECB_00210_1
+TMV-plasmid	.	CDS	10479	10754	.	+	0	Alias=ECB_00210_1;ID=ECB_00210_1;Name=insA-2;Note=IS1 protein InsA;locus_tag=ECB_00210_1;transl_table=11
+TMV-plasmid	.	gene	10673	11176	.	+	0	Alias=ECB_00211_1;ID=ECB_00211_1;Name=insB-2;locus_tag=ECB_00211_1
+TMV-plasmid	.	CDS	10673	11176	.	+	0	Alias=ECB_00211_1;ID=ECB_00211_1;Name=insB-2;Note=IS1 protein InsB;locus_tag=ECB_00211_1;transl_table=11
 ##FASTA
 >TMV-plasmid
 TGCGGGCCTCTTCGCTATTACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAA

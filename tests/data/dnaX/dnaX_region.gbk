@@ -1,0 +1,65 @@
+LOCUS       dnaX_region             2050 bp    DNA     linear   BCT 11-DEC-2026
+DEFINITION  Escherichia coli str. K-12 substr. MG1655 dnaX region, bases
+            492001 to 494050 of U00096.3 (issue #428 test).
+ACCESSION   dnaX_region
+VERSION     dnaX_region
+KEYWORDS    .
+SOURCE      Escherichia coli str. K-12 substr. MG1655
+  ORGANISM  Escherichia coli str. K-12 substr. MG1655
+FEATURES             Location/Qualifiers
+     source          1..2050
+                     /organism="Escherichia coli str. K-12 substr. MG1655"
+                     /mol_type="genomic DNA"
+     gene            92..2023
+                     /gene="dnaX"
+                     /locus_tag="b0470"
+     CDS             92..2023
+                     /gene="dnaX"
+                     /locus_tag="b0470"
+                     /codon_start=1
+                     /transl_table=11
+                     /product="DNA polymerase III subunit tau"
+     CDS             join(92..1375,1375..1386)
+                     /gene="dnaX"
+                     /locus_tag="b0470"
+                     /ribosomal_slippage
+                     /codon_start=1
+                     /transl_table=11
+                     /product="DNA polymerase III subunit gamma"
+ORIGIN
+        1 acaagatgtg cattcagcct cgccgttctg acggggctgt gttagcatta ccccttcgtg
+       61 aatccacctt ccagcgtttc agagcctgcc aatgagttat caggtcttag cccgaaaatg
+      121 gcgcccacaa acctttgctg acgtcgtcgg ccaggaacat gtgctgaccg cactggcgaa
+      181 cggcttgtcg ttagggcgta ttcatcatgc ttatcttttt tccggcaccc gtggcgtcgg
+      241 aaaaacctct atcgcccgac tgctggcgaa ggggctaaac tgcgaaaccg gcattaccgc
+      301 gacgccgtgc ggcgtgtgcg ataactgtcg tgaaatcgag caggggcgct ttgtcgatct
+      361 gattgaaatc gacgccgcct cgcgcaccaa agttgaagat acccgcgacc tgctggataa
+      421 cgtccagtac gctccggcgc gtggtcgttt caaagtttat ctgatcgacg aagtgcatat
+      481 gctgtcgcgc cacagcttta acgcactgtt aaaaaccctt gaagagccgc cggagcacgt
+      541 taagtttctg ctggcgacga ccgatccaca gaaattgccg gtgacgattt tgtcacgctg
+      601 tctgcaattt catctcaagg cgctggatgt cgagcaaatt cgccatcagc ttgagcacat
+      661 cctcaacgaa gaacatatcg ctcacgagcc gcgggcgctg caattgctgg cacgcgccgc
+      721 tgaaggcagc ctgcgagatg ccttaagtct gaccgaccag gcgattgcca gcggtgacgg
+      781 ccaggtttca acccaggcgg tcagtgcgat gctgggtacg cttgacgacg atcaggcgct
+      841 gtcgctggtt gaagcgatgg tcgaggccaa cggcgagcgc gtaatggcgc tgattaatga
+      901 agccgctgcc cgtggtatcg agtgggaagc gttgctggtg gaaatgctcg gcctgttgca
+      961 tcgtattgcg atggtacaac tttcgcctgc tgcacttggc aacgacatgg ccgccatcga
+     1021 gctgcggatg cgtgaactgg cgcgcaccat accgccgacg gatattcagc tttactatca
+     1081 gacgctgttg attggtcgca aagaattacc gtatgcgccg gaccgtcgca tgggcgttga
+     1141 gatgacgctg ctgcgcgcgc tggcattcca tccgcgtatg ccgctgcctg agccagaagt
+     1201 gccacgacag tcctttgcac ccgtcgcgcc aacggcagta atgacgccaa cccaggtgcc
+     1261 gccgcaaccg caatcagcgc cgcagcaggc accgactgta ccgctcccgg aaaccaccag
+     1321 ccaggtgctg gcggcgcgcc agcagttgca gcgcgtgcag ggagcaacca aagcaaaaaa
+     1381 gagtgaaccg gcagccgcta cccgcgcgcg gccggtgaat aacgctgcgc tggaaagact
+     1441 ggcttcggtc accgatcgcg ttcaggcgcg tccggtgcca tcggcgctgg aaaaagcgcc
+     1501 agccaaaaaa gaagcgtatc gctggaaggc gaccactccg gtgatgcagc aaaaagaagt
+     1561 ggtcgccacg ccgaaggcgc tgaaaaaagc gctggaacat gaaaaaacgc cggaactggc
+     1621 ggcgaagcta gcggcagaag ccattgagcg cgacccgtgg gcggcacagg tgagccaact
+     1681 ttcgctacca aaactggtcg aacaggtggc gttaaatgcc tggaaagagg agagcgacaa
+     1741 cgcagtatgt ctgcatttgc gctcctctca gcggcatttg aacaaccgcg gtgcacagca
+     1801 aaaactggct gaagcgttga gcatgttaaa aggttcaacg gttgaactga ctatcgttga
+     1861 agatgataat cccgcggtgc gtacgccgct ggagtggcgt caggcgatat acgaagaaaa
+     1921 acttgcgcag gcgcgcgagt ccattattgc ggataataat attcagaccc tgcgtcggtt
+     1981 cttcgatgcg gagctggatg aagaaagtat ccgccccatt tgatcgtaag cacagcttac
+     2041 gttcgtcatc
+//
