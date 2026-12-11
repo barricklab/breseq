@@ -1,0 +1,1952 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://breseq.barricklab.org/v0.40.4/usage-gdtools/">
+      
+      
+        <link rel="prev" href="../usage-breseq/">
+      
+      
+        <link rel="next" href="../reference-sequence-file-formats/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Usage: gdtools - breseq</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#gdtools-annotate-or-gdtools-compare" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="breseq" class="md-header__button md-logo" aria-label="breseq" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            breseq
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Usage: gdtools
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/barricklab/breseq" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    barricklab/breseq
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../introduction/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Introduction
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../installation/" class="md-tabs__link">
+          
+  
+  
+  Quick Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../usage-breseq/" class="md-tabs__link">
+          
+  
+  
+  More Options
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference-sequence-file-formats/" class="md-tabs__link">
+          
+  
+  
+  More Information
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tutorial-clones/" class="md-tabs__link">
+          
+  
+  
+  More Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../acknowledgments/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="breseq" class="md-nav__button md-logo" aria-label="breseq" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    breseq
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/barricklab/breseq" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    barricklab/breseq
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quick Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-drive/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Drive
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More Options
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    More Options
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage-breseq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage: breseq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage: gdtools
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage: gdtools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gdtools-annotate-or-gdtools-compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdtools ANNOTATE (or gdtools COMPARE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdtools-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdtools APPLY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdtools-convert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdtools CONVERT
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="gdtools CONVERT">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-mutations-are-written-as-vcf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How mutations are written as VCF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-mutations-are-written-as-gvf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How mutations are written as GVF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdtools-filter-or-gdtools-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdtools FILTER (or gdtools REMOVE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More Information
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    More Information
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference-sequence-file-formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference Sequence File Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Methods
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../genomediff-file-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GenomeDiff File Format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bibliography
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    More Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    More Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-clones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial: Clones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-populations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial: Populations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-barcoded-targeted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial: Barcoded/Targeted
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial: Curation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial: Curation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-curation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-curation-running-breseq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running breseq
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-curation-editing-genomediff-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Editing GenomeDiff Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-curation-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validating Predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-curation-exploring-aligned-reads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploring Aligned Reads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-curation-automating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automating with brefito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-curation-common-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common Curation Cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial-curation-ecoli-ltee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curating E. coli LTEE Genomes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acknowledgments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acknowledgments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#gdtools-annotate-or-gdtools-compare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdtools ANNOTATE (or gdtools COMPARE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdtools-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdtools APPLY
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdtools-convert" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdtools CONVERT
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="gdtools CONVERT">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-mutations-are-written-as-vcf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How mutations are written as VCF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-mutations-are-written-as-gvf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How mutations are written as GVF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdtools-filter-or-gdtools-remove" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdtools FILTER (or gdtools REMOVE)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/barricklab/breseq/edit/master/docs/usage-gdtools.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+  <h1>Usage: gdtools</h1>
+
+<p>Performs various functions on GenomeDiff format files. Options depend on the
+COMMAND supplied. Only a small subset of these commands are described
+below. For a full list of <em>gdtools</em> subcommands run it from the
+command line with no options.</p>
+<h3 id="gdtools-annotate-or-gdtools-compare">gdtools ANNOTATE (or gdtools COMPARE)<a class="headerlink" href="#gdtools-annotate-or-gdtools-compare" title="Permanent link">&para;</a></h3>
+<p>Usage:</p>
+<div class="highlight"><pre><span></span><code>gdtools ANNOTATE [-o annotated.html] -r reference.gbk input.1.gd [input.2.gd ... ]
+</code></pre></div>
+<p>Annotate a file with information about mutations (what genes they
+affect, amino acid substitutions, etc.) Default output is to another ,
+but an HTML table can be produced with a table of mutations in a single
+file or to compare the mutations present in several files. This
+subcommand can be called as ANNOTATE or COMPARE. Both have the same
+effect.</p>
+<p><code>-r \&lt;file_path&gt;, --reference=\&lt;file_path&gt;</code></p>
+<p>Reference sequence files (Genbank, GFF, or FASTA). This option may be
+entered multiple times. REQUIRED</p>
+<p><code>-o \&lt;file_path&gt;, --output=\&lt;file_path&gt;</code></p>
+<p>File name for the output or HTML. DEFAULT: "annotated.gd" or
+"annotated.html".</p>
+<p><code>-f \&lt;format&gt;,--format \&lt;format&gt;</code></p>
+<p>Type of output file to generate. See options below (DEFAULT=HTML)</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML</td>
+<td>Descriptive table viewable in a web browser</td>
+</tr>
+<tr>
+<td>GD</td>
+<td>GenomeDiff with added annotation of mutations</td>
+</tr>
+<tr>
+<td>TSV</td>
+<td>Tab-separated values file suitable for input into R or Excel</td>
+</tr>
+<tr>
+<td>PHYLIP</td>
+<td>Alignment file suitable for input into PHYLIP</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>JavaScript object notation file suitable for parsing</td>
+</tr>
+<tr>
+<td>VCF</td>
+<td>Multi-sample VCF with a <code>GT:AF</code> column for each sample</td>
+</tr>
+</tbody>
+</table>
+<p>In VCF output, a sample's <code>GT</code> is <code>1</code> when the mutation is present in it
+at any frequency (the frequency is its <code>AF</code>), <code>0</code> when the mutation is
+absent, and <code>.</code> when it cannot be called, because the sample has too few
+reads at that position or the position is inside a deletion in it. A
+single input GD file still gets its own sample column. To convert one GD
+file to a VCF without sample columns, use <code>gdtools CONVERT -f VCF</code>.</p>
+<p><code>-c, --collapse-samples</code></p>
+<p>Omit samples (columns) that have no mutations from HTML and TABLE
+output. By default every input file is shown as a sample, even one
+with no mutations, so a table records which samples were checked and
+found to have none.</p>
+<p><code>input1.gd input2.gd ...</code></p>
+<p>Input file(s). This option may be entered multiple times to compare
+across files. REQUIRED</p>
+<p>In HTML and TABLE output, each input file is a sample with its own
+frequency column, even when only one file is given. The column is named
+by the file's <code>#=TITLE</code> metadata line, or by its file name (without the
+<code>.gd</code> suffix) if it has no title. A row is highlighted when the mutation
+is polymorphic (frequency between 0% and 100%) in any sample.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Some advanced attributes for mutations, such as <strong>within</strong> and
+<strong>before</strong>, are ignored when generating compare tables.</p>
+</div>
+<h3 id="gdtools-apply">gdtools APPLY<a class="headerlink" href="#gdtools-apply" title="Permanent link">&para;</a></h3>
+<p>Usage:</p>
+<div class="highlight"><pre><span></span><code>gdtools APPLY [ -o output.gff3 -f GFF3 ] -r reference.gbk input.gd
+</code></pre></div>
+<p>Apply the mutations described in the input to the reference sequence(s).</p>
+<p>A mutation can cross the origin of a circular reference sequence: its position is
+near the end of the sequence and its size runs past the last base. The new
+sequence is divided at the origin, keeping as many of its bases before the
+origin as there were, so a change that does not alter the length (<code>SUB</code>, <code>INV</code>)
+leaves every other coordinate where it was. Features inside an <code>INV</code> that
+crosses the origin are not carried over to the new sequence (a warning says so).
+On a linear sequence, a mutation that runs past the end is cut off there, with a
+warning. If the sequence is actually circular, mark it <code>CIRCULAR</code> in the
+reference file (see <a href="../reference-sequence-file-formats/">Reference Sequence File Formats</a>)
+and the warning goes away.</p>
+<p><code>-r &lt;file_path&gt;, --reference=&lt;file_path&gt;</code></p>
+<p>Reference sequence files (Genbank, GFF, or FASTA). This option may be
+entered multiple times. REQUIRED</p>
+<p><code>input.gd</code></p>
+<p>Input file. REQUIRED</p>
+<p><code>-o &lt;file_path&gt;, --output=&lt;file_path&gt;</code></p>
+<p>Output file containing the mutated reference genome. DEFAULT: "output.*"</p>
+<p><code>-f &lt;output_format&gt;, --format=&lt;output_format&gt;</code></p>
+<p>Output format. Possible values: <code>GENBANK</code>, <code>FASTA</code>, or <code>GFF3</code>.</p>
+<p><code>-m &lt;file_path&gt;, --coordinate-map=&lt;file_path&gt;</code></p>
+<p>Also write a tab-delimited map from the coordinates of the output sequences back to those of the
+input reference sequences. Each line is one block of the output that came from one stretch of the
+reference: <code>seq_id</code>, <code>applied_start</code>, <code>applied_end</code>, <code>original_start</code>, <code>original_end</code> and <code>strand</code>
+(<code>-</code> inside an applied inversion, where the original coordinates run backwards). A block of
+newly inserted sequence has <code>.</code> in the last three columns. Together the blocks cover every base
+of the output. This is the map that <code>breseq --apply-check</code> uses to report <code>original_*</code>
+coordinates.</p>
+<h3 id="gdtools-convert">gdtools CONVERT<a class="headerlink" href="#gdtools-convert" title="Permanent link">&para;</a></h3>
+<p>Usage:</p>
+<div class="highlight"><pre><span></span><code>gdtools CONVERT -f GVF [ -o output.gvf -a ] -r reference.gbk input.gd
+</code></pre></div>
+<p>Convert a GenomeDiff file to another format (<code>GD</code>, <code>VCF</code>, <code>GVF</code>, or <code>JSON</code>), or a
+VCF file to GenomeDiff. <code>gdtools GD2VCF</code>, <code>VCF2GD</code> and <code>GD2GVF</code> are older names
+for the same conversions.</p>
+<p><code>-r &lt;file_path&gt;, --reference=&lt;file_path&gt;</code></p>
+<p>Reference sequence files (Genbank, GFF, or FASTA). This option may be
+entered multiple times. REQUIRED for VCF and GVF output</p>
+<p><code>-a, --annotate</code></p>
+<p>Annotate the mutations first. In GVF output this adds <code>Variant_effect</code> and the
+codon and amino acid attributes to SNPs.</p>
+<p><code>--gvf-max-sequence-length=&lt;bases&gt;</code></p>
+<p>In GVF output, a <code>Reference_seq</code> or <code>Variant_seq</code> longer than this is written as
+<code>~&lt;length&gt;</code>. Zero means always write the full sequence. DEFAULT: 50</p>
+<h4 id="how-mutations-are-written-as-vcf">How mutations are written as VCF<a class="headerlink" href="#how-mutations-are-written-as-vcf" title="Permanent link">&para;</a></h4>
+<p>Each record replaces <code>REF</code> with <code>ALT</code>, using the same sequences as in the GVF
+table below, so it also describes exactly the change that <code>gdtools APPLY</code> makes.
+Alleles are always written out in full; symbolic alleles (<code>&lt;DEL&gt;</code>, <code>&lt;INS:ME&gt;</code>)
+are not used.</p>
+<ul>
+<li>VCF does not allow an empty allele, so an insertion or a deletion includes the
+  base before it (the base after it, at the start of a sequence).</li>
+<li><code>INS</code> entries at one site that differ in <code>insert_position</code> are written as one
+  record when they are at the same frequency. Separate records with the same
+  <code>POS</code> would be read as alternatives to one another.</li>
+<li>A mutation that crosses the origin of a circular sequence is written as two
+  records, one on each side of it, with the new sequence divided between them
+  as <code>gdtools APPLY</code> divides it: as many of its bases as there were before the
+  origin stay there.</li>
+<li>A mutation <code>within</code> another one is omitted with a warning.</li>
+</ul>
+<h4 id="how-mutations-are-written-as-gvf">How mutations are written as GVF<a class="headerlink" href="#how-mutations-are-written-as-gvf" title="Permanent link">&para;</a></h4>
+<p>Output follows <a href="https://github.com/The-Sequence-Ontology/Specifications/blob/master/gvf.md">Genome Variation Format 1.10</a>.
+Each line says that <code>Variant_seq</code> replaces the reference bases from <code>start</code> to
+<code>end</code>, which are <code>Reference_seq</code>. It describes exactly the change that
+<code>gdtools APPLY</code> makes for the same entry.</p>
+<table>
+<thead>
+<tr>
+<th>GenomeDiff</th>
+<th>GVF type</th>
+<th>start..end</th>
+<th>Reference_seq</th>
+<th>Variant_seq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SNP</td>
+<td><code>SNV</code></td>
+<td>position</td>
+<td>the base</td>
+<td>new base</td>
+</tr>
+<tr>
+<td>SUB, same length</td>
+<td><code>MNV</code></td>
+<td>replaced bases</td>
+<td>those bases</td>
+<td>new bases</td>
+</tr>
+<tr>
+<td>SUB, otherwise</td>
+<td><code>indel</code></td>
+<td>replaced bases</td>
+<td>those bases</td>
+<td>new bases</td>
+</tr>
+<tr>
+<td>DEL</td>
+<td><code>deletion</code></td>
+<td>deleted bases</td>
+<td>those bases</td>
+<td><code>-</code></td>
+</tr>
+<tr>
+<td>INS</td>
+<td><code>insertion</code></td>
+<td>position (the site is 3' of it)</td>
+<td><code>-</code></td>
+<td>inserted bases</td>
+</tr>
+<tr>
+<td>AMP, new copy number 2</td>
+<td><code>tandem_duplication</code></td>
+<td>amplified bases</td>
+<td>one copy</td>
+<td>two copies</td>
+</tr>
+<tr>
+<td>AMP, otherwise</td>
+<td><code>copy_number_gain</code></td>
+<td>amplified bases</td>
+<td>one copy</td>
+<td>all of the copies</td>
+</tr>
+<tr>
+<td>MOB</td>
+<td><code>mobile_element_insertion</code></td>
+<td>the base before the target site duplication</td>
+<td><code>-</code></td>
+<td>new copy of the target site, then the element</td>
+</tr>
+<tr>
+<td>MOB that deletes target site bases</td>
+<td><code>indel</code></td>
+<td>deleted bases</td>
+<td>those bases</td>
+<td>the element</td>
+</tr>
+<tr>
+<td>INV</td>
+<td><code>inversion</code></td>
+<td>inverted bases</td>
+<td>those bases</td>
+<td>their reverse complement</td>
+</tr>
+<tr>
+<td>CON, INT</td>
+<td><code>substitution</code> if the same length, otherwise <code>indel</code></td>
+<td>replaced bases</td>
+<td>those bases</td>
+<td>the donor sequence</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Sequences are always on the reference strand, so the strand column is always
+  <code>+</code>. The orientation of a mobile element is in <code>repeat_strand</code>.</li>
+<li><code>-</code> means no sequence. <code>~&lt;length&gt;</code> stands in for a sequence that is longer
+  than <code>--gvf-max-sequence-length</code>.</li>
+<li>A mutation that is not at 100% frequency lists both alleles, the new one
+  first: <code>Variant_seq=C,A;Variant_freq=0.2500,0.7500;Variant_reads=11:33</code>.</li>
+<li>The score is the average score of the evidence supporting the mutation. It is
+  not Phred scaled.</li>
+<li><code>gd_type</code> and <code>gd_id</code> give the type and ID of the GenomeDiff entry. <code>AMP</code>
+  lines have <code>copy_number</code>, <code>MOB</code> lines <code>repeat_name</code>, <code>repeat_strand</code> and
+  <code>duplication_size</code>, and <code>CON</code>/<code>INT</code> lines a <code>Breakpoint_detail</code> for the donor
+  region.</li>
+<li>A feature that crosses the origin of a circular sequence has an <code>end</code> past the
+  length of the sequence, as in GFF3.</li>
+<li>Several lines at one site (e.g., <code>INS</code> entries that differ in
+  <code>insert_position</code>) are in 5' to 3' order.</li>
+<li>A mutation <code>within</code> another one is omitted with a warning. Its position counts
+  bases of the new sequence, so it has no reference coordinate.</li>
+</ul>
+<h3 id="gdtools-filter-or-gdtools-remove">gdtools FILTER (or gdtools REMOVE)<a class="headerlink" href="#gdtools-filter-or-gdtools-remove" title="Permanent link">&para;</a></h3>
+<p>Usage:</p>
+<div class="highlight"><pre><span></span><code>gdtools REMOVE [-o output.gd] -c condition1 [-c condition2 ...] input.gd
+gdtools REMOVE [-o output.gd] --clear-ids input.gd
+</code></pre></div>
+<p>Removes entries from a GenomeDiff file for which <strong>all</strong> of the supplied
+conditions are true. Evidence entries (<code>RA</code>, <code>JC</code>, <code>MC</code>, ...) are removed as
+well, unless <code>-e</code>/<code>--preserve-evidence</code> is supplied.</p>
+<p><code>-I</code>/<code>--clear-ids</code> writes a dot (<code>.</code>) in the id and parent-ids columns of every
+entry that remains. breseq numbers mutations <code>1..n</code> and lists the ids of the
+evidence supporting each one, so inserting or deleting a single mutation
+renumbers all of the entries after it. In a file kept under version control that
+turns a one-line change into a whole-file change. With the ids cleared, each
+line stands on its own and a diff shows only the mutations that really changed.
+A file written this way still passes <code>gdtools VALIDATE</code> and can be read by every
+other command.</p>
+<p>Validation entries (<code>CURA</code>, <code>TSEQ</code>, <code>PFGE</code>, <code>PFLP</code>, ...) are removed along with
+the evidence, because the id in a mutation's parent-ids field was all that tied
+a validation entry to that mutation; clearing the ids would leave it attached to
+nothing. Supply <code>-e</code>/<code>--preserve-evidence</code> to keep evidence and validation
+entries, but note that entries which differed only by id then become identical,
+which the GenomeDiff writer rejects.</p>
+<p>Clearing ids discards which evidence supported which mutation, so keep the
+original breseq output if that matters. <code>--clear-ids</code> cannot be combined with
+<code>--renumber</code>, and it is refused for a file in which any entry has a <code>before</code> or
+<code>within</code> field, because the values of those fields are entry ids.</p>
+<p>Conditions are not required when <code>--clear-ids</code> is given:</p>
+<div class="highlight"><pre><span></span><code>gdtools REMOVE -I -o clean.gd input.gd
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "toc.follow", "search.suggest", "content.code.copy", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
