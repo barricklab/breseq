@@ -134,7 +134,59 @@ namespace breseq {
     // accumulated length instead reported the gene's last base for a position outside it.
     index_1 = 0;
   }
-  
+
+  // A join() may list one genomic base in two pieces: a ribosomal slippage such as dnaX
+  // join(492092..493375,493375..493386) reads base 493375 twice, as the last base of one
+  // codon and the first of the next. The function above returns only the first copy.
+
+  // Number of bases of this feature's spliced sequence that come before the piece numbered
+  // location_index (cFeatureLocation::get_index(), 1 for the first piece).
+  int32_t cSequenceFeature::location_offset_0(uint32_t location_index) const
+  {
+    int32_t offset_0 = 0;
+    for(cFeatureLocationList::const_iterator it = m_locations.begin(); it != m_locations.end(); it++ ) {
+      if (static_cast<uint32_t>(it->get_index()) == location_index)
+        return offset_0;
+      offset_0 += it->get_end_1() - it->get_start_1() + 1;
+    }
+    // A location not numbered by add_location() (index 0): count from the gene start, as before.
+    return 0;
+  }
+
+  // Index of pos_1 in the spliced sequence when it is read as part of the piece numbered
+  // location_index; index 0 (and strand 0) if that piece does not contain it.
+  void cSequenceFeature::genomic_position_to_index_strand_in_location_1(int32_t pos_1, uint32_t location_index, int32_t& index_1, int8_t& strand) const
+  {
+    index_1 = 0;
+    strand = 0;
+    int32_t offset_0 = 0;
+    for(cFeatureLocationList::const_iterator it = m_locations.begin(); it != m_locations.end(); it++ ) {
+      if (static_cast<uint32_t>(it->get_index()) == location_index) {
+        if ( (pos_1 >= it->get_start_1()) && (pos_1 <= it->get_end_1()) ) {
+          strand = it->get_strand();
+          index_1 = offset_0 + ( (strand == +1) ? (pos_1 - it->get_start_1() + 1) : (it->get_end_1() - pos_1 + 1) );
+        }
+        return;
+      }
+      offset_0 += it->get_end_1() - it->get_start_1() + 1;
+    }
+  }
+
+  // Every (index, strand) at which pos_1 occurs in the spliced sequence, one per piece containing it.
+  vector<pair<int32_t,int8_t> > cSequenceFeature::genomic_position_to_all_indices_strands_1(int32_t pos_1) const
+  {
+    vector<pair<int32_t,int8_t> > indices;
+    int32_t offset_0 = 0;
+    for(cFeatureLocationList::const_iterator it = m_locations.begin(); it != m_locations.end(); it++ ) {
+      if ( (pos_1 >= it->get_start_1()) && (pos_1 <= it->get_end_1()) ) {
+        int8_t strand = it->get_strand();
+        indices.push_back(make_pair(offset_0 + ( (strand == +1) ? (pos_1 - it->get_start_1() + 1) : (it->get_end_1() - pos_1 + 1) ), strand));
+      }
+      offset_0 += it->get_end_1() - it->get_start_1() + 1;
+    }
+    return indices;
+  }
+
   // Clean up some strings to not use our separator characters
   void cSequenceFeature::make_feature_strings_safe()
   {
@@ -1275,8 +1327,10 @@ void cReferenceSequences::VerifyFeatureLocations()
       // transfer to GFF
       (*new_mobile_element)["phase"] = "0";
       (*new_mobile_element)["source"] = "isescan";
-      if ((*new_mobile_element).SafeGet("locus_tag") != "")
+      if ((*new_mobile_element).SafeGet("locus_tag") != "") {
         (*new_mobile_element).m_gff_attributes["ID"] = make_vector<string>((*new_mobile_element)["locus_tag"]);
+        (*new_mobile_element).m_gff_attributes["locus_tag"] = make_vector<string>((*new_mobile_element)["locus_tag"]);
+      }
       if ((*new_mobile_element).SafeGet("product") != "")
         (*new_mobile_element).m_gff_attributes["Note"] = make_vector<string>((*new_mobile_element)["product"]);
       if ((*new_mobile_element).SafeGet("accession") != "")
@@ -1682,7 +1736,48 @@ void cReferenceSequences::WriteGFF( const string &file_name, bool no_sequence) {
   for (vector<cAnnotatedSequence>::iterator it_as = this->begin(); it_as < this->end(); it_as++) {
     if(it_as->m_length)out << "##original-file-name" << "\t" << it_as->m_seq_id << "\t" << it_as->m_file_name << endl;
   }
-  
+
+  // Distinct features must be written with distinct IDs. ReadGFF() joins every line with the same
+  // ID and type, in any sequence of the file, into ONE feature with several pieces: that is how
+  // the pieces of a join() (or of a gene across a circular origin) come back together. But a
+  // GenBank feature's ID is its locus_tag, and GenBank gives one locus_tag to records that are
+  // separate features: dnaX's tau CDS and its ribosomal-slippage gamma CDS, or a pseudogene's
+  // full-length CDS and its fragments. A round trip through reference.gff3 merged those into one
+  // "gene" whose pieces overlap, and annotated a SNP in gamma as codon 1072 of tau.
+  //
+  // So a later feature whose (ID, type) is already taken is written as ID_2, ID_3, ... (a name
+  // nothing else uses). Its locus tag reads back unchanged from its locus_tag attribute, which
+  // ReadGFF() prefers over the ID; a feature from GenBank always has one, and one is added here
+  // for any other renamed feature. The first such feature, and every feature with an ID of its
+  // own, keeps its ID.
+  map<const cSequenceFeature*, string> renamed_ids;
+  {
+    set<string> used_ids;
+    for (vector<cAnnotatedSequence>::iterator it_as = this->begin(); it_as < this->end(); it_as++) {
+      for (cSequenceFeatureList::iterator it = it_as->m_features.begin(); it != it_as->m_features.end(); it++) {
+        if ((**it).m_gff_attributes.count("ID") && (**it).m_gff_attributes["ID"].size())
+          used_ids.insert((**it).m_gff_attributes["ID"][0]);
+      }
+    }
+    set<pair<string,string> > taken_id_types;
+    for (vector<cAnnotatedSequence>::iterator it_as = this->begin(); it_as < this->end(); it_as++) {
+      for (cSequenceFeatureList::iterator it = it_as->m_features.begin(); it != it_as->m_features.end(); it++) {
+        cSequenceFeature& feat = **it;
+        if (!feat.m_gff_attributes.count("ID") || !feat.m_gff_attributes["ID"].size())
+          continue;
+        const string& id = feat.m_gff_attributes["ID"][0];
+        if (taken_id_types.insert(make_pair(id, feat["type"])).second)
+          continue;
+        uint32_t n = 2;
+        while (used_ids.count(id + "_" + to_string(n))) n++;
+        string new_id = id + "_" + to_string(n);
+        used_ids.insert(new_id);
+        taken_id_types.insert(make_pair(new_id, feat["type"]));
+        renamed_ids[&feat] = new_id;
+      }
+    }
+  }
+
   //! Step 2: Features
   for (vector<cAnnotatedSequence>::iterator it_as = this->begin(); it_as < this->end(); it_as++) {
     
@@ -1706,9 +1801,16 @@ void cReferenceSequences::WriteGFF( const string &file_name, bool no_sequence) {
       if (feat.count("phase"))  columns[PHASE] = feat["phase"];
 
       //Attributes
+      map<string,vector<string> > gff_attributes = feat.m_gff_attributes;
+      if (renamed_ids.count(&feat)) {
+        // A distinct feature whose ID was already taken (see above): keep its locus tag explicitly
+        if (!gff_attributes.count("locus_tag") && (feat.SafeGet("accession") != ""))
+          gff_attributes["locus_tag"] = make_vector<string>(feat["accession"]);
+        gff_attributes["ID"] = make_vector<string>(renamed_ids[&feat]);
+      }
       vector<string> attributes;
       map<string,vector<string> >::const_iterator itr;
-      for (itr = feat.m_gff_attributes.begin(); itr != feat.m_gff_attributes.end(); itr++) {
+      for (itr = gff_attributes.begin(); itr != gff_attributes.end(); itr++) {
         const string& key = itr->first;
         const vector<string>& values = itr->second;
         
@@ -2488,12 +2590,17 @@ void cReferenceSequences::ReadGenBankFileSequenceFeatures(std::istream& in, cAnn
     }
         
     // transfer to GFF
+    // The locus tag is written as its own attribute, which ReadGFF() reads it from, so that the
+    // ID only has to join the pieces of one feature: WriteGFF() gives distinct records that share
+    // a locus_tag distinct IDs.
     feature["phase"] = "0";
-    if (feature.SafeGet("locus_tag") != "")
+    if (feature.SafeGet("locus_tag") != "") {
       feature.m_gff_attributes["ID"] = make_vector<string>(feature["locus_tag"]);
+      feature.m_gff_attributes["locus_tag"] = make_vector<string>(feature["locus_tag"]);
+    }
     if (feature.SafeGet("product") != "")
       feature.m_gff_attributes["Note"] = make_vector<string>(feature["product"]);
-    if (feature.m_pseudo) 
+    if (feature.m_pseudo)
       feature.m_gff_attributes["Pseudo"].push_back("true");
     if (feature.SafeGet("accession") != "")
       feature.m_gff_attributes["Alias"] = make_vector<string>(feature["accession"]);
@@ -3447,21 +3554,27 @@ void cReferenceSequences::annotate_1_mutation_in_genes(cDiffEntry& mut, vector<c
     locus_tag = gene.get_locus_tag();
     
     int32_t within_gene_start = gene_loc->is_top_strand() ? gene_loc->get_start_1() : gene_loc->get_end_1();
-    
+
+    // There is one entry per piece of a join() that the mutation overlaps (gene_loc), and positions
+    // count from the start of the whole spliced gene, so a later piece adds the pieces before it.
+    // Counting from the piece's own start put base 493375 of dnaX gamma
+    // join(492092..493375,493375..493386) at gene position 1 of a 12-nt gene.
+    int32_t within_gene_offset_0 = gene.location_offset_0(gene_loc->get_index());
+
     if (start == end)
     {
-      gene_position = to_string(abs(static_cast<int32_t>(start) - within_gene_start) + 1);
+      gene_position = to_string(within_gene_offset_0 + abs(static_cast<int32_t>(start) - within_gene_start) + 1);
     }
     else
     {
-      uint32_t gene_start = abs(static_cast<int32_t>(start) - within_gene_start) + 1;
-      uint32_t gene_end = abs(static_cast<int32_t>(end) - within_gene_start) + 1;
+      uint32_t gene_start = within_gene_offset_0 + abs(static_cast<int32_t>(start) - within_gene_start) + 1;
+      uint32_t gene_end = within_gene_offset_0 + abs(static_cast<int32_t>(end) - within_gene_start) + 1;
       gene_position = (gene_start < gene_end)
       ? to_string(gene_start) + "-" + to_string(gene_end)  //hyphen
       : to_string(gene_end) + "-" + to_string(gene_start); //hyphen
     }
 
-    string gene_nt_size = to_string(gene_loc->get_end_1() - gene_loc->get_start_1() + 1);
+    string gene_nt_size = to_string(gene.get_length());
     gene_strand = gene_strand_to_string(gene_loc->is_top_strand());
     
     // Set defaults
@@ -3536,11 +3649,24 @@ void cReferenceSequences::annotate_1_mutation_in_genes(cDiffEntry& mut, vector<c
       // The genomic position we are looking for
       int32_t mutated_genomic_position_1 = from_string<int32_t>(mut[POSITION]);
       
-      // Translate to nucleotide index within the gene
+      // Translate to nucleotide index within the gene, as read in THIS entry's piece. A base that a
+      // join() lists twice (ribosomal slippage) is at two indexes, usually in two codons, and each
+      // piece's entry reports its own: dnaX gamma reads 493375 as codon 428 position 3 in its first
+      // piece and as codon 429 position 1 in its second.
       int32_t mutated_index_1(0);
       int8_t mutated_strand(0);
-      gene.genomic_position_to_index_strand_1(mutated_genomic_position_1, mutated_index_1, mutated_strand);
-      
+      gene.genomic_position_to_index_strand_in_location_1(mutated_genomic_position_1, gene_loc->get_index(), mutated_index_1, mutated_strand);
+      if (mutated_index_1 == 0) // piece not identified: first copy, as before
+        gene.genomic_position_to_index_strand_1(mutated_genomic_position_1, mutated_index_1, mutated_strand);
+
+      // The mutated gene carries the new base at EVERY copy of the position, so a codon that holds
+      // both copies changes at both.
+      string mutated_gene_nt_sequence = gene_nt_sequence;
+      vector<pair<int32_t,int8_t> > mutated_copies = gene.genomic_position_to_all_indices_strands_1(mutated_genomic_position_1);
+      for (vector<pair<int32_t,int8_t> >::const_iterator itc = mutated_copies.begin(); itc != mutated_copies.end(); itc++) {
+        mutated_gene_nt_sequence[indeterminate_codon_pos_offset_0 + itc->first - 1] = (itc->second == 1) ? mut[NEW_SEQ][0] : reverse_complement(mut[NEW_SEQ])[0];
+      }
+
       // Set the codon position that is mutated (including offset for indeterminate_start)
       int32_t mutated_codon_pos_1 = 1 + (mutated_index_1 + indeterminate_codon_pos_offset_0 - 1) % 3;
       
@@ -3560,10 +3686,8 @@ void cReferenceSequences::annotate_1_mutation_in_genes(cDiffEntry& mut, vector<c
       //>> Case of normal codon!
         aa_ref_seq = translate_codon(codon_ref_seq, gene.translation_table, ( gene.start_is_indeterminate() && (mutated_codon_number_1 == 1) ) ? 2 : mutated_codon_number_1, gene.get_locus_tag());
         
-        // Generate mutated sequence
-        codon_new_seq = codon_ref_seq;
-        //#remember to revcom the change if gene is on opposite strand
-        codon_new_seq[mutated_codon_pos_1 - 1] = (mutated_strand == 1) ? mut[NEW_SEQ][0] : reverse_complement(mut[NEW_SEQ])[0];
+        // Mutated codon, from the mutated gene (already reverse-complemented for a reverse-strand gene)
+        codon_new_seq = mutated_gene_nt_sequence.substr((mutated_codon_number_1-1)*3, 3);
         aa_new_seq = translate_codon(codon_new_seq, gene.translation_table, ( gene.start_is_indeterminate() && (mutated_codon_number_1 == 1) ) ? 2 : mutated_codon_number_1, gene.get_locus_tag());
         transl_table = to_string(gene.translation_table);
         
@@ -4286,11 +4410,24 @@ void cReferenceSequences::annotate_mutations(cGenomeDiff& gd, bool only_muts, bo
             
             vector<string> codon_new_seq_list_i = split(i["codon_new_seq"], multiple_separator);
             string new_codon = codon_new_seq_list_i[ii];
-            char new_char = j["new_seq"][0];
-            if (i["gene_strand"] == gene_strand_reverse_char) new_char = reverse_complement(new_char);
-            new_codon[j_codon_position - 1] = new_char;
-            
             vector<string> codon_new_seq_list_j = split(j["codon_new_seq"], multiple_separator);
+            vector<string> codon_ref_seq_list_j = split(j["codon_ref_seq"], multiple_separator);
+
+            // Add j's change by copying every base where j's own mutated codon differs from the
+            // reference codon. Usually that is the one base at j_codon_position, but a base that a
+            // join() lists twice can sit twice in one codon, and j's codon then has both copies changed.
+            if ( (jj < codon_new_seq_list_j.size()) && (jj < codon_ref_seq_list_j.size())
+                && (codon_new_seq_list_j[jj].size() == 3) && (codon_ref_seq_list_j[jj].size() == 3) && (new_codon.size() == 3) ) {
+              for (size_t k = 0; k < 3; k++) {
+                if (codon_new_seq_list_j[jj][k] != codon_ref_seq_list_j[jj][k])
+                  new_codon[k] = codon_new_seq_list_j[jj][k];
+              }
+            } else {
+              char new_char = j["new_seq"][0];
+              if (i["gene_strand"] == gene_strand_reverse_char) new_char = reverse_complement(new_char);
+              new_codon[j_codon_position - 1] = new_char;
+            }
+
             vector<string> aa_new_seq_list_i = split(i["aa_new_seq"], multiple_separator);
             vector<string> aa_new_seq_list_j = split(j["aa_new_seq"], multiple_separator);
             

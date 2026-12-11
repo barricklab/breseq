@@ -546,6 +546,8 @@ public:
         (*this)["accession"] += append_str;
         if (m_gff_attributes.count("Alias")) m_gff_attributes["Alias"][0] += append_str;
         if (m_gff_attributes.count("ID")) m_gff_attributes["ID"][0] += append_str;
+        // ReadGFF() takes the locus tag from this attribute ahead of the ID and Alias
+        if (m_gff_attributes.count("locus_tag")) m_gff_attributes["locus_tag"][0] += append_str;
         //if (m_gff_attributes.count("Name")) m_gff_attributes["Name"][0] += append_str;
       }
 
@@ -573,6 +575,10 @@ public:
       string get_nucleotide_sequence(const cAnnotatedSequence& seq) const;
     
       void genomic_position_to_index_strand_1(int32_t pos_1, int32_t& index_1, int8_t& strand) const;
+
+      int32_t location_offset_0(uint32_t location_index) const;
+      void genomic_position_to_index_strand_in_location_1(int32_t pos_1, uint32_t location_index, int32_t& index_1, int8_t& strand) const;
+      vector<pair<int32_t,int8_t> > genomic_position_to_all_indices_strands_1(int32_t pos_1) const;
     
       bool start_is_indeterminate() { return m_start_is_indeterminate; }
       bool end_is_indeterminate() { return m_end_is_indeterminate; }
