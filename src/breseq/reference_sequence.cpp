@@ -459,6 +459,7 @@ namespace breseq {
     uint32_t insert_length = insertion_seq.length();
     
     //Modify the length of the sequence
+    const int32_t old_length = static_cast<int32_t>(m_length);
     m_length += insert_length;
     
     //Notify what mutation is being worked on
@@ -478,7 +479,13 @@ namespace breseq {
         //Does the region end after the insertion?
         //If it ends on the same postion, do nothing
         //because we're adding it AFTER.
-        if(region.get_end_1() > pos_1)
+        //
+        //Except for a 'region' or 'source' feature that spans the whole sequence: an insertion
+        //after the last base (pos_1 == old length) is still inside the sequence it describes, so
+        //it is extended. Left behind, a GFF3 'region' that no longer ends at the sequence's end
+        //is not recognized as the landmark when read back, and the sequence comes back linear.
+        const bool whole_sequence_feature = feat.is_source() && (region.get_start_1() == 1) && (region.get_end_1() == old_length);
+        if( (region.get_end_1() > pos_1) || (whole_sequence_feature && (pos_1 == old_length)) )
         {
           //Does the feature start after the insertion?
           //Starting on the same postion will mean we
@@ -1505,6 +1512,8 @@ void cReferenceSequences::VerifyFeatureLocations()
     //! Step 1: Header //! cFastaFile removes first line, so no header...
     string line;
     map<string, vector<cSequenceFeature*> > id_features_table; 
+    // 'region' features starting at base 1, per sequence, in file order (see the end of this function)
+    map<string, vector<cSequenceFeaturePtr> > regions_starting_at_1;
     while (!in.eof() && getline(in,line)) {
       cSequenceFeaturePtr fp(new cSequenceFeature);
       cSequenceFeature& feature = *fp;
@@ -1780,6 +1789,49 @@ void cReferenceSequences::VerifyFeatureLocations()
 
       (*this)[seq_id].m_features.push_back(fp);
       (*this)[seq_id].set_features_loaded_from_file(file_name, true); // features may be spread across multiple files
+
+      if ((feature["type"] == "region") && (feature.m_locations.front().get_start_1() == 1))
+        regions_starting_at_1[seq_id].push_back(fp);
+    }
+
+    // A landmark 'region' that does not end at the sequence's end.
+    //
+    // The topology of a GFF3 sequence is read from the Is_circular attribute of its landmark
+    // 'region', which is recognized above only when it spans exactly 1..length. A region that
+    // ends short of (or past) the sequence -- e.g. one left behind when bases were appended to the
+    // end of the sequence by an editing tool -- was silently not the landmark, so a circular
+    // chromosome was read as linear and the junction across its origin was reported as new.
+    // The length is checked here, after any embedded FASTA has set it, and such a region is taken
+    // as the landmark anyway, with a warning, and stretched (with a 'source' feature that matches
+    // it) to the sequence's end, so that everything written from it is consistent.
+    for (map<string, vector<cSequenceFeaturePtr> >::iterator it = regions_starting_at_1.begin(); it != regions_starting_at_1.end(); it++) {
+      cAnnotatedSequence& this_seq = (*this)[it->first];
+      const int32_t seq_length = static_cast<int32_t>(this_seq.m_length);
+      if (seq_length == 0) continue;
+
+      bool has_exact_landmark = false;
+      for (vector<cSequenceFeaturePtr>::iterator r = it->second.begin(); r != it->second.end(); r++) {
+        if ((*r)->m_locations.front().get_end_1() == seq_length) { has_exact_landmark = true; break; }
+      }
+      if (has_exact_landmark) continue;
+
+      cSequenceFeature& landmark = *(it->second.front());
+      const int32_t stale_end = landmark.m_locations.front().get_end_1();
+
+      WARN("In GFF3 file: " + file_name + "\nThe 'region' feature for sequence [" + it->first + "] ends at position " + to_string<int32_t>(stale_end)
+           + ", but the sequence is " + to_string<int32_t>(seq_length) + " bases long.\nIt is used as the region describing the whole sequence"
+           + (landmark.m_gff_attributes.count("Is_circular") ? " (Is_circular=" + landmark.m_gff_attributes["Is_circular"][0] + ")" : "")
+           + " and extended to end at position " + to_string<int32_t>(seq_length) + ".");
+
+      for (cSequenceFeatureList::iterator f = this_seq.m_features.begin(); f != this_seq.m_features.end(); f++) {
+        if (!(*f)->is_source()) continue;
+        cFeatureLocation& loc = (*f)->m_locations.front();
+        if ((loc.get_start_1() == 1) && (loc.get_end_1() == stale_end))
+          loc.set_end_1(seq_length);
+      }
+
+      if (landmark.m_gff_attributes.count("Is_circular"))
+        this_seq.m_is_circular = (landmark.m_gff_attributes["Is_circular"][0] == "true");
     }
   }
   
