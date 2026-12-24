@@ -747,6 +747,19 @@ public:
         return m_original_coordinates.original(pos_1);
       }
 
+      // Stop recording and forget the map
+      void stop_original_coordinate_tracking()
+      {
+        m_original_coordinates.clear();
+      }
+
+      // Where the original bases original_start_1..original_end_1 are in this sequence now.
+      // See cOriginalCoordinateMap::applied_interval().
+      bool applied_interval_of_original(int32_t original_start_1, int32_t original_end_1, int32_t& applied_start_1, int32_t& applied_end_1, int8_t& strand) const
+      {
+        return m_original_coordinates.applied_interval(original_start_1, original_end_1, applied_start_1, applied_end_1, strand);
+      }
+
       // Replace Sequence with Input
       void replace_sequence_1(int32_t start_1, int32_t end_1, const string &replacement_seq, string mut_type="", bool verbose=false);
       

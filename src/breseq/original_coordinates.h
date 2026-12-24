@@ -94,6 +94,14 @@ public:
 
   cOriginalCoordinate original(int32_t applied_pos_1) const;
 
+  // The reverse lookup, for a range: where the original bases original_start_1..original_end_1
+  // (ascending) are in the applied sequence now. applied_start_1..applied_end_1 runs from the
+  // lowest to the highest applied coordinate that holds a surviving base of the range, so sequence
+  // inserted between them is included and bases of the range that were deleted are not. strand is
+  // -1 when the range now reads in the opposite direction (it lies in an applied inversion).
+  // Returns false when no base of the range survives.
+  bool applied_interval(int32_t original_start_1, int32_t original_end_1, int32_t& applied_start_1, int32_t& applied_end_1, int8_t& strand) const;
+
   int32_t applied_length() const;
   const vector<cBlock>& blocks() const { return m_blocks; }
 

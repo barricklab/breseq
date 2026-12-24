@@ -357,10 +357,36 @@ pairs that store optional information.
 
 7.  **region** *\<sequence:start-end>*
 
-    Region in the reference genome to use as a replacement. When *start*
+    Region in the reference genome to use as a replacement (the donor),
+    in the coordinates of the original reference. Without a **strand**
+    key, the order of the coordinates gives the direction: when *start*
     is greater than *end*, the reverse complement of that region is used.
-    The donor bases are always taken from the original reference
-    sequence, not from the genome with other mutations applied.
+    A region of one base (*start* equal to *end*) is allowed.
+
+-   **strand**=*\<1/-1>*  
+    Strand of the donor. When this key is present the direction comes
+    from it alone, and the region always runs from *start* to *end* along
+    the sequence: `strand=-1` uses the reverse complement of that range,
+    including a range of one base, whose direction the coordinates cannot
+    show. A *start* greater than *end* then means that the region crosses
+    the origin of a circular sequence (*start* to the end of the
+    sequence, followed by 1 to *end*).
+
+**Which genome the donor is read from.** The region names bases of the
+original reference, but the donor is read from the genome as it is when
+the mutation is applied, with the mutations before it already in place.
+`gdtools APPLY` follows those bases to wherever they are now: an earlier
+insertion or deletion elsewhere moves the donor, sequence inserted
+inside it becomes part of it, bases deleted from it are left out, and a
+donor inside an earlier inversion is read from its other strand.
+
+Mutations are applied in order of position, as everywhere else in a
+Genome Diff. A mutation located in the donor is therefore in the copy if
+its position comes before the position of the CON (or INT) on the same
+sequence, or if its sequence comes earlier in the reference, and it is
+not in the copy otherwise. Give a mutation `before=<id of the CON or
+INT>` to apply it first so that the copy carries it. This is the same
+choice **before** makes for a mutation inside an amplified region.
 
 `breseq` and `gdtools NORMALIZE` create CON mutations. When applying a
 cluster of SNP, INS, DEL, and SUB mutations makes a region an exact copy
@@ -400,7 +426,43 @@ number, and read alignment evidence the conversion produced
 
 7.  **region** *\<sequence:start-end>*
 
-    Region in the reference genome to use as a replacement.
+    Region in the reference genome to use as a replacement (the donor).
+    It is read exactly as for a CON: see **region**, **strand**, and
+    "Which genome the donor is read from" above. A *size* of 0 inserts
+    the donor after *position* without replacing anything.
+
+-   **strand**=*\<1/-1>*  
+    Strand of the donor, as for a CON. With this key a *start* greater
+    than *end* is a region that crosses the origin of a circular
+    sequence, which is how a whole plasmid opened at any point is
+    written (for example `plasmid:5001-5000` with `strand=1`).
+
+-   **mediated=***\<repeat_family>*, *mediated_strand=*\<1/-1>\*  
+    The integration came with a new copy of a mobile element (or other
+    repeat element). The copy is added in the specified strand
+    orientation between the sequence before the integration site and the
+    donor. Both of these attributes must be specified. **mob_region** may
+    be given as for an AMP to choose which existing copy is used.
+
+-   **delete**=*1*  
+    The donor moved instead of being copied: after it has been put at
+    its new location it is removed from where it was. Without this key
+    the donor stays, so the genome gains a copy. A mutation located in
+    the donor must then say `before=<id of this INT>` (it moves with the
+    donor), since there is nothing left there to apply it to afterwards.
+    A sequence whose bases are all removed this way, such as a plasmid
+    that integrated whole, is dropped from the output. An integration
+    that is really two events, such as loss of a prophage followed by
+    reinfection at a new site, is better written as a DEL and an INT so
+    that it is counted as two mutations.
+
+An integration is one event and should be one INT, so that it is
+counted once. For example, a 100-kb circular plasmid that integrated
+into the chromosome at position 500000, opened at its base 20001, with a
+new forward copy of IS3 at the upstream junction, and that is no longer
+present as a free plasmid:
+
+    INT  5  .  chromosome  500000  0  plasmid:20001-20000  strand=1  mediated=IS3  mediated_strand=1  delete=1
 
 ### What is the difference between a CON and an INT?
 

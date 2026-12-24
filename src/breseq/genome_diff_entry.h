@@ -110,6 +110,8 @@ namespace breseq {
   // For AMP
   extern const char* NEW_COPY_NUMBER;
   extern const char* MEDIATED_STRAND;
+  extern const char* DELETE_DONOR;
+  extern const char* APPLY_INSERTED_SIZE;
   
   // For CON and INT
   extern const char* REGION;
@@ -265,6 +267,35 @@ namespace breseq {
   typedef counted_ptr<cDiffEntry> diff_entry_ptr_t;
   typedef list<diff_entry_ptr_t> diff_entry_list_t; //!< Type for a list of diff entries.
   
+  /*! Donor of a CON or INT mutation: its 'region' field read together with its optional 'strand' key.
+
+      Without 'strand', the order of the two coordinates gives the direction: start-end ascending is
+      the forward strand and descending means the reverse complement of that range. A region of a
+      single base is forward.
+
+      With 'strand' (1 or -1), the direction comes from the key alone and the coordinates always
+      name a range that runs from the first to the second along the sequence. A first coordinate
+      larger than the second then means the range continues across the origin of a circular
+      sequence (wraps): first..end of sequence, followed by 1..second.
+
+      start_1 <= end_1 unless wraps is set.
+   */
+  struct cDonorRegion {
+    string seq_id;
+    uint32_t start_1;
+    uint32_t end_1;
+    int8_t strand;
+    bool wraps;
+
+    cDonorRegion() : start_1(0), end_1(0), strand(+1), wraps(false) {}
+
+    // Number of donor bases named by the region, in a sequence of the given length
+    uint32_t length(uint32_t sequence_length) const
+    {
+      return wraps ? (sequence_length - start_1 + 1 + end_1) : (end_1 - start_1 + 1);
+    }
+  };
+
   class cDiffEntry : public diff_entry_map_t {
   public:
     
@@ -399,6 +430,12 @@ namespace breseq {
     //! Is this item located within another and on same seq_id? Testing by location.
     bool located_within(const cDiffEntry &within) const;
     
+    //! Donor region of a CON or INT entry ('region' interpreted with the optional 'strand' key)
+    cDonorRegion get_donor_region() const;
+
+    //! Does this INT remove its donor after copying it ('delete=1')?
+    bool deletes_donor() const;
+
     //! Common function giving change in size of genome at site of applying entry
     int32_t mutation_size_change(cReferenceSequences& ref_seq_info) const;
     

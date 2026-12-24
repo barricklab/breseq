@@ -2818,6 +2818,79 @@ static void replace_sequence_across_origin_1(cReferenceSequences& ref_seq_info, 
   ref_seq_info.replace_sequence_1(seq_id, 1, overhang, after_origin, mut_type);
 }
 
+// Where the donor of a CON/INT is in the mutated genome now, as the pieces that are copied to the
+// target, in the order and orientation they go in.
+//
+// The region names bases of the original reference. Each run of them is looked up in the map of
+// original coordinates that the applied sequence keeps, which gives the range from the first to
+// the last of those bases that still exists -- so sequence inserted inside the donor by an earlier
+// mutation is part of it, bases an earlier mutation deleted are not, and a donor that an earlier
+// inversion turned over is read from its other strand. A region that crosses the origin is two
+// runs (start..end of sequence, then 1..end). A run with no surviving base is left out.
+static vector<cLocation> current_donor_pieces(cReferenceSequences& new_ref_seq_info, const cDonorRegion& donor, int32_t donor_original_length)
+{
+  vector< pair<int32_t,int32_t> > original_runs;
+  if (donor.wraps) {
+    original_runs.push_back(make_pair(static_cast<int32_t>(donor.start_1), donor_original_length));
+    original_runs.push_back(make_pair(1, static_cast<int32_t>(donor.end_1)));
+  } else {
+    original_runs.push_back(make_pair(static_cast<int32_t>(donor.start_1), static_cast<int32_t>(donor.end_1)));
+  }
+
+  vector<cLocation> pieces;
+  for (size_t i = 0; i < original_runs.size(); i++) {
+    int32_t applied_start_1, applied_end_1;
+    int8_t applied_strand;
+    if (!new_ref_seq_info[donor.seq_id].applied_interval_of_original(original_runs[i].first, original_runs[i].second, applied_start_1, applied_end_1, applied_strand)) continue;
+    pieces.push_back(cLocation(applied_start_1, applied_end_1, applied_strand));
+  }
+
+  // The reverse complement of piece 1 followed by piece 2 is the reverse complement of piece 2
+  // followed by the reverse complement of piece 1.
+  if (donor.strand == -1) {
+    std::reverse(pieces.begin(), pieces.end());
+    for (size_t i = 0; i < pieces.size(); i++) {
+      pieces[i] = cLocation(pieces[i].get_start_1(), pieces[i].get_end_1(), -pieces[i].get_strand());
+    }
+  }
+  return pieces;
+}
+
+static bool donor_piece_start_descending(const cLocation& a, const cLocation& b)
+{
+  return a.get_start_1() > b.get_start_1();
+}
+
+// Mutations not yet applied move for the donor that an INT with 'delete=1' removed, exactly as
+// they do for a DEL of the same bases.
+void cGenomeDiff::shift_positions_for_donor_deletion(cDiffEntry& current_mut, const cDonorDeletion& deletion, bool verbose)
+{
+  if (verbose) {
+    cout << "Shifting remaining entries by: " << -deletion.size << " bp for the donor removed at "
+         << deletion.seq_id << ":" << deletion.start_1 << "-" << (deletion.start_1 + deletion.size - 1) << "." << endl;
+  }
+
+  cReferenceCoordinate shift_start(deletion.start_1);
+  int32_t deletion_end_1 = deletion.start_1 + deletion.size - 1;
+
+  diff_entry_list_t muts = this->mutation_list();
+  for (diff_entry_list_t::iterator itr = muts.begin(); itr != muts.end(); itr++) {
+    cDiffEntry& mut = **itr;
+    if (mut[HAS_BEEN_APPLIED] == "1") continue;
+    if (mut[SEQ_ID] != deletion.seq_id) continue;
+    // A mutation applied inside another one is placed relative to it, not by its own position
+    if (mut.entry_exists("within")) continue;
+
+    int32_t mut_start_1 = mut.get_reference_coordinate_start().get_position();
+    int32_t mut_end_1 = mut.get_reference_coordinate_end().get_position();
+    if ( (mut_start_1 <= deletion_end_1) && (mut_end_1 >= deletion.start_1) ) {
+      ERROR("This mutation is in sequence that was removed by the INT with 'delete=1' applied before it (ID: " + current_mut._id + "). "
+            "If it happened in that sequence before it moved, give it 'before=" + current_mut._id + "' so that it is applied first and moves with it. Mutation (its position is shown in the genome as mutated so far):\n" + mut.as_string());
+    }
+    mut.mutation_shift_position(deletion.seq_id, shift_start, shift_start, -deletion.size);
+  }
+}
+
 void cGenomeDiff::apply_topology(cReferenceSequences& ref_seq_info)
 {
   for (vector<pair<string,bool> >::const_iterator it = metadata.topologies.begin(); it != metadata.topologies.end(); it++) {
@@ -2840,6 +2913,18 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
   
   // Sort the list into apply order ('within' and 'before' tags)
   cGenomeDiff::sort_apply_order();
+
+  // A CON or INT names its donor in original coordinates and reads it from the mutated genome,
+  // so it needs the map between the two. Keep one for the length of this function if the caller
+  // is not already keeping one.
+  bool started_coordinate_tracking = false;
+  if (!new_ref_seq_info.has_original_coordinates()) {
+    diff_entry_list_t donor_mutations = this->get_list(make_vector<gd_entry_type>(CON)(INT));
+    if (!donor_mutations.empty()) {
+      new_ref_seq_info.start_original_coordinate_tracking();
+      started_coordinate_tracking = true;
+    }
+  }
   
   set<string> already_warned_ids;
   
@@ -2895,6 +2980,10 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
     uint64_t sequence_length_before_apply = new_ref_seq_info.get_total_length();
     uint32_t mutation_bases_inserted = 0;
     uint32_t mutation_bases_deleted = 0;
+
+    // Donor ranges removed by an INT with 'delete=1'. They are a second change, away from the
+    // target, that the mutations still to be applied have to be shifted for as well.
+    vector<cDonorDeletion> donor_deletions;
 
     if (verbose) cout << endl << "APPLYING MUTATION:" << endl << mut << endl;
 
@@ -3388,31 +3477,50 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
           ASSERT(size > 0, "Attempt to apply mutation with non-positive size.");
         }
         
-        uint32_t donor_target_id, donor_start, donor_end;
-        new_ref_seq_info.parse_region(mut["region"], donor_target_id, donor_start, donor_end);
-        ASSERT(donor_start != donor_end, "Cannot process 1-bp CON/INT mutation with end == start. Expand the substituted region. ID:" + mut._id);
+        // The donor is named in the coordinates of the ORIGINAL reference, but it is read from the
+        // genome as it stands now, like everything else APPLY does: mutations applied earlier may
+        // have moved it, changed its length, or changed its bases. Mutations are applied in
+        // position order, so 'before' is how a mutation that sorts later gets into the copy.
+        const cDonorRegion donor = mut.get_donor_region();
+        uint32_t donor_target_id = ref_seq_info.seq_id_to_index(donor.seq_id);
+        const int32_t donor_original_length = static_cast<int32_t>(ref_seq_info[donor_target_id].get_sequence_length());
+        ASSERT( (donor.start_1 >= 1) && (static_cast<int32_t>(donor.start_1) <= donor_original_length)
+             && (donor.end_1 >= 1) && (static_cast<int32_t>(donor.end_1) <= donor_original_length),
+               "Donor region is outside of sequence " + donor.seq_id + " (1-" + to_string(donor_original_length) + ") for mutation:\n" + mut.as_string());
+        if (donor.wraps) {
+          ASSERT(ref_seq_info.is_circular(donor.seq_id),
+                 "Donor region has a start after its end and a 'strand' key, which means that it crosses the origin, but sequence " + donor.seq_id + " is not circular. Mark it CIRCULAR in the reference file or with a #=TOPOLOGY line. Mutation:\n" + mut.as_string());
+        }
 
-        int8_t strand = (donor_start < donor_end) ?  +1 : -1;
-
-        // Capture the donor region in its original (region attribute) order -- descending
-        // when the donor is on the reverse strand -- for the verbose "With:" line, before
-        // donor_start/donor_end are normalized to ascending order below for sequence lookup.
+        // Shown on the verbose "With:" line as written in the region attribute
         has_with = true;
-        with_seq_id = ref_seq_info[donor_target_id].m_seq_id;
-        with_start = donor_start;
-        with_end = donor_end;
-
-        if (strand == -1) {
-          swap(donor_start, donor_end);
+        with_seq_id = donor.seq_id;
+        {
+          string region_seq_id;
+          cReferenceSequences::parse_region(mut[REGION], region_seq_id, with_start, with_end);
         }
 
-        // @JEB: correct here to look for where the replacing_sequence is in the **original** ref_seq_info.
-        // This saves us from possible looking at a shifted location...
-        string replacing_sequence = ref_seq_info[donor_target_id].get_sequence_1(donor_start, donor_end);
+        // Current locations of the donor, in the order and orientation they go into the target.
+        // A region that crosses the origin is two pieces.
+        vector<cLocation> donor_pieces = current_donor_pieces(new_ref_seq_info, donor, donor_original_length);
+        ASSERT(!donor_pieces.empty(), "The donor region no longer exists: mutations applied earlier removed all of it. Mutation:\n" + mut.as_string());
 
-        if (strand == -1) {
-          replacing_sequence = reverse_complement(replacing_sequence);
+        string donor_sequence;
+        for (vector<cLocation>::const_iterator it_piece = donor_pieces.begin(); it_piece != donor_pieces.end(); it_piece++) {
+          string piece_sequence = new_ref_seq_info.get_sequence_1(donor.seq_id, it_piece->get_start_1(), it_piece->get_end_1());
+          if (it_piece->get_strand() == -1) piece_sequence = reverse_complement(piece_sequence);
+          donor_sequence += piece_sequence;
         }
+
+        // INT 'mediated': a new copy of a mobile element sits between the upstream flank and the donor
+        cFeatureLocation mediated_feature_picked;
+        string mediated_seq_id_picked;
+        string mediated_string;
+        if ((mut._type == INT) && mut.entry_exists(MEDIATED)) {
+          mediated_string = ref_seq_info.repeat_family_sequence(mut[MEDIATED], from_string<int16_t>(mut[MEDIATED_STRAND]), mut.entry_exists(MOB_REGION) ? &mut[MOB_REGION] : NULL, &mediated_seq_id_picked, &mediated_feature_picked);
+        }
+
+        string replacing_sequence = mediated_string + donor_sequence;
 
         // Set up attributes -- must capture the target-side bases here, before
         // they are overwritten below, so "Replacing:" reflects what was there.
@@ -3428,18 +3536,44 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
         } else {
           new_ref_seq_info.insert_sequence_1(mut[SEQ_ID], position, replacing_sequence, (to_string(mut._type) + " " + mut._id));
         }
-        // INT's get special treatment => we copy over the gene annotations!
 
+        // INT's get special treatment => we copy over the gene annotations!
         if (mut._type == INT) {
-          // @JEB: correct here to look for where the replacing_sequence is in the **original** ref_seq_info.
-          // This saves us from possible looking at a shifted location...
-          // Note that the zero base inserted case leads to starting the annoations one base over!
-          if (size > 0) {
-            new_ref_seq_info.repeat_feature_1(mut[SEQ_ID], position, 0, 0, ref_seq_info, ref_seq_info[donor_target_id].m_seq_id, +1, cLocation(donor_start, donor_end, strand));
-          } else {
-            new_ref_seq_info.repeat_feature_1(mut[SEQ_ID], position+1, 0, 0, ref_seq_info, ref_seq_info[donor_target_id].m_seq_id, +1, cLocation(donor_start, donor_end, strand));
+          // Note that the zero base inserted case leads to starting the annotations one base over!
+          int32_t copy_position = (size > 0) ? position : position + 1;
+
+          if (mediated_string.size()) {
+            // For the repeat we MUST use the original reference sequence!
+            new_ref_seq_info.repeat_feature_1(mut[SEQ_ID], copy_position, 0, 0, ref_seq_info, mediated_seq_id_picked, from_string<int16_t>(mut[MEDIATED_STRAND]), mediated_feature_picked);
+            copy_position += mediated_string.size();
+          }
+
+          // The donor may have moved again if it is downstream of the target on the same sequence
+          vector<cLocation> donor_pieces_now = current_donor_pieces(new_ref_seq_info, donor, donor_original_length);
+          string donor_seq_id = donor.seq_id;
+          for (vector<cLocation>::const_iterator it_piece = donor_pieces_now.begin(); it_piece != donor_pieces_now.end(); it_piece++) {
+            // For the donor, use the current, modified genome!
+            new_ref_seq_info.repeat_feature_1(mut[SEQ_ID], copy_position, 0, 0, new_ref_seq_info, donor_seq_id, +1, *it_piece);
+            copy_position += it_piece->get_end_1() - it_piece->get_start_1() + 1;
           }
         }
+
+        // INT 'delete=1': the donor moved rather than being copied, so take the original away.
+        uint32_t donor_bases_deleted = 0;
+        if (mut.deletes_donor()) {
+          vector<cLocation> donor_pieces_now = current_donor_pieces(new_ref_seq_info, donor, donor_original_length);
+          // Highest coordinate first, so that removing one piece does not move the next
+          std::sort(donor_pieces_now.begin(), donor_pieces_now.end(), donor_piece_start_descending);
+          for (vector<cLocation>::const_iterator it_piece = donor_pieces_now.begin(); it_piece != donor_pieces_now.end(); it_piece++) {
+            int32_t piece_length = it_piece->get_end_1() - it_piece->get_start_1() + 1;
+            new_ref_seq_info.replace_sequence_1(donor.seq_id, it_piece->get_start_1(), it_piece->get_end_1(), "", (to_string(mut._type) + " " + mut._id));
+            donor_bases_deleted += piece_length;
+            donor_deletions.push_back(cDonorDeletion(donor.seq_id, it_piece->get_start_1(), piece_length));
+          }
+        }
+
+        // What mutation_size_change() reports for the target (see APPLY_INSERTED_SIZE)
+        mut[APPLY_INSERTED_SIZE] = to_string(replacing_sequence.size());
 
         result_seq_id = mut[SEQ_ID];
         result_start = position - 1;
@@ -3449,7 +3583,8 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
         if (mut._type == INT) {
           // INT tracks the target span removed and donor span inserted as two
           // separate quantities, even if they happen to be the same size.
-          mutation_bases_deleted = size;
+          // A donor removed by 'delete=1' counts as deleted too.
+          mutation_bases_deleted = size + donor_bases_deleted;
           mutation_bases_inserted = replacing_sequence.size();
         } else {
           // CON only tracks the net size change, in one direction or the other.
@@ -3493,6 +3628,12 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
     bases_deleted  += mutation_bases_deleted;
 
     this->shift_positions(mut, new_ref_seq_info, verbose);
+
+    // Then for any donor that was removed. These coordinates are in the genome as it is after
+    // the change at the target, which is what the positions were just shifted to.
+    for (vector<cDonorDeletion>::const_iterator it_del = donor_deletions.begin(); it_del != donor_deletions.end(); it_del++) {
+      this->shift_positions_for_donor_deletion(mut, *it_del, verbose);
+    }
     
     // TEMPORARY! Check earlier mutations
     int32_t i=0;
@@ -3578,6 +3719,13 @@ void cGenomeDiff::apply_to_sequences(cReferenceSequences& ref_seq_info, cReferen
   this->add_breseq_data("GENOME-SIZE-INITIAL", to_string(ref_seq_info.get_total_length()));
   this->add_breseq_data("GENOME-SIZE-FINAL", to_string(new_ref_seq_info.get_total_length()));
   
+  // The coordinate map was only for locating donors if nobody asked for it
+  if (started_coordinate_tracking) {
+    for (vector<cAnnotatedSequence>::iterator it_as = new_ref_seq_info.begin(); it_as < new_ref_seq_info.end(); it_as++) {
+      it_as->stop_original_coordinate_tracking();
+    }
+  }
+
   //Cleanup.  If any of the sequences are of zero length, remove them.
   vector<string> deleted_seq_ids;
   
@@ -4920,18 +5068,20 @@ static bool mutation_as_sequence_replacement(cGenomeDiff& gd, cReferenceSequence
     case CON:
     case INT:
     {
-      uint32_t donor_target_id, donor_start, donor_end;
-      ref_seq_info.parse_region(de["region"], donor_target_id, donor_start, donor_end);
-      if (donor_start == donor_end) {
-        why_not = "Its donor region has end == start.";
-        return false;
+      // The donor as the region and its optional 'strand' key name it in this reference
+      const cDonorRegion donor = de.get_donor_region();
+      if (donor.wraps) {
+        const string& donor_seq_id = donor.seq_id;
+        int32_t donor_length = static_cast<int32_t>(ref_seq_info.get_sequence_length(donor_seq_id));
+        r.variant_seq = ref_seq_info.get_sequence_1(donor_seq_id, donor.start_1, donor_length) + ref_seq_info.get_sequence_1(donor_seq_id, 1, donor.end_1);
+      } else {
+        r.variant_seq = ref_seq_info.get_sequence_1(donor.seq_id, donor.start_1, donor.end_1);
       }
-
-      // A region given high..low means the donor sequence goes in reverse complemented
-      bool donor_is_reversed = (donor_start > donor_end);
-      if (donor_is_reversed) swap(donor_start, donor_end);
-      r.variant_seq = ref_seq_info[donor_target_id].get_sequence_1(donor_start, donor_end);
-      if (donor_is_reversed) r.variant_seq = reverse_complement(r.variant_seq);
+      if (donor.strand == -1) r.variant_seq = reverse_complement(r.variant_seq);
+      if (de.entry_exists(MEDIATED) && de.entry_exists(MEDIATED_STRAND)) {
+        string mob_region = de.entry_exists(MOB_REGION) ? de[MOB_REGION] : "";
+        r.variant_seq = ref_seq_info.repeat_family_sequence(de[MEDIATED], from_string<int16_t>(de[MEDIATED_STRAND]), mob_region.size() ? &mob_region : NULL) + r.variant_seq;
+      }
 
       if (size == 0) {
         r.gvf_type = "insertion";
@@ -4941,8 +5091,8 @@ static bool mutation_as_sequence_replacement(cGenomeDiff& gd, cReferenceSequence
         r.end = pos + size - 1;
       }
 
-      r.gvf_attributes.push_back("Breakpoint_detail=" + gvf_escape(ref_seq_info[donor_target_id].m_seq_id)
-                                 + ":" + to_string(donor_start) + "-" + to_string(donor_end) + ":" + (donor_is_reversed ? "-" : "+"));
+      r.gvf_attributes.push_back("Breakpoint_detail=" + gvf_escape(donor.seq_id)
+                                 + ":" + to_string(donor.start_1) + "-" + to_string(donor.end_1) + ":" + ((donor.strand == -1) ? "-" : "+"));
     } break;
 
     default:

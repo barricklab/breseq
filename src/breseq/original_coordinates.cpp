@@ -159,6 +159,61 @@ cOriginalCoordinate cOriginalCoordinateMap::original(int32_t applied_pos_1) cons
   return cOriginalCoordinate(anchor.original_end(), applied_pos_1 - anchor.applied_end(), 0);
 }
 
+bool cOriginalCoordinateMap::applied_interval(int32_t original_start_1, int32_t original_end_1, int32_t& applied_start_1, int32_t& applied_end_1, int8_t& strand) const
+{
+  ASSERT(m_active, "An applied interval was requested from a sequence that is not tracking original coordinates.");
+  ASSERT(original_start_1 <= original_end_1, "Original range is empty: " + to_string(original_start_1) + "-" + to_string(original_end_1));
+
+  bool found = false;
+  // Applied coordinates of the lowest and highest surviving original base of the range
+  int32_t lowest_original = 0, highest_original = 0;
+  int32_t applied_of_lowest = 0, applied_of_highest = 0;
+  int8_t strand_of_lowest = +1;
+
+  for (vector<cBlock>::const_iterator it = m_blocks.begin(); it != m_blocks.end(); it++) {
+    const cBlock& b = *it;
+    if (b.is_inserted()) continue;
+
+    int32_t block_low = min(b.original_start, b.original_end());
+    int32_t block_high = max(b.original_start, b.original_end());
+    int32_t low = max(block_low, original_start_1);
+    int32_t high = min(block_high, original_end_1);
+    if (low > high) continue;
+
+    // Index of an original coordinate within the block is its distance from the block's first base
+    int32_t applied_of_low = b.applied_start + abs(low - b.original_start);
+    int32_t applied_of_high = b.applied_start + abs(high - b.original_start);
+
+    if (!found) {
+      applied_start_1 = min(applied_of_low, applied_of_high);
+      applied_end_1 = max(applied_of_low, applied_of_high);
+    } else {
+      applied_start_1 = min(applied_start_1, min(applied_of_low, applied_of_high));
+      applied_end_1 = max(applied_end_1, max(applied_of_low, applied_of_high));
+    }
+    if (!found || (low < lowest_original)) {
+      lowest_original = low;
+      applied_of_lowest = applied_of_low;
+      strand_of_lowest = b.strand;
+    }
+    if (!found || (high > highest_original)) {
+      highest_original = high;
+      applied_of_highest = applied_of_high;
+    }
+    found = true;
+  }
+
+  if (!found) return false;
+
+  if (applied_of_lowest == applied_of_highest) {
+    // One surviving base: the direction is that of the block holding it
+    strand = strand_of_lowest;
+  } else {
+    strand = (applied_of_lowest < applied_of_highest) ? +1 : -1;
+  }
+  return true;
+}
+
 void cOriginalCoordinateMap::write_header(ostream& out)
 {
   out << "#seq_id\tapplied_start\tapplied_end\toriginal_start\toriginal_end\tstrand" << endl;

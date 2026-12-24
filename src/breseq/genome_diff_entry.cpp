@@ -84,6 +84,10 @@ namespace breseq {
   // For AMP
   const char* NEW_COPY_NUMBER = "new_copy_number";
   const char* MEDIATED_STRAND = "mediated_strand";
+  // INT only: remove the donor after it has been copied to the new location
+  const char* DELETE_DONOR = "delete";
+  // Internal (set by APPLY): number of bases a CON/INT actually put at its target
+  const char* APPLY_INSERTED_SIZE = "_apply_inserted_size";
   
   // For CON/INT
   const char* REGION = "region";
@@ -516,14 +520,29 @@ namespace breseq {
         
         // Certain keys are only allowed for specific entries
         if (key == MEDIATED) {
-          if ( (de._type != DEL) && (de._type != AMP) && (de._type != SUB) ) {
-            if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Key 'mediated' is only allowed for entries of type DEL, AMP, or SUB.", true);
+          if ( (de._type != DEL) && (de._type != AMP) && (de._type != SUB) && (de._type != INT) ) {
+            if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Key 'mediated' is only allowed for entries of type DEL, AMP, SUB, or INT.", true);
           }
         }
         
         if (key == MEDIATED_STRAND) {
-          if ( (de._type != AMP) ) {
-            if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Key 'mediated_strand' is only allowed for entries of type AMP.", true);
+          if ( (de._type != AMP) && (de._type != INT) ) {
+            if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Key 'mediated_strand' is only allowed for entries of type AMP or INT.", true);
+          }
+        }
+
+        // 'strand' is a positional column of MOB. As a key it gives the direction of a CON/INT donor.
+        if ( (key == STRAND) && ((de._type == CON) || (de._type == INT)) ) {
+          if ( (value != "1") && (value != "-1") ) {
+            if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Key 'strand' must be 1 or -1 for entries of type CON or INT.", true);
+          }
+        }
+
+        if (key == DELETE_DONOR) {
+          if (de._type != INT) {
+            if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Key 'delete' is only allowed for entries of type INT. (Did you mean 'deleted'?)", true);
+          } else if ( (value != "1") && (value != "0") ) {
+            if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Key 'delete' must be 1 or 0.", true);
           }
         }
         
@@ -550,6 +569,11 @@ namespace breseq {
     }
     
     // Certain keys must occur together (if one is there, the other had better be there)
+    if (de._type == INT) {
+      if (de.entry_exists(MEDIATED) != de.entry_exists(MEDIATED_STRAND)) {
+        if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Only one key of 'mediated' and 'mediated_strand' is supplied for this INT. Both must be present to describe the mutation.", true);
+      }
+    }
     if (de._type == AMP) {
       if (de.entry_exists(MEDIATED) != de.entry_exists(MEDIATED_STRAND)) {
         if (file_parse_errors) file_parse_errors->add_line_error(line_number, line, "Only one key of 'mediated' and 'mediated_strand' is supplied for this AMP. Both must be present to describe the mutation. Did you mean to use 'between' instead?", true);
@@ -893,6 +917,31 @@ namespace breseq {
            );
   }
   
+  cDonorRegion cDiffEntry::get_donor_region() const
+  {
+    ASSERT((this->_type == CON) || (this->_type == INT), "Donor region requested for an entry that is not a CON or INT:\n" + this->as_string());
+
+    cDonorRegion donor;
+    cReferenceSequences::parse_region(this->get(REGION), donor.seq_id, donor.start_1, donor.end_1);
+
+    if (this->entry_exists(STRAND)) {
+      donor.strand = (from_string<int32_t>(this->get(STRAND)) < 0) ? -1 : +1;
+      donor.wraps = (donor.start_1 > donor.end_1);
+    } else {
+      donor.strand = +1;
+      if (donor.start_1 > donor.end_1) {
+        std::swap(donor.start_1, donor.end_1);
+        donor.strand = -1;
+      }
+    }
+    return donor;
+  }
+
+  bool cDiffEntry::deletes_donor() const
+  {
+    return (this->_type == INT) && this->entry_exists(DELETE_DONOR) && (this->get(DELETE_DONOR) == "1");
+  }
+
   int32_t cDiffEntry::mutation_size_change(cReferenceSequences& ref_seq_info) const
   {
     int32_t size_change(0);
@@ -980,16 +1029,29 @@ namespace breseq {
       case CON:
       case INT:
       {
-        uint32_t replace_target_id, replace_start, replace_end;
-        ref_seq_info.parse_region(this->get("region"), replace_target_id, replace_start, replace_end);
+        // This is the change at the target. An INT with 'delete=1' also removes its donor, which
+        // is a second change at a different place that APPLY accounts for separately.
         size_change = from_string<uint32_t>(this->get(SIZE));
         
         if (this->entry_exists(APPLY_SIZE_ADJUST)) {
           size_change += from_string<int32_t>(this->get(APPLY_SIZE_ADJUST));
           ASSERT(size_change > 0, "Mutation has zero or negative size after adding APPLY_SIZE_ADJUST:\n" + this->as_string() );
         }
-        
-        int32_t new_size = (replace_end > replace_start) ? replace_end - replace_start + 1 : replace_start - replace_end + 1;
+
+        int32_t new_size = 0;
+        if (this->entry_exists(APPLY_INSERTED_SIZE)) {
+          // APPLY recorded what it put there. The donor is read from the genome as mutated so far,
+          // so its length can differ from the length of the region as written.
+          new_size = from_string<int32_t>(this->get(APPLY_INSERTED_SIZE));
+        } else {
+          cDonorRegion donor = this->get_donor_region();
+          new_size = donor.length(ref_seq_info.get_sequence_length(donor.seq_id));
+          if (this->entry_exists(MEDIATED)) {
+            string mob_region;
+            if (this->entry_exists(MOB_REGION)) mob_region = this->get(MOB_REGION);
+            new_size += ref_seq_info.repeat_family_sequence(this->get(MEDIATED), from_string<int16_t>(this->get(MEDIATED_STRAND)), mob_region.size() ? &mob_region : NULL).size();
+          }
+        }
         size_change =  new_size - size_change;
         break;
       }
@@ -1101,11 +1163,23 @@ namespace breseq {
       case CON:
       case INT:
       {
-        // flip coordinates of region
         string seq_id;
         uint32_t start_pos_1, end_pos_1;
         cReferenceSequences::parse_region((*this)[REGION], seq_id, start_pos_1, end_pos_1);
-        (*this)[REGION] = seq_id + ":" + s(end_pos_1) + "-" + s(start_pos_1);
+        if (this->entry_exists(STRAND)) {
+          // The direction is in the key; the order of the coordinates says whether the region wraps
+          (*this)[STRAND] = s(-n((*this)[STRAND]));
+        } else if (start_pos_1 == end_pos_1) {
+          // One base has no coordinate order to swap
+          (*this)[STRAND] = "-1";
+        } else {
+          // flip coordinates of region
+          (*this)[REGION] = seq_id + ":" + s(end_pos_1) + "-" + s(start_pos_1);
+        }
+        // A mobile element placed at the junction turns over with the rest
+        if (this->entry_exists(MEDIATED_STRAND)) {
+          (*this)[MEDIATED_STRAND] = s(-n((*this)[MEDIATED_STRAND]));
+        }
         break;
       }
       case MOB:

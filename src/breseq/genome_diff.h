@@ -265,6 +265,15 @@ public:
   // Helper function for apply_to_sequences
   void shift_positions(cDiffEntry& item, cReferenceSequences& ref_seq_info, bool verbose=false);
 
+  //! A donor range that an INT with 'delete=1' removed after copying it to its target
+  struct cDonorDeletion {
+    string seq_id;
+    int32_t start_1;   // in the genome as it was just before the range was removed
+    int32_t size;
+    cDonorDeletion(const string& _seq_id, int32_t _start_1, int32_t _size) : seq_id(_seq_id), start_1(_start_1), size(_size) {}
+  };
+  void shift_positions_for_donor_deletion(cDiffEntry& current_mut, const cDonorDeletion& deletion, bool verbose=false);
+
   // Restores positive insert_position values after an INV has been applied.
   // Call immediately after the re-sort that follows an inversion.
   void renumber_inverted_insert_positions();
