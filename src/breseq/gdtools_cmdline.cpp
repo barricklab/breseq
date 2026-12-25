@@ -1196,13 +1196,10 @@ int do_annotate(int argc, char* argv[])
 	} else if ( (output_format == "TSV") || (output_format == "CSV") ) {
 		// Load the entire list and pass it to the writer
 		
-		vector<cGenomeDiff> ev_list;
-
 		for (vector<string>::iterator it=gd_path_names.begin(); it!=gd_path_names.end(); it++) {
 			uout("Reading/annotating input GD file",*it);
 
 			cGenomeDiff this_gd(*it);
-			cGenomeDiff this_ev(*it);
 			
 			ref_seq_info.annotate_mutations(this_gd, false, ignore_pseudogenes, compare_mode, kBreseq_large_mutation_size_cutoff, false, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
 			
@@ -1219,7 +1216,6 @@ int do_annotate(int argc, char* argv[])
 			}
 			
 			gd_list.push_back(this_gd);
-			ev_list.push_back(this_ev);
 		}
 		
 

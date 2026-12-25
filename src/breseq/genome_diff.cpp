@@ -26,9 +26,51 @@
 #include "mutation_predictor.h"
 #include "output.h"
 
+#include <unordered_map>
+#include <unordered_set>
+
 namespace breseq {
 
 uint32_t cGenomeDiff::s_input_order_counter(0);
+
+// Index for looking up many ids in one list, giving the same entry as cGenomeDiff::find_by_id(): the
+// first with that id. Build it where it is used and do not keep it, because ids are reassigned.
+typedef std::unordered_map<string, diff_entry_ptr_t> diff_entry_id_index_t;
+
+static diff_entry_id_index_t index_by_id(const diff_entry_list_t& entries)
+{
+  diff_entry_id_index_t index;
+  index.reserve(entries.size());
+  for (diff_entry_list_t::const_iterator it = entries.begin(); it != entries.end(); ++it)
+    index.insert(make_pair((*it)->_id, *it));
+  return index;
+}
+
+// Erases every entry that should_remove() accepts, and all mentions of them as evidence for the
+// mutations that remain. The result is that of calling cGenomeDiff::remove() on each in turn, but
+// remove() looks through all of the mutations every time.
+template <typename Predicate>
+static void remove_entries_if(diff_entry_list_t& entries, Predicate should_remove)
+{
+  std::unordered_set<string> removed_ids;
+  for (diff_entry_list_t::iterator it = entries.begin(); it != entries.end(); ) {
+    if (should_remove(**it)) {
+      removed_ids.insert((*it)->_id);
+      it = entries.erase(it);
+    } else {
+      ++it;
+    }
+  }
+  if (removed_ids.empty()) return;
+
+  for (diff_entry_list_t::iterator it = entries.begin(); it != entries.end(); ++it) {
+    if (!(*it)->is_mutation()) continue;
+    vector<string>& evidence = (*it)->_evidence;
+    evidence.erase(std::remove_if(evidence.begin(), evidence.end(),
+                                  [&removed_ids](const string& id) { return removed_ids.count(id) > 0; }),
+                   evidence.end());
+  }
+}
   
 /*! Constructor.
  */
@@ -777,10 +819,10 @@ void cGenomeDiff::write(const string& filename, bool include_unprintable_fields)
   
   for(diff_entry_list_t::iterator it=_entry_list.begin(); it!=_entry_list.end(); ++it) {
     if (!(*it)->entry_exists("comment_out")) {
-      os << (**it).as_string(include_unprintable_fields).c_str() << endl;
+      os << (**it).as_string(include_unprintable_fields).c_str() << '\n';
     } else {
       (*it)->erase("comment_out");
-      os << "#" << (**it).as_string(include_unprintable_fields).c_str() << endl;
+      os << "#" << (**it).as_string(include_unprintable_fields).c_str() << '\n';
     }
   }
   os.close();
@@ -796,13 +838,13 @@ void cGenomeDiff::write(const string& filename, bool include_unprintable_fields)
  */
 uint32_t cGenomeDiff::new_unique_id()
 { 
-  uint32_t assigned_id = ++_unique_id_counter;
+  // Ids are never taken out of unique_id_used, so all of those passed over here can be skipped the
+  // next time. Starting over again made adding many entries to a large list slow.
+  do {
+    ++_unique_id_counter;
+  } while (unique_id_used.count(to_string<uint32_t>(_unique_id_counter)));
   
-  while (unique_id_used.count(to_string<uint32_t>(assigned_id)))
-  {
-    assigned_id++;
-  }
-  return assigned_id;
+  return _unique_id_counter;
 }
 
 /*! Be sure we have a valid unique id
@@ -861,21 +903,11 @@ diff_entry_ptr_t cGenomeDiff::add(const cDiffEntry& item, bool assign_unique_id)
 diff_entry_list_t::iterator cGenomeDiff::remove(diff_entry_list_t::iterator remove_it)
 {  
   /// Begin code for deleting evidence from all lists that refer to it
-  diff_entry_list_t mut_list = this->mutation_list();
-  for (diff_entry_list_t::iterator mut_it=mut_list.begin(); mut_it!=mut_list.end(); mut_it++) {
-    diff_entry_ptr_t test_mut = *mut_it;
-    vector<string>::iterator evidence_id_it = test_mut->_evidence.begin();
-    
-    bool advance_it(true);
-    
-    while (evidence_id_it != test_mut->_evidence.end()) {
-      advance_it = true;
-      if (*evidence_id_it == (*remove_it)->_id) {
-        evidence_id_it = test_mut->_evidence.erase(evidence_id_it);
-        advance_it = false;
-      }
-      if (advance_it) ++evidence_id_it;
-    }
+  // Goes through the mutations in place: copying mutation_list() for each removal is slow
+  const string& remove_id = (*remove_it)->_id;
+  for (diff_entry_list_t::iterator mut_it=_entry_list.begin(); (mut_it!=_entry_list.end()) && (*mut_it)->is_mutation(); mut_it++) {
+    vector<string>& evidence = (*mut_it)->_evidence;
+    evidence.erase(std::remove(evidence.begin(), evidence.end(), remove_id), evidence.end());
   }
   // End code for deleting evidence
   
@@ -884,42 +916,16 @@ diff_entry_list_t::iterator cGenomeDiff::remove(diff_entry_list_t::iterator remo
   
 void cGenomeDiff::remove_group(cGenomeDiff::group group)
 {
-  diff_entry_list_t::iterator it = _entry_list.begin();
-  
-  bool advance_it(true);
-  while (it != _entry_list.end()) {
-    advance_it = true;
-    
-    if ((group == cGenomeDiff::MUTATIONS) && (*it)->is_mutation() ){
-      it = remove(it);
-      advance_it = false;
-    } else if ((group == cGenomeDiff::EVIDENCE) && (*it)->is_evidence() ){
-      it = remove(it);
-      advance_it = false;
-    } else if ((group == cGenomeDiff::VALIDATION) && (*it)->is_validation() ){
-      it = remove(it);
-      advance_it = false;
-    }
-    
-    if (advance_it) ++it;
-  }
+  remove_entries_if(_entry_list, [group](const cDiffEntry& de) {
+    return ((group == cGenomeDiff::MUTATIONS) && de.is_mutation())
+        || ((group == cGenomeDiff::EVIDENCE) && de.is_evidence())
+        || ((group == cGenomeDiff::VALIDATION) && de.is_validation());
+  });
 }
   
 void cGenomeDiff::remove_type(gd_entry_type _type)
 {
-  diff_entry_list_t::iterator it = _entry_list.begin();
-  
-  bool advance_it(true);
-  while (it != _entry_list.end()) {
-    advance_it = true;
-    
-    if ((*it)->_type ==  _type){
-      it = remove(it);
-      advance_it = false;
-    }
-    
-    if (advance_it) ++it;
-  }
+  remove_entries_if(_entry_list, [_type](const cDiffEntry& de) { return de._type == _type; });
 }
   
 void cGenomeDiff::remove_all_but_mutations_and_unknown()
@@ -1181,24 +1187,56 @@ void cGenomeDiff::strip_to_spec()
 
 // Helper function for mutation_unknown and mutation_deleted
 // --> should optimize for nonoverlapping intervals
-bool cGenomeDiff::mutation_in_entry_of_type(cDiffEntry mut, const gd_entry_type type)
+bool cGenomeDiff::mutation_in_entry_of_type(const cDiffEntry& mut, const gd_entry_type type)
 {
   cReferenceCoordinate start = mut.get_reference_coordinate_start();
   cReferenceCoordinate end = mut.get_reference_coordinate_end();
+  const string& seq_id = mut.at(SEQ_ID);
   
-  diff_entry_list_t check_list = get_list(make_vector<gd_entry_type>(type));
-  
-  for (diff_entry_list_t::iterator itr = check_list.begin(); itr != check_list.end(); itr++) {
-    
-    cDiffEntry de(**itr);
-    if (mut[SEQ_ID] != de[SEQ_ID])
-      continue;
+  for (diff_entry_list_t::const_iterator itr = _entry_list.begin(); itr != _entry_list.end(); itr++) {
+    const cDiffEntry& de(**itr);
+    if (de._type != type) continue;
+    if (seq_id != de.at(SEQ_ID)) continue;
     if ( (start >= de.get_reference_coordinate_start()) && (end <= de.get_reference_coordinate_end()) ) {
       return true;
     }
   }
   return false;
 }
+
+// The same test as mutation_in_entry_of_type(), for asking about many mutations: the intervals of
+// one Genome Diff's entries of the given types, in order of their starts, each with the largest end
+// up to that point. A range is inside of some interval if the largest end among those that start
+// at or before it reaches its end.
+class cContainingIntervals {
+  typedef pair<cReferenceCoordinate, cReferenceCoordinate> interval_t;
+  map<string, vector<interval_t> > m_intervals;
+  
+public:
+  cContainingIntervals(const cGenomeDiff& gd, const vector<gd_entry_type>& types)
+  {
+    const diff_entry_list_t entries = gd.get_list(types);
+    for (diff_entry_list_t::const_iterator it = entries.begin(); it != entries.end(); ++it)
+      m_intervals[(*it)->at(SEQ_ID)].push_back(interval_t((*it)->get_reference_coordinate_start(), (*it)->get_reference_coordinate_end()));
+    
+    for (map<string, vector<interval_t> >::iterator it = m_intervals.begin(); it != m_intervals.end(); ++it) {
+      vector<interval_t>& v = it->second;
+      std::sort(v.begin(), v.end(), [](const interval_t& a, const interval_t& b) { return a.first < b.first; });
+      for (size_t i = 1; i < v.size(); i++)
+        if (v[i].second < v[i-1].second) v[i].second = v[i-1].second;
+    }
+  }
+  
+  bool contains(const string& seq_id, const cReferenceCoordinate& start, const cReferenceCoordinate& end) const
+  {
+    map<string, vector<interval_t> >::const_iterator found = m_intervals.find(seq_id);
+    if (found == m_intervals.end()) return false;
+    const vector<interval_t>& v = found->second;
+    vector<interval_t>::const_iterator after = std::upper_bound(v.begin(), v.end(), start,
+      [](const cReferenceCoordinate& value, const interval_t& interval) { return value < interval.first; });
+    return (after != v.begin()) && (end <= (after - 1)->second);
+  }
+};
 
 //! Subtract mutations in the input gd file from this one
 //Note: Preserves all evidence in the file being subtracted from
@@ -1519,6 +1557,11 @@ void cGenomeDiff::merge(const cGenomeDiff& in_merge_gd, bool reassign_ids, bool 
   /////////////////////////////////////////////////////////////
   // After adding the entries, they may have new evidence IDs
   
+  // For finding entries by id in the list merged in, and then their equals in *this*. Neither list
+  // is added to or reordered below.
+  const diff_entry_id_index_t merge_gd_index = index_by_id(merge_gd._entry_list);
+  const vector<diff_entry_ptr_t> sorted_entries(_entry_list.begin(), _entry_list.end());
+  
   //Iterate through all the entries in the new list.
   //This is where we update the evidence IDs for mutations.
   for (diff_entry_list_t::iterator it = _entry_list.begin(); it != _entry_list.end(); it++)
@@ -1535,26 +1578,26 @@ void cGenomeDiff::merge(const cGenomeDiff& in_merge_gd, bool reassign_ids, bool 
     {
       string& evidence_id = *evidence_id_it;
       
-      diff_entry_ptr_t looking_for = merge_gd.find_by_id(evidence_id);
-      if (looking_for.get() == NULL) continue;
+      diff_entry_id_index_t::const_iterator found = merge_gd_index.find(evidence_id);
+      if (found == merge_gd_index.end()) continue;
+      const diff_entry_ptr_t& looking_for = found->second;
       
       //cout << "Looking for: " << looking_for->as_string() << endl;
       
       // Binary search for the match
-      pair<diff_entry_list_t::iterator, diff_entry_list_t::iterator> match;
-      match = equal_range(_entry_list.begin(), _entry_list.end(), looking_for);
+      vector<diff_entry_ptr_t>::const_iterator match = lower_bound(sorted_entries.begin(), sorted_entries.end(), looking_for);
       
-      if (match.first != _entry_list.end()) {
+      if (match != sorted_entries.end()) {
         
         if (verbose) {
           cout << "Mutation:" << endl << mut.as_string() << endl;
         }
         
         // Fix the value
-        new_evidence_list.push_back((**match.first)._id);
+        new_evidence_list.push_back((**match)._id);
         
-        if (verbose && (evidence_id != (**match.first)._id) ) {
-          cout << "  Reassigned " << evidence_id << " to " << (**match.first)._id<< endl;
+        if (verbose && (evidence_id != (**match)._id) ) {
+          cout << "  Reassigned " << evidence_id << " to " << (**match)._id<< endl;
           cout << "Mutation:" << endl << mut.as_string() << endl;
         }
         
@@ -1562,7 +1605,7 @@ void cGenomeDiff::merge(const cGenomeDiff& in_merge_gd, bool reassign_ids, bool 
       // then remove the evidence entry completely, as it matches to nothing.
       } else {
         //Notify user of the update
-        if(verbose)cout << "\tID: " << (**it)._id  << "\tEVIDENCE  \t" << (**match.first)._id << " >> REMOVED" << endl;
+        if(verbose)cout << "\tID: " << (**it)._id  << "\tEVIDENCE  \t" << evidence_id << " >> REMOVED" << endl;
       }
     }
     
@@ -1592,24 +1635,23 @@ void cGenomeDiff::merge(const cGenomeDiff& in_merge_gd, bool reassign_ids, bool 
         
         // looking for original entry
         // ---> note that this is unchanged for phylogeny mode
-        diff_entry_ptr_t looking_for = merge_gd.find_by_id(split_value[0]);
-        
-        if (looking_for.get() == NULL) continue;
+        diff_entry_id_index_t::const_iterator found = merge_gd_index.find(split_value[0]);
+        if (found == merge_gd_index.end()) continue;
+        const diff_entry_ptr_t& looking_for = found->second;
         
         //cout << "Looking for: " << looking_for->as_string() << endl;
         
         // Binary search for the match
-        pair<diff_entry_list_t::iterator, diff_entry_list_t::iterator> match;
-        match = equal_range(_entry_list.begin(), _entry_list.end(), looking_for);
+        vector<diff_entry_ptr_t>::const_iterator match = lower_bound(sorted_entries.begin(), sorted_entries.end(), looking_for);
         
-        if (match.first != _entry_list.end()) {
+        if (match != sorted_entries.end()) {
         
           if (verbose) {
             cout << "Mutation:" << endl << mut.as_string() << endl;
           }
           
           // Fix the value
-          split_value[0] = to_string((**match.first)._id);
+          split_value[0] = to_string((**match)._id);
           mut[*key_it] = join(split_value, ":");
 
           if (verbose) {
@@ -2486,6 +2528,11 @@ void cGenomeDiff::shift_positions(cDiffEntry &current_mut, cReferenceSequences& 
   }
   if (delta == UNDEFINED_INT32)
     ERROR("Size change not defined for mutation.");
+  
+  // Nothing moves when the size does not change, except in or around these types: an INV turns
+  // over what is inside of it and the others put what is 'within' them in a new place.
+  if ((delta == 0) && (current_mut._type != INV) && (current_mut._type != AMP) && (current_mut._type != MOB) && (current_mut._type != INS))
+    return;
   
   cReferenceCoordinate shift_start = current_mut.get_reference_coordinate_start();
   cReferenceCoordinate shift_end = current_mut.get_reference_coordinate_start();
@@ -3909,34 +3956,11 @@ void cGenomeDiff::filter_to_within_region(cReferenceSequences& ref_seq_info, con
   cFlaggedRegions flagged_regions;
   flagged_regions.flag_region(seq_id, start_pos, end_pos);
   
-  // Mask mutations by removing entries from the current GD file
-  diff_entry_list_t::iterator mut_it = this->_entry_list.begin();
-  
-  bool advance_it(true);
-  while (mut_it != this->_entry_list.end()) {
-    
-    diff_entry_ptr_t& mut = *mut_it;
-    
-    // ONLY mutations
-    if (!mut->is_mutation()) {
-      ++mut_it;
-      continue;
-    }
-    
-    cReferenceCoordinate start_coord = mut->get_reference_coordinate_start();
-    cReferenceCoordinate end_coord = mut->get_reference_coordinate_end();
-    
-    cFlaggedRegions::regions_t contained_within = flagged_regions.regions_that_overlap(mut->at(SEQ_ID), start_coord, end_coord);
-    
-    // Remove if mutation does not overlap region of interest
-    advance_it = true;
-    if (contained_within.size() == 0) {
-      mut_it = this->remove(mut_it);
-      advance_it = false;
-    }
-    if (advance_it) ++mut_it;
-  }
-
+  // Remove mutations (and ONLY mutations) that do not overlap the region of interest
+  remove_entries_if(_entry_list, [&flagged_regions](const cDiffEntry& mut) {
+    if (!mut.is_mutation()) return false;
+    return flagged_regions.regions_that_overlap(mut.at(SEQ_ID), mut.get_reference_coordinate_start(), mut.get_reference_coordinate_end()).empty();
+  });
 }
 
   
@@ -4141,7 +4165,6 @@ cGenomeDiff cGenomeDiff::check(cGenomeDiff& ctrl, cGenomeDiff& test, bool verbos
     assert(ctrl_muts.count(*it) || test_muts.count(*it));
     
     string key = "";
-    diff_entry_list_t evidence;
     diff_entry_set_t::iterator it_ctrl = ctrl_muts.find(*it);
     diff_entry_set_t::iterator it_test = test_muts.find(*it);
     bool in_ctrl = (it_ctrl != ctrl_muts.end());
@@ -4149,20 +4172,14 @@ cGenomeDiff cGenomeDiff::check(cGenomeDiff& ctrl, cGenomeDiff& test, bool verbos
     if (in_ctrl && in_test) {
       key = "TP";
       ++n_tp;
-      evidence = test.in_evidence_list(**it_test);
-      if (evidence.empty()) {
-        evidence = ctrl.in_evidence_list(**it_ctrl);
-      }
     }
     else if (in_ctrl && !in_test) {
       key = "FN";
       ++n_fn;
-      evidence = ctrl.in_evidence_list(**it_ctrl);
     }
     else if (!in_ctrl && in_test) {
       key = "FP";
       ++n_fp;
-      evidence = test.in_evidence_list(**it_test);
     } 
     
     if (verbose) {
@@ -4528,10 +4545,15 @@ void cGenomeDiff::tabulate_mutation_frequencies_from_multiple_gds(
     used_titles.insert(this_title);
   }
   
-  // Need to keep evidence lists that have MC and UN items around for assigning question marks
+  // Need the DEL intervals of each sample for assigning 'D', and MC and UN for question marks
   vector<diff_entry_list_t> mut_lists;
-  for (vector<cGenomeDiff>::iterator it = gd_list.begin(); it != gd_list.end(); it++) {
-    mut_lists.push_back(it->mutation_list());
+  vector<cContainingIntervals> deleted, unknown_or_missing_coverage;
+  vector<string> freq_keys;
+  for (uint32_t i = 0; i < gd_list.size(); i++) {
+    mut_lists.push_back(gd_list[i].mutation_list());
+    deleted.push_back(cContainingIntervals(gd_list[i], make_vector<gd_entry_type>(DEL)));
+    unknown_or_missing_coverage.push_back(cContainingIntervals(gd_list[i], make_vector<gd_entry_type>(UN)(MC)));
+    freq_keys.push_back("frequency_" + title_list[i]);
   }
 
   
@@ -4552,10 +4574,14 @@ void cGenomeDiff::tabulate_mutation_frequencies_from_multiple_gds(
     
     if (verbose) cout << ">> Master Mutation" << endl<< this_mut->as_string() << endl;
     
+    const string this_seq_id = this_mut->at(SEQ_ID);
+    const cReferenceCoordinate this_start = this_mut->get_reference_coordinate_start();
+    const cReferenceCoordinate this_end = this_mut->get_reference_coordinate_end();
+    
     // for each genome diff compared
     for (uint32_t i=0; i<mut_lists.size(); i++) { 
       
-      string freq_key = "frequency_" + title_list[i];
+      const string& freq_key = freq_keys[i];
       (*this_mut)[freq_key] = "0";
       
       diff_entry_list_t& mut_list = mut_lists[i];
@@ -4568,14 +4594,6 @@ void cGenomeDiff::tabulate_mutation_frequencies_from_multiple_gds(
       
       if (verbose)
         cout << ">" << title_list[i] << endl << check_mut->as_string() << endl;
-      
-      // Prevent keeping things separate based on phylogeny id
-      if (!phylogeny_id_aware) {
-        this_mut->erase("phylogeny_id");
-      }
-      if (!population_id_aware) {
-        this_mut->erase("population_id");
-      }
       
       // we found the exact same mutation
       if ( (check_mut.get() != NULL) && (*check_mut == *this_mut) ) {
@@ -4591,12 +4609,12 @@ void cGenomeDiff::tabulate_mutation_frequencies_from_multiple_gds(
       }
       
       // we didn't find the mutation, so we might need to consider it deleted or unknown...
-      if (gd_list[i].mutation_deleted(*this_mut)) {
+      if (deleted[i].contains(this_seq_id, this_start, this_end)) {
         (*this_mut)[freq_key] = "D";
         continue;
       }
       
-      if (gd_list[i].mutation_unknown_or_missing_coverage(*this_mut)) {
+      if (unknown_or_missing_coverage[i].contains(this_seq_id, this_start, this_end)) {
         (*this_mut)[freq_key] = "?";
         continue;
       }
@@ -4698,6 +4716,7 @@ void cGenomeDiff::write_separated_values_file(
     on_gd_index++;
     
     diff_entry_list_t de_list = gd_it->get_list();
+    const diff_entry_id_index_t id_index = index_by_id(de_list);
     for (diff_entry_list_t::iterator de_it = de_list.begin(); de_it != de_list.end(); de_it++)  {
       
       if (!preserve_evidence && (**de_it).is_evidence()) continue;
@@ -4735,9 +4754,9 @@ void cGenomeDiff::write_separated_values_file(
         int32_t new_read_count_basis(0), ref_read_count_basis(0);
         for(vector<string>::iterator ev_id_it = ev.begin(); ev_id_it != ev.end(); ev_id_it++) {
           
-          diff_entry_ptr_t found_evidence = gd_it->find_by_id(*ev_id_it);
-          
-          if (found_evidence.get() == NULL) continue;
+          diff_entry_id_index_t::const_iterator found = id_index.find(*ev_id_it);
+          if (found == id_index.end()) continue;
+          const diff_entry_ptr_t& found_evidence = found->second;
           
           // cout << found_evidence->as_string() << endl;
           if (found_evidence->_type == RA) {
@@ -4814,7 +4833,7 @@ void cGenomeDiff::write_separated_values_file(
         output_file << quote << to_print<< quote;
         first_time = false;
       }
-      output_file << endl;
+      output_file << '\n';
     }
   }
   
@@ -4887,7 +4906,7 @@ void cGenomeDiff::write_table_file(
       if (quote.size()) to_print = substitute(to_print, quote, quote + quote);
       output_file << separator << quote << to_print  << quote;
     }
-    output_file << endl;
+    output_file << '\n';
   }
 }
 
@@ -5658,11 +5677,14 @@ void cGenomeDiff::read_vcf(const string &file_name)
     
     // Write the genotype sequence
     string alignment_string;
+    const string key = "frequency_" + base_name;
     for (diff_entry_list_t::iterator it=mut_list.begin(); it != mut_list.end(); it++) {
       cDiffEntry& mut = **it;
-      string key = "frequency_" + base_name;
-      ASSERT(mut.count(key), "Did not find expected key: " + key + "\nIn item:\n" + mut.as_string());
-      string val = mut[key];
+      // Tested first because ASSERT writes out the whole mutation for its message even when it passes
+      cDiffEntry::const_iterator found = mut.find(key);
+      if (found == mut.end())
+        ERROR("Did not find expected key: " + key + "\nIn item:\n" + mut.as_string());
+      const string& val = found->second;
       
       if (mut._type == SNP) {
         if ((val == "?") || (val == "D")) {

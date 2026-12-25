@@ -904,6 +904,41 @@ inline string join(const list<string>& values, const string& separator)
 		return t;
 	}
   
+  // Fast path for the integers that fill Genome Diff files: 1-9 decimal digits and nothing else, which
+  // always fit. Returns false for anything different, which must then be parsed by the general code.
+  inline bool parse_plain_digits(const string& s, int32_t& value)
+  {
+    if (s.empty() || (s.size() > 9)) return false;
+    int32_t v = 0;
+    for (size_t i = 0; i < s.size(); i++) {
+      if ((s[i] < '0') || (s[i] > '9')) return false;
+      v = v * 10 + (s[i] - '0');
+    }
+    value = v;
+    return true;
+  }
+
+  template <> inline int32_t from_string<int32_t>(const string &s)
+  {
+    int32_t t;
+    if (parse_plain_digits(s, t)) return t;
+    ASSERT(!s.empty(), "Attempt to convert empty string");
+    istringstream iss(s);
+    iss >> boolalpha >> t;
+    return t;
+  }
+
+  template <> inline uint32_t from_string<uint32_t>(const string &s)
+  {
+    int32_t v;
+    if (parse_plain_digits(s, v)) return static_cast<uint32_t>(v);
+    ASSERT(!s.empty(), "Attempt to convert empty string");
+    uint32_t t;
+    istringstream iss(s);
+    iss >> boolalpha >> t;
+    return t;
+  }
+
   inline bool is_integer(const string& s, int32_t& ret_value)
   {
     char* p;

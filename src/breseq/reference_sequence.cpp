@@ -324,6 +324,9 @@ namespace breseq {
     // track of whether or not we should iterate to the next element.
     bool it_feature_iterate = true;
     
+    // Most replacements are of one base by another, which changes no feature
+    bool features_changed = false;
+    
     //Iterate through all the features
     for (list<cSequenceFeaturePtr>::iterator it_feature = m_features.begin(); it_feature != m_features.end(); )
     {
@@ -344,6 +347,7 @@ namespace breseq {
         if(region.get_start_1() >= start_1 && region.get_end_1() <= end_1)
         {
           it_region = feat.m_locations.erase(it_region);
+          features_changed = true;
           it_region_iterate = false;
         }
         
@@ -352,6 +356,7 @@ namespace breseq {
         {
           //Temporary variable for the new end position
           uint32_t end_temp = start_1 - 1;
+          features_changed = true;
           
           //Notify the user of the action
           if(verbose){cout << "MODIFY\t" << feat["type"]<< "\t" << feat.m_gff_attributes["ID"] << " " << feat.m_gff_attributes["Name"] << endl;}
@@ -371,6 +376,7 @@ namespace breseq {
           {
             //Temporary variable for the new start postion
             uint32_t start_temp = end_1 + 1;
+            features_changed = true;
             
             //Notify the user of the action
             if(verbose){cout << "MODIFY\t" << feat["type"] << "\t" << feat.m_gff_attributes["ID"] << " " << feat.m_gff_attributes["Name"] << endl;}
@@ -385,6 +391,7 @@ namespace breseq {
           //Is there any reason to shift?
           if(shift)
           {          
+            features_changed = true;
             //Modify  both the start and end of the region
             region.set_start_end_1(region.get_start_1() - shift, region.get_end_1() - shift);
             
@@ -402,6 +409,7 @@ namespace breseq {
           {
             //Temporary variable for the new end position
             uint32_t end_temp = region.get_end_1() - shift;
+            features_changed = true;
             
             //Notify the user of the action
             if(verbose){cout << "MODIFY\t" << feat["type"] << "\t" << feat.m_gff_attributes["ID"] << " " << feat.m_gff_attributes["Name"] << endl;}
@@ -421,6 +429,7 @@ namespace breseq {
       
       // Now DELETE features that no longer have any regions!
       if (feat.m_locations.size() == 0) {
+        features_changed = true;
         
         //Notify the user of the action
         if(verbose){cout << "REMOVED\t" << feat["type"] << "\t" << feat.m_gff_attributes["ID"] << " " << feat.m_gff_attributes["Name"] << endl;}
@@ -437,7 +446,8 @@ namespace breseq {
       if (it_feature_iterate) it_feature++;
     }
     
-    this->update_feature_lists();
+    // Sorts and rebuilds every list, so it is by far the slowest step here
+    if (features_changed) this->update_feature_lists();
   }
   
   // Inserts AFTER the input position
@@ -3411,13 +3421,22 @@ cFeatureLocation* cReferenceSequences::get_overlapping_feature(cFeatureLocationL
 }
 
   
+vector<cReferenceSequences::cGeneInterval> cReferenceSequences::gene_intervals(cFeatureLocationList& gene_list)
+{
+  vector<cGeneInterval> intervals;
+  intervals.reserve(gene_list.size());
+  for (cFeatureLocationList::iterator it = gene_list.begin(); it != gene_list.end(); ++it)
+    intervals.push_back(cGeneInterval(&(*it)));
+  return intervals;
+}
+
 /* This function is much less efficient than ideal
    but we need to set up a sorted list of regions
    or a binary tree based on regions to be more efficient
 */
  
 void cReferenceSequences::find_nearby_genes(
-                                            cFeatureLocationList& gene_list,
+                                            const vector<cGeneInterval>& gene_list,
                                             int32_t pos_1,
                                             int32_t pos_2,
                                             vector<cFeatureLocation*>& within_genes,
@@ -3431,39 +3450,40 @@ void cReferenceSequences::find_nearby_genes(
   int32_t min_distance_to_prev = numeric_limits<int32_t>::max();
   int32_t min_distance_to_next = numeric_limits<int32_t>::max();
   
-  for (cFeatureLocationList::iterator it = gene_list.begin(); it != gene_list.end(); ++it)
+  for (vector<cGeneInterval>::const_iterator it = gene_list.begin(); it != gene_list.end(); ++it)
   {
-    cFeatureLocation& region = *it;
+    const cGeneInterval& region = *it;
+    const bool overlaps_pos_1 = (pos_1 >= region.start_1) && (pos_1 <= region.end_1);
+    const bool overlaps_pos_2 = (pos_2 >= region.start_1) && (pos_2 <= region.end_1);
     
-    if (region.get_end_1() < pos_1) {
-      if (pos_1 - region.get_end_1() < min_distance_to_prev) {
-        min_distance_to_prev = pos_1 - region.get_end_1();
-        prev_gene = &region;
+    if (region.end_1 < pos_1) {
+      if (pos_1 - region.end_1 < min_distance_to_prev) {
+        min_distance_to_prev = pos_1 - region.end_1;
+        prev_gene = region.location;
       }
     }
     
-    if (  ( region.distance_to_position(pos_1) == 0 )
-       && ( region.distance_to_position(pos_2) == 0 ) )
+    if ( overlaps_pos_1 && overlaps_pos_2 )
     {
-      within_genes.push_back(&region);
+      within_genes.push_back(region.location);
     }
-    else if ( region.distance_to_position(pos_1) == 0 )
+    else if ( overlaps_pos_1 )
     {
-      inside_left_genes.push_back(&region);
+      inside_left_genes.push_back(region.location);
     }
-    else if ( region.distance_to_position(pos_2) == 0 )
+    else if ( overlaps_pos_2 )
     {
-      inside_right_genes.push_back(&region);
+      inside_right_genes.push_back(region.location);
     }
-    else if ( (region.get_start_1() >= pos_1) && (region.get_end_1() <= pos_2) )
+    else if ( (region.start_1 >= pos_1) && (region.end_1 <= pos_2) )
     {
-      between_genes.push_back(&region);
+      between_genes.push_back(region.location);
     }
     
-    if (region.get_start_1() > pos_2) {
-      if (region.get_start_1() - pos_2 < min_distance_to_next) {
-        min_distance_to_next = region.get_start_1() - pos_2;
-        next_gene = &region;
+    if (region.start_1 > pos_2) {
+      if (region.start_1 - pos_2 < min_distance_to_next) {
+        min_distance_to_next = region.start_1 - pos_2;
+        next_gene = region.location;
       }
     }
   }
@@ -3547,13 +3567,14 @@ map<string,uint16_t> cReferenceSequences::codon_to_aa_index = make_map<string,ui
 
 char cReferenceSequences::translate_codon(string seq, uint32_t translation_table, uint32_t codon_number_1, const string& gene)
 {  
-  ASSERT(seq.size()==3, "Attempt to translate codon without three bases" + (gene.size()>0 ? " in gene " + gene :"") + ".");
-  ASSERT(translation_table <= cReferenceSequences::translation_tables.size(), "Unknown translation table #" + to_string(translation_table) + " requested." + (gene.size()>0 ? " for gene " + gene :"") + ".");
+  // Not ASSERT: it puts together its message even when the check passes, and this is called for every codon
+  if (!(seq.size()==3)) ERROR("Attempt to translate codon without three bases" + (gene.size()>0 ? " in gene " + gene :"") + ".");
+  if (!(translation_table <= cReferenceSequences::translation_tables.size())) ERROR("Unknown translation table #" + to_string(translation_table) + " requested." + (gene.size()>0 ? " for gene " + gene :"") + ".");
   const string& tt = (codon_number_1 == 1) 
     ? cReferenceSequences::initiation_codon_translation_tables[translation_table]
     : cReferenceSequences::translation_tables[translation_table]
   ;
-  ASSERT(tt.size() == 64, "Provided translation table #" + to_string(translation_table) + " does not have 64 codons" + (gene.size()>0 ? " for gene " + gene :"") + ".");
+  if (!(tt.size() == 64)) ERROR("Provided translation table #" + to_string(translation_table) + " does not have 64 codons" + (gene.size()>0 ? " for gene " + gene :"") + ".");
   
   return (cReferenceSequences::codon_to_aa_index.count(seq) == 0) 
     ? '?' 
@@ -3562,8 +3583,8 @@ char cReferenceSequences::translate_codon(string seq, uint32_t translation_table
   
 char cReferenceSequences::translate_codon(string seq, string translation_table, string translation_table_1, uint32_t codon_number_1, const string& gene)
 {  
-  ASSERT(seq.size()==3, "Attempt to translate codon without three bases" + (gene.size()>0 ? " in gene " + gene :"") + ".");
-  ASSERT(translation_table.size()==64, "Provided translation table #" + to_string(translation_table) + " does not have 64 codons" + (gene.size()>0 ? " for gene " + gene :"") + ".");
+  if (!(seq.size()==3)) ERROR("Attempt to translate codon without three bases" + (gene.size()>0 ? " in gene " + gene :"") + ".");
+  if (!(translation_table.size()==64)) ERROR("Provided translation table #" + to_string(translation_table) + " does not have 64 codons" + (gene.size()>0 ? " for gene " + gene :"") + ".");
   const string& tt = (codon_number_1 == 1) ? translation_table_1 : translation_table;
   
   return (cReferenceSequences::codon_to_aa_index.count(seq) == 0) 
@@ -4022,7 +4043,7 @@ void cReferenceSequences::annotate_1_mutation_in_genes(cDiffEntry& mut, vector<c
     mut["locus_tags_overlapping"] = join(locus_tags_overlapping_list, ",");
 }
   
-void cReferenceSequences::annotate_1_mutation(cDiffEntry& mut, uint32_t start, uint32_t end, bool repeat_override, bool ignore_pseudogenes, double inactivating_overlap_fraction, int32_t inactivating_size_cutoff, int32_t promoter_distance)
+void cReferenceSequences::annotate_1_mutation(cDiffEntry& mut, uint32_t start, uint32_t end, bool repeat_override, bool ignore_pseudogenes, double inactivating_overlap_fraction, int32_t inactivating_size_cutoff, int32_t promoter_distance, const vector<cGeneInterval>* genes)
 {
   
   // Initialize everything, even though we don't always use it.
@@ -4093,7 +4114,7 @@ void cReferenceSequences::annotate_1_mutation(cDiffEntry& mut, uint32_t start, u
   }
 
   if (repeat_ptr == NULL)
-    find_nearby_genes(gene_list_ref, start, end, within_gene_locs, between_gene_locs, inside_left_gene_locs, inside_right_gene_locs, prev_gene_loc, next_gene_loc);
+    find_nearby_genes(genes ? *genes : gene_intervals(gene_list_ref), start, end, within_gene_locs, between_gene_locs, inside_left_gene_locs, inside_right_gene_locs, prev_gene_loc, next_gene_loc);
 
   // --------------  Begin intergenic mutation
   if (within_gene_locs.size() + between_gene_locs.size() + inside_left_gene_locs.size() + inside_right_gene_locs.size() == 0)
@@ -4418,6 +4439,11 @@ void cReferenceSequences::annotate_mutations(cGenomeDiff& gd, bool only_muts, bo
   
   map<string, list<cDiffEntry*> > snp_muts;
 
+  // Every entry is compared to all of the genes on its sequence
+  map<string, vector<cGeneInterval> > genes_by_seq_id;
+  for (vector<cAnnotatedSequence>::iterator it_as = this->begin(); it_as != this->end(); it_as++)
+    genes_by_seq_id[it_as->m_seq_id] = gene_intervals(it_as->m_gene_locations);
+
   for (diff_entry_list_t::iterator it=muts.begin(); it!=muts.end(); it++)
   {
     cDiffEntry& mut= **it;
@@ -4428,7 +4454,7 @@ void cReferenceSequences::annotate_mutations(cGenomeDiff& gd, bool only_muts, bo
     switch (mut._type)
     {
       case SNP:{
-        annotate_1_mutation(mut, mut.get_reference_coordinate_start().get_position(), mut.get_reference_coordinate_end().get_position(), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
+        annotate_1_mutation(mut, mut.get_reference_coordinate_start().get_position(), mut.get_reference_coordinate_end().get_position(), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance, &genes_by_seq_id[mut[SEQ_ID]]);
       } break;
         
       case SUB:
@@ -4439,7 +4465,7 @@ void cReferenceSequences::annotate_mutations(cGenomeDiff& gd, bool only_muts, bo
       case MOB:
       case AMP:
       case INV: {
-        annotate_1_mutation(mut, mut.get_reference_coordinate_start().get_position(), mut.get_reference_coordinate_end().get_position(), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
+        annotate_1_mutation(mut, mut.get_reference_coordinate_start().get_position(), mut.get_reference_coordinate_end().get_position(), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance, &genes_by_seq_id[mut[SEQ_ID]]);
       } break;
         
       case JC:
@@ -4447,7 +4473,7 @@ void cReferenceSequences::annotate_mutations(cGenomeDiff& gd, bool only_muts, bo
       case PD:{
         cDiffEntry side_1;
         side_1[SEQ_ID] = mut["side_1_seq_id"];
-        annotate_1_mutation(side_1, from_string<int32_t>(mut["side_1_position"]), from_string<int32_t>(mut["side_1_position"]), true, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
+        annotate_1_mutation(side_1, from_string<int32_t>(mut["side_1_position"]), from_string<int32_t>(mut["side_1_position"]), true, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance, &genes_by_seq_id[side_1[SEQ_ID]]);
         //copy over entries with prefix
         for(diff_entry_map_t::iterator it=side_1.begin(); it!=side_1.end(); it++)
         {
@@ -4456,7 +4482,7 @@ void cReferenceSequences::annotate_mutations(cGenomeDiff& gd, bool only_muts, bo
         
         cDiffEntry side_2;
         side_2[SEQ_ID] = mut["side_2_seq_id"];
-        annotate_1_mutation(side_2, from_string<int32_t>(mut["side_2_position"]), from_string<int32_t>(mut["side_2_position"]), true, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
+        annotate_1_mutation(side_2, from_string<int32_t>(mut["side_2_position"]), from_string<int32_t>(mut["side_2_position"]), true, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance, &genes_by_seq_id[side_2[SEQ_ID]]);
         //copy over entries with prefix
         for(diff_entry_map_t::iterator it=side_2.begin(); it!=side_2.end(); it++)
         {
@@ -4466,15 +4492,15 @@ void cReferenceSequences::annotate_mutations(cGenomeDiff& gd, bool only_muts, bo
       } break;
         
       case RA:{
-        annotate_1_mutation(mut, from_string<int32_t>(mut["position"]), from_string<int32_t>(mut["position"]), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
+        annotate_1_mutation(mut, from_string<int32_t>(mut["position"]), from_string<int32_t>(mut["position"]), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance, &genes_by_seq_id[mut[SEQ_ID]]);
       } break;
         
       case MC:{
-        annotate_1_mutation(mut, from_string<int32_t>(mut["start"]), from_string<int32_t>(mut["end"]), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
+        annotate_1_mutation(mut, from_string<int32_t>(mut["start"]), from_string<int32_t>(mut["end"]), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance, &genes_by_seq_id[mut[SEQ_ID]]);
       } break;
         
       case CN:{
-        annotate_1_mutation(mut, from_string<int32_t>(mut["start"]), from_string<int32_t>(mut["end"]), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
+        annotate_1_mutation(mut, from_string<int32_t>(mut["start"]), from_string<int32_t>(mut["end"]), false, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance, &genes_by_seq_id[mut[SEQ_ID]]);
       } break;
 
       case SC:
@@ -4482,7 +4508,7 @@ void cReferenceSequences::annotate_mutations(cGenomeDiff& gd, bool only_muts, bo
         // Annotate the single soft-clipping / missing-pair position like a JC side
         // (repeat_override=true) so that gene/product/annotation fields are populated for the
         // evidence item.
-        annotate_1_mutation(mut, from_string<int32_t>(mut[POSITION]), from_string<int32_t>(mut[POSITION]), true, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance);
+        annotate_1_mutation(mut, from_string<int32_t>(mut[POSITION]), from_string<int32_t>(mut[POSITION]), true, ignore_pseudogenes, inactivating_overlap_fraction, inactivating_size_cutoff, promoter_distance, &genes_by_seq_id[mut[SEQ_ID]]);
       } break;
 
       default:{

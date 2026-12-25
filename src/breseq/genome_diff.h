@@ -204,9 +204,9 @@ public:
   diff_entry_list_t filter_used_as_evidence(const diff_entry_list_t& list) const;
   
   //! Helper function for returning subsets below
-  bool mutation_in_entry_of_type(cDiffEntry mut, const gd_entry_type type);
-  bool mutation_deleted(cDiffEntry mut) { return mutation_in_entry_of_type(mut, DEL); }
-  bool mutation_unknown_or_missing_coverage(cDiffEntry mut) { return (mutation_in_entry_of_type(mut, UN) || mutation_in_entry_of_type(mut, MC)); }
+  bool mutation_in_entry_of_type(const cDiffEntry& mut, const gd_entry_type type);
+  bool mutation_deleted(const cDiffEntry& mut) { return mutation_in_entry_of_type(mut, DEL); }
+  bool mutation_unknown_or_missing_coverage(const cDiffEntry& mut) { return (mutation_in_entry_of_type(mut, UN) || mutation_in_entry_of_type(mut, MC)); }
 
   //! Removes all annotation and other information, leaving only specs
   void strip_to_spec(); // strips all items
@@ -236,7 +236,11 @@ public:
   static bool diff_entry_ptr_sort_apply_order(const diff_entry_ptr_t& a, const diff_entry_ptr_t& b);
   
   // Normal sort. Used for printing, merging, and compare.
-  void sort() { _entry_list.sort(diff_entry_ptr_sort); }
+  // Most calls are on a list that is already in order, which one pass can tell.
+  void sort() {
+    if (!std::is_sorted(_entry_list.begin(), _entry_list.end(), diff_entry_ptr_sort))
+      _entry_list.sort(diff_entry_ptr_sort);
+  }
 
   // Sort -- taking into account 'before' and 'within' tags
   void sort_apply_order();

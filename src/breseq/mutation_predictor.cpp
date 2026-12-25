@@ -8022,6 +8022,7 @@ namespace breseq {
         cGeneFeature gene(f);
         total_orfs++;
         
+        const string locus_tag = gene.get_locus_tag();
         string gene_nt_sequence = gene.get_nucleotide_sequence(seq);
         
         // The position within a codon... indexed to start at 0.
@@ -8096,7 +8097,7 @@ namespace breseq {
             
             // The adjustment to codon number is so that we don't count
             // the first codon of an indeterminate start as a start codon!
-            char original_amino_acid = cReferenceSequences::translate_codon(this_codon, gene.translation_table, ( gene.start_is_indeterminate() && (on_codon_number_1 == 1) ) ? 2 : on_codon_number_1, gene.get_locus_tag());
+            char original_amino_acid = cReferenceSequences::translate_codon(this_codon, gene.translation_table, ( gene.start_is_indeterminate() && (on_codon_number_1 == 1) ) ? 2 : on_codon_number_1, locus_tag);
             
             for (int32_t test_codon_index=0; test_codon_index<3; test_codon_index++) {
               
@@ -8104,7 +8105,8 @@ namespace breseq {
               if (this_codon_locations_0[test_codon_index] != numeric_limits<int32_t>::max()) {
               
                 // Check range to avoid problems writing to random memory
-                ASSERT( (this_codon_locations_0[test_codon_index] >= 0) && (this_codon_locations_0[test_codon_index] < static_cast<int32_t>(seq.get_sequence_length())), "Position within gene is out of range: " + gene.get_locus_tag() );
+                if ( (this_codon_locations_0[test_codon_index] < 0) || (this_codon_locations_0[test_codon_index] >= static_cast<int32_t>(seq.get_sequence_length())) )
+                  ERROR("Position within gene is out of range: " + locus_tag);
                 
                 for (size_t b=0; b<BaseSubstitutionEffects::base_char_list.size(); b++) {
                   
@@ -8118,7 +8120,7 @@ namespace breseq {
                   string test_codon = this_codon;
                   test_codon[test_codon_index] = mut_base;
                   
-                  char mut_amino_acid = cReferenceSequences::translate_codon(test_codon, gene.translation_table, ( gene.start_is_indeterminate() && (on_codon_number_1 == 1) ) ? 2 : on_codon_number_1, gene.get_locus_tag());
+                  char mut_amino_acid = cReferenceSequences::translate_codon(test_codon, gene.translation_table, ( gene.start_is_indeterminate() && (on_codon_number_1 == 1) ) ? 2 : on_codon_number_1, locus_tag);
                   
                   // We are testing whether we defined this to avoid going out of position due to
                   // indeterminate coordinates
@@ -8185,10 +8187,21 @@ namespace breseq {
   {
     vector<string> seq_ids = ref_seq_info.seq_ids();
     for (vector<string>::iterator seq_id_it = seq_ids.begin(); seq_id_it != seq_ids.end(); ++seq_id_it) {
-      for (uint32_t i=1; i <= ref_seq_info[*seq_id_it].get_sequence_length(); i++) {
-        //cout << *seq_id_it << " " << i << endl;
-        change_position_1_possible_totals(ref_seq_info, bse, *seq_id_it, i, +1);
+      const cAnnotatedSequence& seq = ref_seq_info[*seq_id_it];
+      const SequenceBaseSubstitutionEffects& seq_bse = bse.m_bse[*seq_id_it];
+      
+      // What a position adds depends only on its base and the effects of its four substitutions, of
+      // which there are few combinations. Count the positions with each one and add them together.
+      map<string, pair<uint32_t,int32_t> > positions; // base and effects => (first position, count)
+      string key(5, ' ');
+      for (uint32_t i=1; i <= seq.get_sequence_length(); i++) {
+        key[0] = seq.get_sequence_1(i);
+        for (size_t b=0; b<4; b++) key[b+1] = static_cast<char>(seq_bse[(i-1)*4+b]);
+        pair<uint32_t,int32_t>& these = positions[key];
+        if (these.second++ == 0) these.first = i;
       }
+      for (map<string, pair<uint32_t,int32_t> >::iterator it = positions.begin(); it != positions.end(); ++it)
+        change_position_1_possible_totals(ref_seq_info, bse, *seq_id_it, it->second.first, it->second.second);
     }
   }
    

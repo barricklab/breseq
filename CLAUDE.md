@@ -1006,6 +1006,18 @@ bowtie2 and CNery are now the two largest stages and neither is breseq's own cod
 - DP, MP and PD already hide behind CNery, so parallelizing them gains nothing; after the evidence
   stage the critical path is CNery, then Output.
 
+**gdtools** (December 2026). What made subcommands slow was mostly work repeated per mutation, not
+sorting or annotation. When adding to this code:
+- **Looking things up in a loop:** `find_by_id()`, `in_evidence_list()` and `remove()` each go through
+  the whole list. For many ids use `index_by_id()`, to erase many entries use `remove_entries_if()`,
+  and to test many mutations against DEL/UN/MC use `cContainingIntervals` (all in `genome_diff.cpp`).
+- **`ASSERT` builds its message even when the check passes.** In a loop, test first and call
+  `ERROR`. The macro was left as it is because some messages use `operator[]`, which adds a field.
+- **`cAnnotatedSequence::replace_sequence_1` rebuilds the feature lists only if a feature changed.**
+  A new branch there that edits a feature must set `features_changed`.
+- **Checking a change:** compare old and new binaries byte for byte on real files, not only the
+  goldens. APPLY over a set of curated clones covers AMP, INV, CON, `within` and `before` together.
+
 **Not done, in rough order of promise:**
 1. Collapse duplicate or near-identical junction candidates before re-alignment (changes results;
    the re-alignment and resolve stages scale with the candidate count).

@@ -696,8 +696,9 @@ namespace breseq {
     //////////////////////////////////////////////////////////////////
     // First we sort according to output order
     
-    cDiffEntry::sort_fields_item a_sort_fields = diff_entry_sort_fields[a_type];
-    cDiffEntry::sort_fields_item b_sort_fields = diff_entry_sort_fields[b_type];
+    // Sorting calls this very often: look things up without copying them
+    const cDiffEntry::sort_fields_item& a_sort_fields = diff_entry_sort_fields[a_type];
+    const cDiffEntry::sort_fields_item& b_sort_fields = diff_entry_sort_fields[b_type];
     
     if (a_sort_fields._f1 < b_sort_fields._f1) {
       return -1;
@@ -705,8 +706,8 @@ namespace breseq {
       return +1;
     }
     
-    string a_sort_field_2 = a.find(a_sort_fields._f2)->second;
-    string b_sort_field_2 = b.find(b_sort_fields._f2)->second;
+    const string& a_sort_field_2 = a.find(a_sort_fields._f2)->second;
+    const string& b_sort_field_2 = b.find(b_sort_fields._f2)->second;
     
     if (a_sort_field_2 < b_sort_field_2) {
       return -1;
@@ -737,19 +738,20 @@ namespace breseq {
     // Then we sort for all fields defined in the line specification
     
     // Get full line spec
-    vector<diff_entry_key_t> specs = extended_line_specification.count(a_type)
-    ? extended_line_specification.find(a_type)->second : line_specification.find(a_type)->second;
+    map<gd_entry_type, vector<string> >::const_iterator specs_it = extended_line_specification.find(a_type);
+    if (specs_it == extended_line_specification.end()) specs_it = line_specification.find(a_type);
+    const vector<diff_entry_key_t>& specs = specs_it->second;
     
     // always add these for uniqueness testing
-    specs.push_back("phylogeny_id");
-    specs.push_back("unique");
-    specs.push_back("population_id");
+    static const vector<diff_entry_key_t> uniqueness_specs = make_vector<diff_entry_key_t>("phylogeny_id")("unique")("population_id");
     
-    for(vector<diff_entry_key_t>::const_iterator it = specs.begin(); it != specs.end(); it++) {
-      const diff_entry_key_t& spec(*it);
+    for(size_t i = 0; i < specs.size() + uniqueness_specs.size(); i++) {
+      const diff_entry_key_t& spec = (i < specs.size()) ? specs[i] : uniqueness_specs[i - specs.size()];
       
-      bool a_exists = a.entry_exists(spec);
-      bool b_exists = b.entry_exists(spec);
+      const cDiffEntry::const_iterator a_it = a.find(spec);
+      const cDiffEntry::const_iterator b_it = b.find(spec);
+      const bool a_exists = (a_it != a.end());
+      const bool b_exists = (b_it != b.end());
       
       // look for other breaks
       if (!a_exists && !b_exists) continue;
@@ -759,11 +761,13 @@ namespace breseq {
       // Perform the proper type of comparison
       // Default is a string if not provided...
       
-      if (!diff_entry_field_variable_types.count(spec) ||
-          (diff_entry_field_variable_types[spec] == kDiffEntryFieldVariableType_BaseSequence) ) {
+      const map<string, diff_entry_field_variable_t>::const_iterator type_it = diff_entry_field_variable_types.find(spec);
+      
+      if ( (type_it == diff_entry_field_variable_types.end()) ||
+           (type_it->second == kDiffEntryFieldVariableType_BaseSequence) ) {
         
-        const string& a_val = a.find(spec)->second;
-        const string& b_val = b.find(spec)->second;
+        const string& a_val = a_it->second;
+        const string& b_val = b_it->second;
         
         if (a_val < b_val)
           return -1;
@@ -772,11 +776,11 @@ namespace breseq {
         
       } else {
         
-        switch(diff_entry_field_variable_types[spec]) {
+        switch(type_it->second) {
           case kDiffEntryFieldVariableType_PositiveInteger:
           {
-            uint32_t a_val = from_string<uint32_t>(a.find(spec)->second);
-            uint32_t b_val = from_string<uint32_t>(b.find(spec)->second);
+            uint32_t a_val = from_string<uint32_t>(a_it->second);
+            uint32_t b_val = from_string<uint32_t>(b_it->second);
             
             if (a_val < b_val)
               return -1;
@@ -787,8 +791,8 @@ namespace breseq {
             
           case kDiffEntryFieldVariableType_PositiveInteger_ReverseSort:
           {
-            uint32_t a_val = from_string<uint32_t>(a.find(spec)->second);
-            uint32_t b_val = from_string<uint32_t>(b.find(spec)->second);
+            uint32_t a_val = from_string<uint32_t>(a_it->second);
+            uint32_t b_val = from_string<uint32_t>(b_it->second);
             
             if (a_val < b_val)
               return +1;
@@ -801,8 +805,8 @@ namespace breseq {
           case kDiffEntryFieldVariableType_NonNegativeInteger:
           case kDiffEntryFieldVariableType_Strand:
           {
-            int32_t a_val = from_string<int32_t>(a.find(spec)->second);
-            int32_t b_val = from_string<int32_t>(b.find(spec)->second);
+            int32_t a_val = from_string<int32_t>(a_it->second);
+            int32_t b_val = from_string<int32_t>(b_it->second);
             
             if (a_val < b_val)
               return -1;
