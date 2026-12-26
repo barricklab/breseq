@@ -5706,34 +5706,54 @@ void cGenomeDiff::read_vcf(const string &file_name, cReferenceSequences* ref_seq
       ERROR("Can't classify VCF line (unsupported multi-allelic or complex variant): " + line);
       continue;
     }
-    if (rseq.size() > aseq.size()) {
+    // An allele that is not bases: <DEL> and other symbols, breakends, '*', and '.' for no variant
+    const string ref = to_upper(rseq), alt = to_upper(aseq);
+    if (ref.empty() || alt.empty()
+        || (ref.find_first_not_of("ABCDGHKMNRSTVWY") != string::npos)
+        || (alt.find_first_not_of("ABCDGHKMNRSTVWY") != string::npos)) {
+      WARN("Can't classify VCF line (REF and ALT must be bases). It will be skipped: " + line);
+      continue;
+    }
+    if (ref == alt) {
+      WARN("VCF line does not change the reference sequence. It will be skipped: " + line);
+      continue;
+    }
+
+    // The bases that the alleles share at their start and end. An INS or DEL has at least one, because
+    // neither allele can be empty in VCF. It is the base before the change, or the base after it at the
+    // start of a sequence: when all of the shorter allele is at the end of the other, it is taken there.
+    const size_t shared = min(ref.size(), alt.size());
+    size_t front = 0;
+    while ((front < shared) && (ref[front] == alt[front])) front++;
+    size_t back = 0;
+    while ((back < shared) && (ref[ref.size() - 1 - back] == alt[alt.size() - 1 - back])) back++;
+    if ((back == shared) && (front < shared)) front = 0;
+    else back = min(back, shared - front);
+
+    const int32_t vcf_position = from_string<int32_t>(tokens[POS]);
+    de[SEQ_ID] = tokens[CHROM];
+    if ((front + back == shared) && (ref.size() > alt.size())) {
       de._type = DEL;
-      de[SEQ_ID]   = tokens[CHROM];
-      // The anchor is the base before what is deleted, or the base after it at the start of a sequence
-      const bool anchor_after = !rseq.starts_with(aseq) && rseq.ends_with(aseq);
-      de[POSITION] = to_string(from_string<uint32_t>(tokens[POS]) + (anchor_after ? 0 : aseq.size()));
-      de[SIZE]     = to_string(rseq.size() - aseq.size());
+      de[POSITION] = to_string<int32_t>(vcf_position + static_cast<int32_t>(front));
+      de[SIZE]     = to_string(ref.size() - alt.size());
     }
-    else if (rseq.size() < aseq.size()) {
+    else if ((front + back == shared) && (ref.size() < alt.size())) {
       de._type = INS;
-      de[SEQ_ID]   = tokens[CHROM];
-      if (!aseq.starts_with(rseq) && aseq.ends_with(rseq)) {
-        de[POSITION] = to_string(from_string<int32_t>(tokens[POS]) - 1);
-        de[NEW_SEQ]  = aseq.substr(0, aseq.size() - rseq.size());
-      } else {
-        de[POSITION] = to_string(from_string<uint32_t>(tokens[POS]) + rseq.size() - 1);
-        de[NEW_SEQ]  = cString(aseq).remove_starting(rseq);
-      }
+      de[POSITION] = to_string<int32_t>(vcf_position + static_cast<int32_t>(front) - 1);
+      de[NEW_SEQ]  = aseq.substr(front, alt.size() - ref.size());
     }
-    else if (rseq.size() == 1) {
+    else if ((ref.size() == 1) && (alt.size() == 1)) {
       de._type = SNP;
-      de[SEQ_ID]   = tokens[CHROM];
       de[POSITION] = tokens[POS];
       de[NEW_SEQ]  = aseq;
     }
     else {
-      WARN("Can't classify line: " + line);
-      continue;
+      // Kept as it is on the line, shared bases included, so that a SUB written to VCF comes back the
+      // same. NORMALIZE trims it.
+      de._type = SUB;
+      de[POSITION] = tokens[POS];
+      de[SIZE]     = to_string(ref.size());
+      de[NEW_SEQ]  = aseq;
     }
     
     const vector<string> &info_tokens = split(tokens[INFO], ";");
