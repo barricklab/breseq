@@ -312,6 +312,10 @@ public:
 
   void filter_to_within_region(cReferenceSequences& ref_seq_info, const string& region);
   
+  //! Remove the bases that SUB mutations replace with themselves, which can make them SNP, INS or DEL.
+  //! For NORMALIZE, which does it before looking for donors so that those describe what is left.
+  void trim_substitutions(cReferenceSequences &ref_seq);
+
   //! Shift mutations to preferred descriptions
   void normalize_mutations(cReferenceSequences &ref_seq, Settings& settings, bool verbose = false);
   
@@ -345,7 +349,9 @@ public:
   //!---- Format Conversion Functions: Member ---- !//
 
   // ! VCF files
-  void read_vcf(const string& filename);
+  //! ref_seq_info is only needed to put back mutations that the VCF says were kept somewhere other
+  //! than where it writes them (INFO NO_NORMALIZE)
+  void read_vcf(const string& filename, cReferenceSequences* ref_seq_info = NULL);
   // With sample_names (gdtools COMPARE), each sample gets a GT:AF column from its frequency_<sample> field
   void write_vcf(const string& filename, cReferenceSequences& ref_seq_info, const vector<string>& sample_names = vector<string>());
 

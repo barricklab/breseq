@@ -1,0 +1,12 @@
+#=GENOME_DIFF	1.0
+INS	1	.	REL606-5	472	T	frequency=0.2
+INS	2	.	REL606-5	472	TT	frequency=0.3
+DEL	3	.	REL606-5	5567	1	frequency=0.2
+SNP	4	.	REL606-5	5571	G	frequency=0.3
+INS	5	.	REL606-5	8495	T	frequency=0.2
+INS	6	.	REL606-5	8497	T	frequency=0.3
+DEL	7	.	REL606-5	8858	2	frequency=0.2
+DEL	8	.	REL606-5	8859	3	frequency=0.3
+INS	9	.	REL606-5	1000	TG	frequency=0.2
+AMP	10	.	REL606-5	12000	100	2	frequency=0.2
+SNP	11	.	REL606-5	12050	A	frequency=0.3

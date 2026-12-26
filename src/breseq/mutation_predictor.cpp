@@ -3411,16 +3411,106 @@ namespace breseq {
   // not careful about looking at the next mutation in the list. The best annotation is a SUB
   // like this: CCAA(AA=>T)GT
   
-  // * 2018-08-01
-  // There are a lot of times in polymorphism mode where this can go awry if we shift mutations
-  // (The nsAA phage samples break the code when there are lots of insertions and also substitutions
-  // in the same homopolymer repeat, for example. The same base can be both deleted and substituted!)
-  // The only safe way to deal with this will be local re-alignment. For now removing shifts in
-  // polymorphism mode. We *do* still annotate them as being in repeats.
+  // * Polymorphic mutations
+  // Two of these at one place may be alternatives in different genomes instead of changes to the
+  // same one, so they can overlap (one base both deleted and substituted) and an insertion must
+  // not be renumbered to come after another. They follow stricter rules, in polymorphism mode and
+  // for any mutation with a frequency that is not 0 or 1:
+  //   - INS written at the same position are alternative alleles. Each is shifted on its own.
+  //   - Any other mutation is a barrier that a shift stops before reaching.
+  //   - One that overlapped another mutation as it was written is not shifted.
+  //
+  // * Insertions split across several entries (insert_position > 1) have an order that only means
+  // something where they are, so none of the pieces is shifted.
   
+  namespace {
+
+    // Where a mutation was written, before anything was shifted
+    struct cWrittenPlace {
+      bool overlaps;     // shares bases with another mutation that is not an alternative INS
+      bool split_piece;  // one of several entries for one insertion
+      cWrittenPlace() : overlaps(false), split_piece(false) {}
+    };
+
+    bool alternative_insertions(const cDiffEntry& a, const cDiffEntry& b)
+    {
+      return (a._type == INS) && (b._type == INS) && (a.get(SEQ_ID) == b.get(SEQ_ID)) && (a.get(POSITION) == b.get(POSITION));
+    }
+
+    // [muts] must be sorted. Entries that are 'within' another are not at reference coordinates.
+    map<const cDiffEntry*, cWrittenPlace> find_written_places(const diff_entry_list_t& muts)
+    {
+      map<const cDiffEntry*, cWrittenPlace> places;
+      set<pair<string, string> > split_sites;
+      vector<const cDiffEntry*> placed;
+      for (diff_entry_list_t::const_iterator it = muts.begin(); it != muts.end(); it++) {
+        const cDiffEntry& mut = **it;
+        if (mut.entry_exists("within")) continue;
+        placed.push_back(&mut);
+        if ((mut._type == INS) && mut.entry_exists(INSERT_POSITION) && (from_string<int32_t>(mut.get(INSERT_POSITION)) > 1))
+          split_sites.insert(make_pair(mut.get(SEQ_ID), mut.get(POSITION)));
+      }
+
+      // The entry reaching furthest right so far, and the furthest among those written before the
+      // current group of alternative insertions
+      const cDiffEntry* furthest(NULL);
+      const cDiffEntry* furthest_before_group(NULL);
+      for (size_t i = 0; i < placed.size(); i++) {
+        const cDiffEntry& mut = *placed[i];
+        cWrittenPlace& place = places[&mut];
+        place.split_piece = (mut._type == INS) && split_sites.count(make_pair(mut.get(SEQ_ID), mut.get(POSITION)));
+
+        if (furthest && (furthest->get(SEQ_ID) != mut.get(SEQ_ID))) furthest = NULL;
+        if ((i == 0) || !alternative_insertions(*placed[i-1], mut)) furthest_before_group = furthest;
+
+        if (furthest_before_group && (furthest_before_group->get_reference_coordinate_end() >= mut.get_reference_coordinate_start()))
+          place.overlaps = true;
+
+        const cReferenceCoordinate end = mut.get_reference_coordinate_end();
+        for (size_t j = i + 1; j < placed.size(); j++) {
+          if (alternative_insertions(mut, *placed[j])) continue;
+          if (placed[j]->get(SEQ_ID) == mut.get(SEQ_ID)) place.overlaps = place.overlaps || (placed[j]->get_reference_coordinate_start() <= end);
+          break;
+        }
+
+        if (!furthest || (end >= furthest->get_reference_coordinate_end())) furthest = &mut;
+      }
+      return places;
+    }
+
+    // Moves an INS or DEL right, one base at a time, to its last equivalent position before
+    // [barrier] (NULL when there is none).
+    void shift_right_before(cAnnotatedSequence& ref_seq, cDiffEntry& mut, const cReferenceCoordinate* barrier)
+    {
+      const int32_t length = static_cast<int32_t>(ref_seq.get_sequence_length());
+      const int32_t original_position = from_string<int32_t>(mut[POSITION]);
+      int32_t position = original_position;
+
+      if (mut._type == INS) {
+        string new_seq = mut[NEW_SEQ];
+        size_t turn = 0;
+        while ((position + 1 <= length) && (ref_seq.get_sequence_1(position + 1) == new_seq[turn])
+               && (!barrier || (position + 1 < barrier->get_position()))) {
+          position++;
+          turn = (turn + 1) % new_seq.size();
+        }
+        mut[NEW_SEQ] = new_seq.substr(turn) + new_seq.substr(0, turn);
+      } else {
+        const int32_t size = from_string<int32_t>(mut[SIZE]);
+        while ((position + size <= length) && (ref_seq.get_sequence_1(position) == ref_seq.get_sequence_1(position + size))
+               && (!barrier || (cReferenceCoordinate(position + size) < *barrier)))
+          position++;
+      }
+
+      if (position != original_position) {
+        mut["_original_aligned_position"] = mut[POSITION]; // Save the original position for marking in alignments
+        mut[POSITION] = to_string<int32_t>(position);
+      }
+    }
+  }
+
   void MutationPredictor::normalize_and_annotate_tandem_repeat_mutations(Settings& settings, Summary& summary, cGenomeDiff& gd)
   { 
-    (void)settings;
     (void) summary;
 
     // Sort to absolutely guarantee reproducibility
@@ -3438,6 +3528,16 @@ namespace breseq {
     // We iterate in reverse order, because our normalize functions are moving
     // mutations to the HIGHEST coordinates possible when they are in tandem repeats.
     const cDiffEntry* last_mut(NULL);
+
+    const map<const cDiffEntry*, cWrittenPlace> written_places = find_written_places(test_muts);
+
+    // For polymorphic mutations: the lowest start of any mutation already processed on this
+    // sequence, leaving out the current group of alternative insertions, which is added to it
+    // once we are past them.
+    string barrier_seq_id;
+    string group_position;   // position the current group of INS was written at, empty if none
+    bool has_barrier(false), has_group_barrier(false);
+    cReferenceCoordinate barrier(0), group_barrier(0);
     
     for(diff_entry_list_t::reverse_iterator it = test_muts.rbegin(); it != test_muts.rend(); it++) {
       
@@ -3457,6 +3557,27 @@ namespace breseq {
       // it is within is itself in this list and provides the real barrier at its real coordinates.
       if (mut.entry_exists("within")) continue;
 
+      const cWrittenPlace& written = written_places.at(&mut);
+      // An AMP that was converted to an INS has to pass whatever is inside the block it amplifies
+      const bool polymorphic = (settings.polymorphism_prediction || mut.is_polymorphism()) && !mut.entry_exists("_was_AMP");
+
+      if (mut[SEQ_ID] != barrier_seq_id) {
+        barrier_seq_id = mut[SEQ_ID];
+        has_barrier = has_group_barrier = false;
+        group_position = "";
+      }
+      {
+        const string this_group_position = (mut._type == INS) ? mut[POSITION] : "";
+        if (this_group_position.empty() || (this_group_position != group_position)) {
+          if (has_group_barrier && (!has_barrier || (group_barrier < barrier))) {
+            barrier = group_barrier;
+            has_barrier = true;
+          }
+          has_group_barrier = false;
+          group_position = this_group_position;
+        }
+      }
+
       if (mut.entry_exists("no_normalize")) goto next_mutation;
 
       if (mut._type == INS) {
@@ -3475,8 +3596,18 @@ namespace breseq {
         // Note shift to +1 to get to where the first unit of a repeat would be for INS
         uint32_t original_num_repeat_units = find_original_num_repeat_units(ref_seq_info[mut["seq_id"]], position+1, repeat_unit_sequence);
         
-        // Begin consensus mode shifting of coordinates ---->
-        if (!settings.polymorphism_prediction) {
+        if (written.split_piece) {
+          // stays where it is
+        } else if (polymorphic) {
+          if (!written.overlaps) {
+            shift_right_before(ref_seq_info[mut["seq_id"]], mut, has_barrier ? &barrier : NULL);
+            position = from_string<int32_t>(mut["position"]);
+            mutation_sequence = mut["new_seq"];
+            find_repeat_unit(mutation_sequence, repeat_unit_size, repeat_unit_sequence);
+            num_repeat_units = size / repeat_unit_size;
+            original_num_repeat_units = find_original_num_repeat_units(ref_seq_info[mut["seq_id"]], position+1, repeat_unit_sequence);
+          }
+        } else { // Begin shifting of consensus mutations ---->
           normalizeINSposition(ref_seq_info[mut["seq_id"]], mut, repeat_unit_sequence);
           int32_t new_position = from_string<int32_t>(mut["position"]);
           string new_mutation_sequence = mut["new_seq"];
@@ -3539,7 +3670,7 @@ namespace breseq {
           mut["insert_position"] = to_string<int32_t>(insert_position);
           mut["new_seq"] = mutation_sequence;
           
-        } // <-------  End of consensus mode shifting of positions
+        } // <-------  End of shifting of consensus mutations
         
         if (original_num_repeat_units * repeat_unit_size < minimum_tandem_repeat_length)
           goto next_mutation;
@@ -3573,8 +3704,11 @@ namespace breseq {
         // Note shift to +size to get to the spot immediately past all reference repeats
         uint32_t original_num_repeat_units = find_original_num_repeat_units(ref_seq_info[mut["seq_id"]], position+size, repeat_unit_sequence);
         
-        // Begin consensus mode shifting of coordinates ---->
-        if (!settings.polymorphism_prediction) {
+        if (polymorphic) {
+          if (!written.overlaps && !mut.entry_exists("mediated") && !mut.entry_exists("between")) {
+            shift_right_before(ref_seq_info[mut["seq_id"]], mut, has_barrier ? &barrier : NULL);
+          }
+        } else { // Begin shifting of consensus mutations ---->
         
           // Remember where the author put it, so we can tell a shift-induced overlap from one
           // that was already in the input.
@@ -3599,17 +3733,17 @@ namespace breseq {
             // deletion is long before the next mutation
             mut["position"] = s(n(last_mut->get("position")) - size);
           }
-          
-          // Normalize may actually change the sequence used for the repeat... so call again here.
-          position = from_string<int32_t>(mut["position"]);
-          mutation_sequence = ref_seq_info.get_sequence_1_start_size(mut["seq_id"], position, size);
+        } // <-------  End of shifting of consensus mutations
 
-          find_repeat_unit(mutation_sequence, repeat_unit_size, repeat_unit_sequence);
-          num_repeat_units = size / repeat_unit_size;
-          
-          // Note shift to +size to get to the spot immediately past all reference repeats
-          original_num_repeat_units = find_original_num_repeat_units(ref_seq_info[mut["seq_id"]], position+size, repeat_unit_sequence);
-        } // <-------  End of consensus mode shifting of positions
+        // Normalize may actually change the sequence used for the repeat... so call again here.
+        position = from_string<int32_t>(mut["position"]);
+        mutation_sequence = ref_seq_info.get_sequence_1_start_size(mut["seq_id"], position, size);
+
+        find_repeat_unit(mutation_sequence, repeat_unit_size, repeat_unit_sequence);
+        num_repeat_units = size / repeat_unit_size;
+        
+        // Note shift to +size to get to the spot immediately past all reference repeats
+        original_num_repeat_units = find_original_num_repeat_units(ref_seq_info[mut["seq_id"]], position+size, repeat_unit_sequence);
 
         if (original_num_repeat_units * repeat_unit_size < minimum_tandem_repeat_length)
           goto next_mutation;
@@ -3632,6 +3766,15 @@ namespace breseq {
       // always save this mutation as the last one
       next_mutation: {
         last_mut = &**it;
+
+        const cReferenceCoordinate start = mut.get_reference_coordinate_start();
+        if (group_position.empty()) {
+          if (!has_barrier || (start < barrier)) barrier = start;
+          has_barrier = true;
+        } else {
+          if (!has_group_barrier || (start < group_barrier)) group_barrier = start;
+          has_group_barrier = true;
+        }
       }
     }
   }
@@ -3650,6 +3793,11 @@ namespace breseq {
     for(diff_entry_list_t::iterator it=mut_list.begin(); it!=mut_list.end(); it++) {
       cDiffEntry& mut = **it;
       if (mut._type != INS)
+        continue;
+
+      // Neither is ours to rewrite: one is kept as it is written, and the position of the other
+      // is not a reference coordinate.
+      if (mut.entry_exists("no_normalize") || mut.entry_exists("within"))
         continue;
       
       if (!mut.entry_exists("repeat_length"))

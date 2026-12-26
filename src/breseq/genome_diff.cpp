@@ -1364,6 +1364,14 @@ void cGenomeDiff::set_subtract(cGenomeDiff& gd, bool phylogeny_id_aware, bool po
 }
  
   
+// no_normalize is not part of what makes two mutations the same, so when equal ones are combined
+// the one that is kept is marked if either was. Otherwise, it would depend on the order of the files.
+static void keep_no_normalize(cDiffEntry& kept, const cDiffEntry& dropped)
+{
+  if (kept.is_mutation() && dropped.entry_exists("no_normalize") && !kept.entry_exists("no_normalize"))
+    kept["no_normalize"] = dropped.get("no_normalize");
+}
+
 // Strips files of all items that are not in common AND all non-mutation items
 void cGenomeDiff::set_intersect(cGenomeDiff &gd, bool verbose)
 {
@@ -1374,6 +1382,12 @@ void cGenomeDiff::set_intersect(cGenomeDiff &gd, bool verbose)
   
   for (diff_entry_list_t::iterator it = muts.begin(); it != muts.end(); ++it) {
     seen.insert(**it);
+  }
+
+  // Same mutations, for carrying over a no_normalize mark
+  set<cDiffEntry> marked;
+  for (diff_entry_list_t::iterator it = muts.begin(); it != muts.end(); ++it) {
+    if ((*it)->entry_exists("no_normalize")) marked.insert(**it);
   }
 
   this->remove_group(cGenomeDiff::EVIDENCE);
@@ -1392,6 +1406,8 @@ void cGenomeDiff::set_intersect(cGenomeDiff &gd, bool verbose)
       it_advance = false;
     } else {
       (*it)->_evidence.clear(); // clear the evidence
+      set<cDiffEntry>::const_iterator found = marked.find(**it);
+      if (found != marked.end()) keep_no_normalize(**it, *found);
     }
     
     // Iterate it ONLY if we haven't erased something.
@@ -1537,6 +1553,7 @@ void cGenomeDiff::merge(const cGenomeDiff& in_merge_gd, bool reassign_ids, bool 
       
     } else {
       // They are equal so move both
+      keep_no_normalize(**on_this, **on_merge);
       on_merge++;
       on_this++;
     }
@@ -3964,6 +3981,61 @@ void cGenomeDiff::filter_to_within_region(cReferenceSequences& ref_seq_info, con
 }
 
   
+// Drops the bases that a SUB replaces with themselves, from its start and then its end, which can
+// leave a SNP, INS or DEL.
+void cGenomeDiff::trim_substitutions(cReferenceSequences& ref_seq_info)
+{
+  const diff_entry_list_t mut_list = this->mutation_list();
+  set<pair<string, int32_t> > insertion_sites;
+  for (diff_entry_list_t::const_iterator it = mut_list.begin(); it != mut_list.end(); it++) {
+    if (((*it)->_type == INS) && !(*it)->entry_exists("within"))
+      insertion_sites.insert(make_pair((*it)->get(SEQ_ID), from_string<int32_t>((*it)->get(POSITION))));
+  }
+
+  for (diff_entry_list_t::const_iterator it = mut_list.begin(); it != mut_list.end(); it++) {
+    cDiffEntry& mut = **it;
+    if (mut._type != SUB) continue;
+    if (mut.entry_exists("within") || mut.entry_exists("no_normalize") || mut.entry_exists("mediated") || mut.entry_exists("between"))
+      continue;
+
+    int32_t position = from_string<int32_t>(mut[POSITION]);
+    const int32_t size = from_string<int32_t>(mut[SIZE]);
+    if ((size < 1) || (position + size - 1 > static_cast<int32_t>(ref_seq_info.get_sequence_length(mut[SEQ_ID]))))
+      continue;
+
+    const string ref = to_upper(ref_seq_info.get_sequence_1_start_size(mut[SEQ_ID], position, size));
+    const string alt = to_upper(mut[NEW_SEQ]);
+    const size_t shared = min(ref.size(), alt.size());
+    size_t front = 0;
+    while ((front < shared) && (ref[front] == alt[front])) front++;
+    size_t back = 0;
+    while ((back < shared - front) && (ref[ref.size() - 1 - back] == alt[alt.size() - 1 - back])) back++;
+
+    const size_t new_size = ref.size() - front - back;
+    const string new_seq = alt.substr(front, alt.size() - front - back);
+    if ((front + back == 0) && !((new_size == 1) && (new_seq.size() == 1))) continue; // 1 bp for 1 bp is a SNP
+    if ((new_size == 0) && new_seq.empty()) continue; // changes nothing: left as it was written
+
+    position += static_cast<int32_t>(front);
+    if (new_size == 0) {
+      // Goes in after the base before it. Which of two insertions there comes first would be a guess.
+      position--;
+      if (!insertion_sites.insert(make_pair(mut[SEQ_ID], position)).second) continue;
+      mut._type = INS;
+      mut.erase(SIZE);
+    } else if (new_seq.empty()) {
+      mut._type = DEL;
+    } else if ((new_size == 1) && (new_seq.size() == 1)) {
+      mut._type = SNP;
+      mut.erase(SIZE);
+    }
+    mut[POSITION] = to_string<int32_t>(position);
+    if (mut.entry_exists(SIZE)) mut[SIZE] = to_string(new_size);
+    if (new_seq.empty()) mut.erase(NEW_SEQ);
+    else mut[NEW_SEQ] = new_seq;
+  }
+}
+
 void cGenomeDiff::normalize_mutations(cReferenceSequences& ref_seq_info, Settings& settings, bool verbose)
 {
   (void) verbose;
@@ -5209,6 +5281,48 @@ static string vcf_sample_columns(const cDiffEntry& mut, const vector<string>& sa
   return s;
 }
 
+// INFO key for a mutation marked no_normalize=1. Its value is the position in the Genome Diff,
+// because a VCF file may put an indel at a different equivalent position. MutInt uses the same key.
+static const char* VCF_NO_NORMALIZE = "NO_NORMALIZE";
+
+static bool vcf_keeps_position(const cDiffEntry& mut)
+{
+  return mut.entry_exists("no_normalize") && ((mut._type == SNP) || (mut._type == SUB) || (mut._type == INS) || (mut._type == DEL));
+}
+
+// Rewrites an INS or DEL at an equivalent position. Returns false, leaving it as it was, when it
+// would be a different change there.
+static bool move_indel_to_position(cReferenceSequences& ref_seq_info, cDiffEntry& mut, const int32_t position)
+{
+  if (!ref_seq_info.seq_id_exists(mut[SEQ_ID])) return false;
+  const string& seq = ref_seq_info[mut[SEQ_ID]].m_fasta_sequence.get_sequence();
+  const int32_t length = static_cast<int32_t>(seq.size());
+
+  // [start] is the first base deleted, or the base that the insertion goes in before
+  const bool is_insertion = (mut._type == INS);
+  const int32_t size = is_insertion ? 0 : from_string<int32_t>(mut[SIZE]);
+  const int32_t target = position + (is_insertion ? 1 : 0);
+  int32_t start = from_string<int32_t>(mut[POSITION]) + (is_insertion ? 1 : 0);
+  if ((start < 1) || (start + size - 1 > length) || (target < 1)) return false;
+  string bases = is_insertion ? mut[NEW_SEQ] : seq.substr(start - 1, size);
+  const size_t unit = bases.size();
+  size_t turn = 0; // the change now reads from here, around the end of [bases]
+
+  while ((start > target) && (start > 1) && (seq[start - 2] == bases[(turn + unit - 1) % unit])) {
+    turn = (turn + unit - 1) % unit;
+    start--;
+  }
+  while ((start < target) && (start + size <= length) && (seq[start + size - 1] == bases[turn])) {
+    turn = (turn + 1) % unit;
+    start++;
+  }
+  if (start != target) return false;
+
+  mut[POSITION] = to_string<int32_t>(position);
+  if (is_insertion) mut[NEW_SEQ] = bases.substr(turn) + bases.substr(0, turn);
+  return true;
+}
+
 void cGenomeDiff::write_vcf(const string &vcffile, cReferenceSequences& ref_seq_info, const vector<string>& sample_names)
 {
   const bool with_samples = !sample_names.empty();
@@ -5221,6 +5335,13 @@ void cGenomeDiff::write_vcf(const string &vcffile, cReferenceSequences& ref_seq_
   // Write contig information.
   for(cReferenceSequences::iterator it=ref_seq_info.begin(); it!=ref_seq_info.end(); it++) {
     output << "##contig=<ID=" << it->m_seq_id << ",length=" << it->get_sequence_length() << ">" << endl;
+  }
+
+  diff_entry_list_t muts = mutation_list();
+  for (diff_entry_list_t::iterator it=muts.begin(); it!=muts.end(); it++) {
+    if (!vcf_keeps_position(**it)) continue;
+    output << "##INFO=<ID=" << VCF_NO_NORMALIZE << ",Number=A,Type=Integer,Description=\"GenomeDiff position this mutation is kept at, separate from the same change written elsewhere (no_normalize=1)\">" << endl;
+    break;
   }
 
   // Write header line. Without sample names there are no sample columns, since a single GD file does
@@ -5238,7 +5359,6 @@ void cGenomeDiff::write_vcf(const string &vcffile, cReferenceSequences& ref_seq_
     output << "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO" << endl;
   }
 
-  diff_entry_list_t muts = mutation_list();
   for (diff_entry_list_t::iterator it=muts.begin(); it!=muts.end(); it++) {
 
     cDiffEntry& mut = **it;
@@ -5260,6 +5380,7 @@ void cGenomeDiff::write_vcf(const string &vcffile, cReferenceSequences& ref_seq_
     // same POS and REF, which tools that apply a VCF file treat as alternatives to one another, not
     // as all being present. They are written as one record when they are at the same frequency --
     // in every sample, when there are samples.
+    bool keeps_position = vcf_keeps_position(mut);
     if (r.is_insertion) {
       diff_entry_list_t::iterator it_next = it;
       for (++it_next; it_next != muts.end(); ++it_next) {
@@ -5273,13 +5394,13 @@ void cGenomeDiff::write_vcf(const string &vcffile, cReferenceSequences& ref_seq_
             || !next_r.is_insertion || (next_r.seq_id != r.seq_id) || (next_r.start != r.start) )
           break;
         r.variant_seq += next_r.variant_seq;
+        keeps_position = keeps_position || vcf_keeps_position(next_mut);
         it = it_next;
       }
     }
 
-    string info = ".";
+    vector<string> info_entries;
     if (!with_samples) {
-      vector<string> info_entries;
       info_entries.push_back("AF=" + formatted_double(freq, 4).to_string());
 
       double new_read_count(0.0), total_read_count(0.0);
@@ -5287,8 +5408,9 @@ void cGenomeDiff::write_vcf(const string &vcffile, cReferenceSequences& ref_seq_
         info_entries.push_back("AD=" + to_string<double>(new_read_count));
         info_entries.push_back("DP=" + to_string<double>(total_read_count));
       }
-      info = join(info_entries, ";");
     }
+    if (keeps_position) info_entries.push_back(string(VCF_NO_NORMALIZE) + "=" + mut[POSITION]);
+    const string info = info_entries.empty() ? "." : join(info_entries, ";");
 
     // Quality
     // Gets carried forward from the supporting evidence (and averaged if multiple apply)
@@ -5556,7 +5678,7 @@ void cGenomeDiff::write_json(const string &jsonfile)
   output.close();
 }
 
-void cGenomeDiff::read_vcf(const string &file_name)
+void cGenomeDiff::read_vcf(const string &file_name, cReferenceSequences* ref_seq_info)
 {
   //VCF Column order.
   enum {CHROM = 0, POS, ID, REF, ALT, QUAL, FILTER, INFO};
@@ -5587,14 +5709,21 @@ void cGenomeDiff::read_vcf(const string &file_name)
     if (rseq.size() > aseq.size()) {
       de._type = DEL;
       de[SEQ_ID]   = tokens[CHROM];
-      de[POSITION] = to_string(from_string<uint32_t>(tokens[POS]) + aseq.size());
+      // The anchor is the base before what is deleted, or the base after it at the start of a sequence
+      const bool anchor_after = !rseq.starts_with(aseq) && rseq.ends_with(aseq);
+      de[POSITION] = to_string(from_string<uint32_t>(tokens[POS]) + (anchor_after ? 0 : aseq.size()));
       de[SIZE]     = to_string(rseq.size() - aseq.size());
     }
     else if (rseq.size() < aseq.size()) {
       de._type = INS;
       de[SEQ_ID]   = tokens[CHROM];
-      de[POSITION] = tokens[POS];
-      de[NEW_SEQ]  = cString(aseq).remove_starting(rseq);
+      if (!aseq.starts_with(rseq) && aseq.ends_with(rseq)) {
+        de[POSITION] = to_string(from_string<int32_t>(tokens[POS]) - 1);
+        de[NEW_SEQ]  = aseq.substr(0, aseq.size() - rseq.size());
+      } else {
+        de[POSITION] = to_string(from_string<uint32_t>(tokens[POS]) + rseq.size() - 1);
+        de[NEW_SEQ]  = cString(aseq).remove_starting(rseq);
+      }
     }
     else if (rseq.size() == 1) {
       de._type = SNP;
@@ -5611,6 +5740,26 @@ void cGenomeDiff::read_vcf(const string &file_name)
     //size_t n = info_tokens.size();
     for (size_t i = 0, n = info_tokens.size(); i < n; ++i) {
       cKeyValuePair kvp(info_tokens[i], '=');
+      if (kvp.get_key() == VCF_NO_NORMALIZE) {
+        // Without a value it is a flag that means the position on this line
+        const bool is_flag = (info_tokens[i].find('=') == string::npos);
+        const string value = is_flag ? de[POSITION] : kvp.get_value();
+        if (value.empty() || (value == ".")) continue;
+
+        const bool is_indel = (de._type == INS) || (de._type == DEL);
+        if (value.find_first_not_of("0123456789") != string::npos) {
+          WARN("NO_NORMALIZE=" + value + " is not a position. This mutation will not be marked no_normalize=1.\n" + line);
+        } else if (!is_indel || (value == de[POSITION])) {
+          de["no_normalize"] = "1";
+        } else if (!ref_seq_info) {
+          WARN("NO_NORMALIZE=" + value + " is not the position on this line. Provide the reference sequence (-r) to move the mutation there. It will not be marked no_normalize=1.\n" + line);
+        } else if (move_indel_to_position(*ref_seq_info, de, from_string<int32_t>(value))) {
+          de["no_normalize"] = "1";
+        } else {
+          WARN("NO_NORMALIZE=" + value + " is not a position this mutation can be written at. It will not be marked no_normalize=1.\n" + line);
+        }
+        continue;
+      }
       de[kvp.get_key()] = kvp.get_value();
     }
     

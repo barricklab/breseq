@@ -671,7 +671,7 @@ int do_convert(int argc, char* argv[], string forced_format = "")
 	if (forced_format.empty())
 		options("format,f","file format to output: GD, VCF, GVF, or JSON (REQUIRED)");
 	options("output,o","name of output file (DEFAULT = <input_file>.*)", "").isOutputFile();
-		options("reference,r",  "file containing reference sequences in GenBank, GFF3, or FASTA format. Option may be provided multiple times for multiple files (REQUIRED for VCF input or with annotate option)").isInputFile();
+		options("reference,r",  "file containing reference sequences in GenBank, GFF3, or FASTA format. Option may be provided multiple times for multiple files (REQUIRED for VCF or GVF output or with annotate option. Used with VCF input to restore the positions of mutations with NO_NORMALIZE in their INFO)").isInputFile();
 	options("annotate,a","annotate mutations and evidence in input file", TAKES_NO_ARGUMENT);
 	options("snv-only","only include SNP/SNV entries in GVF output", TAKES_NO_ARGUMENT);
 	options("gvf-max-sequence-length","in GVF output, write a Reference_seq or Variant_seq longer than this many bases as ~<length> instead of in full. Zero means to always write the full sequence", 50);
@@ -681,6 +681,9 @@ int do_convert(int argc, char* argv[], string forced_format = "")
 	options.addUsage("");
 	options.addUsage("Convert a single file from/to GenomeDiff format.");
 	options.addUsage("Allowed input formats: GD, VCF");
+	options.addUsage("");
+	options.addUsage("A mutation with no_normalize=1 has NO_NORMALIZE=<position> in the INFO column of VCF output, with");
+	options.addUsage("its position in the Genome Diff. Converting the VCF file back restores the position and the mark.");
 	options.addUsage("");
 	options.addUsage("GVF output follows Genome Variation Format 1.10. With --annotate, SNP entries");
 	options.addUsage("also get Variant_effect and the codon and amino acid attributes.");
@@ -760,7 +763,13 @@ int do_convert(int argc, char* argv[], string forced_format = "")
 
 	if (first_line.find("##FILEFORMAT=VCF") != string::npos) {
 		uout("Input format", "VCF");
-		gd.read_vcf(input_file_name);
+		// Only needed to put back mutations with a NO_NORMALIZE position
+		cReferenceSequences* vcf_ref_seq_info(NULL);
+		if (options.count("reference")) {
+			if (ref_seq_info.size() == 0) ref_seq_info.LoadFiles(from_string<vector<string> >(options["reference"]));
+			vcf_ref_seq_info = &ref_seq_info;
+		}
+		gd.read_vcf(input_file_name, vcf_ref_seq_info);
 	} else if (first_line.find("#=GENOME_DIFF") != string::npos) {
 		uout("Input format", "GD");
 		gd.read(input_file_name);
@@ -1613,6 +1622,18 @@ int do_count(int argc, char* argv[])
   return 0;
 }
 
+// What NORMALIZE may change about a mutation
+static string describe_for_normalize(const cDiffEntry& mut)
+{
+	string s = to_string(mut._type) + " " + mut.get(SEQ_ID) + " " + mut.get(POSITION);
+	if (mut.entry_exists(SIZE)) s += " " + mut.get(SIZE);
+	if (mut.entry_exists(NEW_SEQ)) {
+		const string& new_seq = mut.get(NEW_SEQ);
+		s += " " + ((new_seq.size() > 40) ? "(" + to_string(new_seq.size()) + " bp)" : new_seq);
+	}
+	return s;
+}
+
 int do_normalize_gd(int argc, char* argv[])
 {
   AnyOption options("gdtools NORMALIZE [-o output.gd] -r reference.gbk input.gd");
@@ -1638,7 +1659,8 @@ int do_normalize_gd(int argc, char* argv[])
   options.addUsageSameLine("of another region of the reference (on either strand or another sequence) over at least " + to_string(con_defaults.minimum_identical_length) + " bp");
   options.addUsageSameLine("with a possible_donors field, and with --predict-gene-conversions replacing them with a single CON");
   options.addUsageSameLine("(gene conversion) mutation,");
-  options.addUsageSameLine("(2) converting AMP mutations of ≤50 bp to indels, ");
+  options.addUsageSameLine("(2) converting AMP mutations of ≤50 bp to indels and removing bases that a SUB replaces with themselves,");
+  options.addUsageSameLine("which can turn it into a SNP, INS, or DEL, ");
   options.addUsageSameLine("(3) shifting INS and DEL mutations to the highest coordinates possible, (4)");
   options.addUsageSameLine("adding repeat_seq, repeat_length, repeat_ref_copies, and repeat_new_copies fields");
   options.addUsageSameLine("for INS and DEL mutations that are in tandem sequence repeats of ≥5 bases in the reference sequence,");
@@ -1665,7 +1687,14 @@ int do_normalize_gd(int argc, char* argv[])
 	options.addUsage("The coordinates of DEL mutations that have 'mediated' or 'between' tags are NOT shifted, so that");
 	options.addUsageSameLine("they will remain adjacent to any relevant mobile elements or repeats.");
 	options.addUsage("");
-	options.addUsage("Any mutations including 'no_normalize=1' in their definition will not be normalized.");
+	options.addUsage("INS mutations that are pieces of one insertion (they have the same position and different 'insert_position'");
+	options.addUsageSameLine("values) are NOT shifted.");
+	options.addUsage("");
+	options.addUsage("Any mutations including 'no_normalize=1' in their definition will not be normalized. Use this to keep");
+	options.addUsageSameLine("two mutations separate when the same INS or DEL happened twice in a phylogeny: write them at two of their");
+	options.addUsageSameLine("equivalent positions and add 'no_normalize=1' to the one that is not at the highest coordinate. The mark does not");
+	options.addUsageSameLine("make a mutation different from an unmarked one at the same position. Every mutation that was moved or changed to");
+	options.addUsageSameLine("another type is listed, so that one that should have been marked can be found.");
 
 	options.processCommandArgs(argc, argv);
 
@@ -1755,6 +1784,14 @@ int do_normalize_gd(int argc, char* argv[])
 		apply_gd.apply_to_sequences(ref_seq_info, new_ref_seq_info, false, kDistanceToRepeat, settings.size_cutoff_AMP_becomes_INS_DEL_mutation);
 	}
 	
+	// For reporting what changed
+	const diff_entry_list_t original_mut_list = gd.mutation_list();
+	vector<string> original_descriptions;
+	for (diff_entry_list_t::const_iterator it = original_mut_list.begin(); it != original_mut_list.end(); it++)
+		original_descriptions.push_back(describe_for_normalize(**it));
+
+	gd.trim_substitutions(ref_seq_info);
+
 	// Gene conversions first: the comparison is between applied sequences, so it does not care
 	// whether the indels have been shifted yet, and whatever it leaves behind is shifted below.
 	{
@@ -1772,6 +1809,23 @@ int do_normalize_gd(int argc, char* argv[])
 
 	uout("Normalizing mutations.");
 	gd.normalize_mutations(ref_seq_info, settings);
+	{
+		// Those that a CON replaced are not in the output
+		const diff_entry_list_t mut_list = gd.mutation_list();
+		set<const cDiffEntry*> still_present;
+		for (diff_entry_list_t::const_iterator it = mut_list.begin(); it != mut_list.end(); it++)
+			still_present.insert(it->get());
+
+		uint32_t num_changed(0);
+		size_t i(0);
+		for (diff_entry_list_t::const_iterator it = original_mut_list.begin(); it != original_mut_list.end(); it++, i++) {
+			if (!still_present.count(it->get())) continue;
+			const string after = describe_for_normalize(**it);
+			if (after == original_descriptions[i]) continue;
+			if (num_changed++ == 0) uout("Mutations moved or rewritten (add no_normalize=1 to keep one as it was written):");
+			uout << "  " + original_descriptions[i] + "  =>  " + after << endl;
+		}
+	}
 	
 	if (options.count("reassign-ids")) {
 		uout("Reassigning mutation and evidence ids.");

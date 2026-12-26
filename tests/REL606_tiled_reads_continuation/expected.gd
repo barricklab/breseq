@@ -1,17 +1,17 @@
 #=GENOME_DIFF	1.0
-#=CREATED	16:58:06 01 Dec 2026
-#=PROGRAM	breseq 0.50.0 revision 36afc0857578
-#=COMMAND	./src/breseq/breseq -j 4 -p -o tests/REL606_tiled_reads_continuation -r tests/REL606_tiled_reads_continuation/../data/REL606/REL606.fragment.gbk -s tests/REL606_tiled_reads_continuation/../data/REL606/REL606.is.gbk tests/REL606_tiled_reads_continuation/output.tiled_reads.fastq
-#=REFSEQ	tests/REL606_tiled_reads_continuation/../data/REL606/REL606.fragment.gbk
-#=REFSEQ	tests/REL606_tiled_reads_continuation/../data/REL606/REL606.is.gbk
-#=READSEQ	tests/REL606_tiled_reads_continuation/output.tiled_reads.fastq
+#=CREATED	17:04:58 25 Dec 2026
+#=PROGRAM	breseq 1.0.0b1 revision 9d6a036147f7
+#=COMMAND	./src/breseq/breseq -j 4 -p -o ./tests/REL606_tiled_reads_continuation -r ./tests/REL606_tiled_reads_continuation/../data/REL606/REL606.fragment.gbk -s ./tests/REL606_tiled_reads_continuation/../data/REL606/REL606.is.gbk ./tests/REL606_tiled_reads_continuation/output.tiled_reads.fastq
+#=REFSEQ	./tests/REL606_tiled_reads_continuation/../data/REL606/REL606.fragment.gbk
+#=REFSEQ	./tests/REL606_tiled_reads_continuation/../data/REL606/REL606.is.gbk
+#=READSEQ	./tests/REL606_tiled_reads_continuation/output.tiled_reads.fastq
 #=CONVERTED-BASES	6473000
 #=CONVERTED-READS	129460
 #=INPUT-BASES	6473000
 #=INPUT-READS	129460
 #=MAPPED-BASES	6211624
 #=MAPPED-READS	124234
-INS	1	56	REL606-5	474	TTTT	frequency=1	gene_name=aspU/dkgB	gene_position=intergenic (+36/-127)	gene_product=tRNA-Asp/2,5-diketo-D-gluconate reductase B	gene_strand=>/>	genes_promoter=dkgB	locus_tag=ECB_t00003/ECB_00200	locus_tags_promoter=ECB_00200	mutation_category=small_indel	position_end=474	position_start=474	ref_seq=T
+INS	1	56	REL606-5	478	TTTT	frequency=1	gene_name=aspU/dkgB	gene_position=intergenic (+40/-123)	gene_product=tRNA-Asp/2,5-diketo-D-gluconate reductase B	gene_strand=>/>	genes_promoter=dkgB	locus_tag=ECB_t00003/ECB_00200	locus_tags_promoter=ECB_00200	mutation_category=small_indel	position_end=478	position_start=478	ref_seq=T	repeat_length=1	repeat_new_copies=12	repeat_ref_copies=8	repeat_seq=T
 DEL	2	33,34,35,123	REL606-5	853	3	frequency=1	gene_name=dkgB	gene_position=coding (253-255/804 nt)	gene_product=2,5-diketo-D-gluconate reductase B	gene_strand=>	genes_overlapping=dkgB	locus_tag=ECB_00200	locus_tags_overlapping=ECB_00200	mutation_category=small_indel	position_end=855	position_start=853	ref_seq=AAA	repeat_length=1	repeat_new_copies=2	repeat_ref_copies=5	repeat_seq=A
 MOB	3	57,58	REL606-5	1000	IS1	-1	3	frequency=1	gene_name=dkgB	gene_position=coding (400-402/804 nt)	gene_product=2,5-diketo-D-gluconate reductase B	gene_strand=>	genes_inactivated=dkgB	locus_tag=ECB_00200	locus_tags_inactivated=ECB_00200	mutation_category=mobile_element_insertion	position_end=1002	position_start=1000	ref_seq=CCA	repeat_size=768
 INS	4	59	REL606-5	1378	GAAGGG	frequency=1	gene_name=dkgB	gene_position=coding (778/804 nt)	gene_product=2,5-diketo-D-gluconate reductase B	gene_strand=>	genes_overlapping=dkgB	locus_tag=ECB_00200	locus_tags_overlapping=ECB_00200	mutation_category=small_indel	position_end=1378	position_start=1378	ref_seq=G
@@ -25,7 +25,7 @@ MOB	11	68,69	REL606-5	6000	IS1	1	4	frequency=1	gene_name=gloB	gene_position=codi
 MOB	12	70,71	REL606-5	7000	IS1	-1	3	del_end=3	frequency=1	gene_name=rnhA	gene_position=coding (435-437/468 nt)	gene_product=ribonuclease H	gene_strand=<	genes_overlapping=rnhA	ins_end=CTT	locus_tag=ECB_00207	locus_tags_overlapping=ECB_00207	mutation_category=mobile_element_insertion	position_end=7002	position_start=7000	ref_seq=AGT	repeat_size=768
 MOB	13	72,73	REL606-5	8000	IS1	1	3	frequency=1	gene_name=dnaQ	gene_position=coding (500-502/732 nt)	gene_product=DNA polymerase III subunit epsilon	gene_strand=>	genes_inactivated=dnaQ	ins_start=ATGGC	locus_tag=ECB_00208	locus_tags_inactivated=ECB_00208	mutation_category=mobile_element_insertion	position_end=8002	position_start=8000	ref_seq=ATG	repeat_size=768
 DEL	14	42,43,44,126	REL606-5	8498	3	frequency=1	gene_name=aspV/yafT	gene_position=intergenic (+57/-271)	gene_product=tRNA-Asp/predicted aminopeptidase	gene_strand=>/>	locus_tag=ECB_t00004/ECB_00209	mutation_category=small_indel	position_end=8500	position_start=8498	ref_seq=TTT	repeat_length=1	repeat_new_copies=4	repeat_ref_copies=7	repeat_seq=T
-INS	15	95	REL606-5	10708	GGG	frequency=1	gene_name=ECB_00212	gene_position=coding (188/372 nt)	gene_product=hypothetical protein	gene_strand=>	genes_overlapping=ECB_00212	locus_tag=ECB_00212	locus_tags_overlapping=ECB_00212	mutation_category=small_indel	position_end=10708	position_start=10708	ref_seq=G
+INS	15	95	REL606-5	10713	GGG	frequency=1	gene_name=ECB_00212	gene_position=coding (193/372 nt)	gene_product=hypothetical protein	gene_strand=>	genes_overlapping=ECB_00212	locus_tag=ECB_00212	locus_tags_overlapping=ECB_00212	mutation_category=small_indel	position_end=10713	position_start=10713	ref_seq=G	repeat_length=1	repeat_new_copies=11	repeat_ref_copies=8	repeat_seq=G
 MOB	16	49,81,91	REL606-5	15000	IS1	-1	-3	del_end=3	del_start=1	frequency=1	gene_name=fadE	gene_position=coding (1383-1385/2445 nt)	gene_product=acyl-CoA dehydrogenase	gene_strand=<	genes_inactivated=fadE	ins_end=TA	ins_start=T	locus_tag=ECB_00216	locus_tags_inactivated=ECB_00216	mutation_category=mobile_element_insertion	position_end=15002	position_start=15000	ref_seq=GAC	repeat_size=768
 MOB	17	50,79,89	REL606-5	16000	IS1	1	-7	del_end=2	del_start=2	frequency=1	gene_name=fadE	gene_position=coding (379-385/2445 nt)	gene_product=acyl-CoA dehydrogenase	gene_strand=<	genes_inactivated=fadE	ins_end=GC	ins_start=ATGGC	locus_tag=ECB_00216	locus_tags_inactivated=ECB_00216	mutation_category=mobile_element_insertion	position_end=16006	position_start=16000	ref_seq=CGAGAAA	repeat_size=768
 MOB	18	51,77,87	REL606-5	17000	IS1	-1	-3	del_end=1	del_start=3	frequency=1	gene_name=lpcA	gene_position=coding (377-379/579 nt)	gene_product=phosphoheptose isomerase	gene_strand=>	genes_inactivated=lpcA	ins_end=GGC	ins_start=TGTA	locus_tag=ECB_00217	locus_tags_inactivated=ECB_00217	mutation_category=mobile_element_insertion	position_end=17002	position_start=17000	ref_seq=ACG	repeat_size=768

@@ -1,0 +1,3 @@
+#=GENOME_DIFF	1.0
+DEL	1	.	REL606-5	5568	1	no_normalize=1
+SNP	2	.	REL606-5	6000	A

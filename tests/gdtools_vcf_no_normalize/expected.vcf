@@ -1,0 +1,14 @@
+##fileformat=VCFv4.1
+##fileDate=20261225
+##source=breseq 1.0.0b1 gdtools CONVERT
+##contig=<ID=REL606-5,length=46298>
+##INFO=<ID=NO_NORMALIZE,Number=A,Type=Integer,Description="GenomeDiff position this mutation is kept at, separate from the same change written elsewhere (no_normalize=1)">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Allele Frequency">
+##INFO=<ID=AD,Number=1,Type=Float,Description="Allele Depth (avg read count)">
+##INFO=<ID=DP,Number=1,Type=Float,Description="Total Depth (avg read count)">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+REL606-5	1	.	CTT	T	.	PASS	AF=1.0000;NO_NORMALIZE=1
+REL606-5	5567	.	AA	A	.	PASS	AF=1.0000;NO_NORMALIZE=5568
+REL606-5	5572	.	AA	A	.	PASS	AF=1.0000
+REL606-5	8495	.	T	TT	.	PASS	AF=1.0000;NO_NORMALIZE=8495
+REL606-5	9000	.	T	A	.	PASS	AF=1.0000;NO_NORMALIZE=9000

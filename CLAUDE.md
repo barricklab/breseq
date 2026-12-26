@@ -719,6 +719,32 @@ and nothing ties its pieces together. The case seen:
   INV).
 - **Until then:** use `-p` for samples that are not clonal.
 
+**Where an INS or DEL is put, and `no_normalize`** (`normalize_and_annotate_tandem_repeat_mutations`,
+`mutation_predictor.cpp`; `cGenomeDiff::normalize_mutations`). An indel goes to its rightmost
+equivalent position, in the pipeline (consensus and `-p`) and in `gdtools NORMALIZE`, so that one
+indel written several ways is one mutation. MutInt follows the same rules (its
+`mutint_import/allele.py`); keep the two in step.
+- **`no_normalize=1`** keeps a mutation exactly as it is written, through every step. It is how a
+  curator keeps the same indel separate when it happened twice in a phylogeny.
+  - It is not part of a mutation's identity (`cDiffEntry::compare` does not look at it). When UNION,
+    COMPARE or INTERSECT combine equal mutations, the result is marked if either was
+    (`keep_no_normalize`), so the order of the files does not matter.
+  - The set commands match on the position as written. Files have to be run through NORMALIZE first.
+  - In VCF it is INFO `NO_NORMALIZE=<Genome Diff position>`, the key MutInt uses. Reading it back
+    moves the indel to that position, which needs `-r` when the line has it somewhere else.
+- **It stops at the next mutation in the same file.** MutInt does not: it uses the reference alone,
+  so that an allele has one position in every sample. The difference is deliberate.
+- **Polymorphic mutations follow stricter rules** (`shift_right_before`), in `-p` and for any mutation
+  with a frequency that is not 0 or 1: they can be alternatives instead of changes to one genome.
+  - INS written at one position are alternative alleles: each shifts on its own and none is
+    renumbered, because `insert_position=2` would say that both are in the same genome.
+  - Any other mutation is a barrier. One that overlapped another as it was written does not move.
+- **Pieces of a split insertion** (`insert_position` > 1, and the first piece beside them) do not move.
+- **SUB trimming is only in NORMALIZE** (`trim_substitutions`): the bases a SUB replaces with
+  themselves are removed, which can leave a SNP, INS or DEL.
+- **The tests:** `gdtools_normalize_11` to `_13`, `gdtools_union_no_normalize`,
+  `gdtools_vcf_no_normalize`.
+
 **Gene conversions (`CON`) are not called by default; what could be one is marked**
 (`predictGeneConversions`, `predict_gene_conversions`, `mark_possible_donors`,
 `mutation_predictor.cpp`). Whether a stretch was converted is often not decidable from short
